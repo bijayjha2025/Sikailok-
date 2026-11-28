@@ -4,6 +4,11 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onNe
   const [showSolution, setShowSolution] = useState(false)
   const checkedByRunner = question.expected !== undefined
 
+  function toggleSolution() {
+    if (!showSolution) onSolutionOpened?.()
+    setShowSolution((value) => !value)
+  }
+
   return (
    <article className="pixel-quest my-0">
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -26,7 +31,7 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onNe
     )}
 
     <div className="flex flex-wrap items-center gap-2">
-     <button className="game-button" type="button" onClick={() => setShowSolution((value) => !value)}>{showSolution ? 'Hide example solution' : 'Show example solution'}</button>
+     <button className="game-button" type="button" onClick={toggleSolution}>{showSolution ? 'Hide example solution' : 'Show example solution'}</button>
       {!checkedByRunner && (
      <button className="game-button" type="button" onClick={onToggleSolved}>{solved ? 'Mark as not done' : 'Mark as done'}</button>
      )}

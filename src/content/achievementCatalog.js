@@ -6,6 +6,12 @@ export const PAR_TIME_MS = {
   Hard: 10 * 60 * 1000,
 }
 
+export const MEDALS = {
+  gold: { icon: '🥇', label: 'Gold' },
+  silver: { icon: '🥈', label: 'Silver' },
+  bronze: { icon: '🥉', label: 'Bronze' },
+}
+
 export const IDLE_CAP_MS = 2 * 60 * 1000
 
 export const RANKS = [
