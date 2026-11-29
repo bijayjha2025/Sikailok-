@@ -48,6 +48,8 @@ function App() {
      <Page
        onBack={() => navigate('/')}
        onNavigate={navigate}
+       onOpenAchievements={() => navigate('/achievement-hall')}
+       onOpenExams={() => navigate('/examination-hall')}
        subject={libraryRoute ? libraryRoute[1] : null}
        chapterSlug={libraryRoute ? libraryRoute[2] : null}
        lessonSlug={libraryRoute ? libraryRoute[3] || libraryRoute[4] : null}

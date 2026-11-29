@@ -13,7 +13,6 @@ function loadUnlocks() {
   }
 }
 
-
 export function useAchievements(questions, entries) {
   const summary = useMemo(() => computeAchievements(questions, entries), [questions, entries])
   const [unlockedAt, setUnlockedAt] = useState(loadUnlocks)
@@ -26,7 +25,7 @@ export function useAchievements(questions, entries) {
 
     const stamp = new Date().toISOString()
     setUnlockedAt({ ...known, ...Object.fromEntries(fresh.map((award) => [award.id, stamp])) })
-    // The very first run only records what already exists, with no announcements.
+    
     if (unlockedAt !== null) setQueue((current) => [...current, ...fresh])
   }, [summary, unlockedAt])
 

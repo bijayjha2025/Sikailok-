@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ArrowLeft, Trophy } from 'lucide-react'
 
 import { practiceQuestions } from '../content/questionBank/index.js'
 import { languages, difficulties } from '../content/runnerConfig.js'
@@ -61,11 +62,11 @@ function ExaminationHall({ onBack, onOpenAchievements }) {
    <main className="pixel-page">
     <header className="pixel-page-header">
      <button className="game-button" type="button" onClick={onBack}>
-      <span aria-hidden="true">←</span> Back to campus</button>
+      <span aria-hidden="true"><ArrowLeft size={16} /></span> Back to campus</button>
 
       <div className='flex items-center gap-3'>
        {onOpenAchievements && (
-        <button className='game-button' type='button' onClick={onOpenAchievements}>🏆<span>Trophy</span>
+        <button className='game-button' type='button' onClick={onOpenAchievements}><Trophy size={16} aria-hidden="true" /><span>Trophy</span>
         </button>
        )}
      <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
