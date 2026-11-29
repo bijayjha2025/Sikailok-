@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Check } from 'lucide-react'
 import ProgressBar from './ProgressBar'
 
 const FILTERS = [
@@ -37,7 +38,9 @@ function BadgeGrid({ badges, unlockedAt }) {
      {visible.map((badge) => (
      <li key={badge.id} className={`grid content-start gap-2 border-2 p-3 ${badge.earned ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-slate-100'}`}>
      <div className="flex items-center gap-3">
-     <span className={`text-3xl ${badge.earned ? '' : 'opacity-40 grayscale'}`} aria-hidden="true">{badge.icon}</span>
+     <span className={`text-3xl ${badge.earned ? '' : 'opacity-40 grayscale'}`} aria-hidden="true">
+      {(() => { const Icon = badge.icon; return <Icon size={32} strokeWidth={2} /> })()}
+     </span>
       <div>
        <p className={`m-0 font-extrabold ${badge.earned ? '' : 'text-slate-600'}`}>{badge.title}</p>
        <p className="m-0 text-xs text-slate-700">{badge.description}</p>
@@ -45,7 +48,7 @@ function BadgeGrid({ badges, unlockedAt }) {
      </div>
      
      {badge.earned ? (
-     <p className="m-0 text-xs font-bold text-green-800">✓ Earned{unlockedAt[badge.id] ? ` on ${formatDate(unlockedAt[badge.id])}` : ''}</p>
+     <p className="flex items-center gap-1 m-0 text-xs font-bold text-green-800"><Check size={14} strokeWidth={3} aria-hidden="true" /> Earned{unlockedAt[badge.id] ? ` on ${formatDate(unlockedAt[badge.id])}` : ''}</p>
      ) : (
      <div className="grid gap-1">
       <ProgressBar value={badge.progress} max={badge.goal} label={`${badge.title} progress`} />

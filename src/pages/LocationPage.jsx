@@ -1,10 +1,11 @@
+import { ArrowLeft } from 'lucide-react'
 import PixelScene from './PixelScene'
 
 function LocationPage({ title, description, quest, scene, onBack }) {
   return (
    <main className="pixel-page">
     <header className="pixel-page-header">
-     <button className="game-button" type="button" onClick={onBack}>← Back to campus</button>
+     <button className="game-button" type="button" onClick={onBack}><ArrowLeft className="inline" size={16} aria-hidden="true" /> Back to campus</button>
      <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
     </header>
      <section className="pixel-page-content max-w-[1000px]">

@@ -1,5 +1,6 @@
 import { languages, difficulties } from '../content/runnerConfig.js'
 import { BADGES, PAR_TIME_MS, RANKS } from '../content/achievementCatalog.js'
+import { Crown, Medal, Trophy } from 'lucide-react'
 
 export function formatDuration(ms) {
   if (ms == null) return '—'
@@ -112,16 +113,16 @@ export function computeAchievements(questions, entries, now = new Date()) {
 
   const trophies = [
     {
-      id: 'trophy:grand', kind: 'grand', icon: '👑', title: 'Grand Champion',
+      id: 'trophy:grand', kind: 'grand', icon: Crown, title: 'Grand Champion',
       detail: 'Solve every question in the Examination Hall.',
       solved: solved.length, total: questions.length, earned: questions.length > 0 && solved.length === questions.length,
     },
     ...subjects.map((s) => ({
-      id: `trophy:${s.id}`, kind: 'language', language: s.id, icon: '🏆', title: `${s.label} Champion`,
+      id: `trophy:${s.id}`, kind: 'language', language: s.id, icon: Trophy, title: `${s.label} Champion`,
       detail: `Solve every ${s.label} question.`, solved: s.solved, total: s.total, earned: s.earned,
     })),
     ...subjects.flatMap((s) => s.topics.map((t) => ({
-      id: `trophy:${s.id}:${t.topic}`, kind: 'topic', language: s.id, icon: '🏅', title: `${t.topic} Master`,
+      id: `trophy:${s.id}:${t.topic}`, kind: 'topic', language: s.id, icon: Medal, title: `${t.topic} Master`,
       detail: `Solve every ${s.label} question in ${t.topic}.`, solved: t.solved, total: t.total, earned: t.earned,
     }))),
   ]

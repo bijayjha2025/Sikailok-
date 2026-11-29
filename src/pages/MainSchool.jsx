@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft } from 'lucide-react'
 import PixelScene from './PixelScene'
 
 const defaultProfile = {name: '', school:'', className: '', goal: '', }
@@ -84,7 +85,7 @@ function MainSchool({ onBack }) {
   return (
    <main className="pixel-page">
     <header className="pixel-page-header">
-     <button className="game-button" type="button" onClick={onBack}><span aria-hidden="true">←</span> Back to campus</button>
+     <button className="game-button" type="button" onClick={onBack}><span aria-hidden="true"><ArrowLeft size={16} /></span> Back to campus</button>
      <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
     </header>
 

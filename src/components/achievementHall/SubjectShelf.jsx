@@ -1,5 +1,6 @@
 import { LANGUAGE_ICONS, MEDALS} from '../../content/achievementCatalog.js'
 import { formatDuration } from '../../utils/achievements.js'
+import { Medal as MedalIcon, Trophy } from 'lucide-react'
 import ProgressBar from './ProgressBar.jsx'
 
 function SubjectShelf({ subject  }) {
@@ -11,10 +12,10 @@ function SubjectShelf({ subject  }) {
    <div>
     <p className="pixel-kicker m-0">Subject</p>
     <h3 className="m-0 text-xl font-extrabold">
-    <span aria-hidden="true">{LANGUAGE_ICONS[subject.id]}</span> {label}</h3>
+    {(() => { const Icon = LANGUAGE_ICONS[subject.id]; return <Icon className="inline" size={20} aria-hidden="true" /> })()} {label}</h3>
    </div>
    
-   <span className={`border-2 border-[#1c2b4a] px-2 py-1 text-sm font-bold ${earned ? 'bg-[#ffd23f]' : 'bg-slate-200 text-slate-500'}`} title={earned ? `${label} Champion trophy earned` : `Solve every ${label} question to win this trophy`}>🏆 {earned ? 'Champion' : 'Locked'}</span>
+   <span className={`flex items-center gap-1 border-2 border-[#1c2b4a] px-2 py-1 text-sm font-bold ${earned ? 'bg-[#ffd23f]' : 'bg-slate-200 text-slate-500'}`} title={earned ? `${label} Champion trophy earned` : `Solve every ${label} question to win this trophy`}><Trophy size={16} aria-hidden="true" /> {earned ? 'Champion' : 'Locked'}</span>
   </div>
 
  <div className="grid gap-1">
@@ -42,7 +43,7 @@ function SubjectShelf({ subject  }) {
   <p className="m-0 text-sm font-bold">
    {Object.entries(MEDALS).map(([key, medal]) => (
     <span key={key} className="mr-3">
-    <span aria-hidden="true">{medal.icon}</span> {medals[key]}
+    {(() => { const Icon = medal.icon; return <Icon className="inline" size={18} aria-label={`${medal.label} medal`} /> })()} {medals[key]}
     <span className="sr-only"> {medal.label} medals</span></span>
     ))}
   </p>
@@ -52,7 +53,7 @@ function SubjectShelf({ subject  }) {
    {topics.map((topic) => (
     <div key={topic.topic} className="grid gap-1">
      <div className="flex items-center justify-between gap-2 text-sm">
-      <span className={topic.earned ? 'font-extrabold' : 'font-semibold'}>{topic.earned && <span aria-label="Topic trophy earned">🏅 </span>}{topic.topic}</span>
+      <span className={topic.earned ? 'flex items-center gap-1 font-extrabold' : 'font-semibold'}>{topic.earned && <MedalIcon size={15} aria-label="Topic trophy earned" />}{topic.topic}</span>
       <span className="text-xs font-bold text-slate-600">{topic.solved}/{topic.total}</span>
      </div>
      <ProgressBar value={topic.solved} max={topic.total} label={`${topic.topic} progress`} />

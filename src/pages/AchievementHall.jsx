@@ -1,5 +1,6 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { practiceQuestions } from '../content/questionBank/index.js'
-import { PAR_TIME_MS } from '../content/achievementCatalog.js'
+import { MEDALS, PAR_TIME_MS } from '../content/achievementCatalog.js'
 import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
 import { useAchievements } from '../hooks/useAchievements.js'
 import PlayerBanner from '../components/achievementHall/PlayerBanner.jsx'
@@ -18,7 +19,7 @@ function AchievementHall({ onBack, onOpenExams }) {
     
     <header className="pixel-page-header">
      <button className="game-button" type="button" onClick={onBack}>
-      <span aria-hidden="true">←</span> Back to campus
+      <span aria-hidden="true"><ArrowLeft size={16} /></span> Back to campus
      </button>
      <p className="pixel-kicker hidden sm:block">Sikailok Academy / Trophy Room</p>
     </header>
@@ -34,7 +35,7 @@ function AchievementHall({ onBack, onOpenExams }) {
       {onOpenExams && (
         
       <button className="game-button-primary justify-self-start" type="button" onClick={onOpenExams}>
-       Practise in the Examination Hall →
+       Practise in the Examination Hall <ArrowRight size={16} aria-hidden="true" />
       </button>
        )}
       </div>
@@ -54,8 +55,12 @@ function AchievementHall({ onBack, onOpenExams }) {
 
       <section className="pixel-info m-0 grid gap-1 text-sm" aria-label="How medals work">
        <strong>How medals work</strong>
-       <p className="m-0">🥇 Gold: solved within the par time ({minutes(PAR_TIME_MS.Easy)} Easy, {minutes(PAR_TIME_MS.Medium)} Medium,
-       {' '}{minutes(PAR_TIME_MS.Hard)} Hard) without opening the example solution. 🥈 Silver: within double the par time, also without the solution. 🥉 Bronze: any other solve.</p>
+       <p className="m-0 flex flex-wrap items-center gap-1">
+        {(() => { const Icon = MEDALS.gold.icon; return <Icon size={16} aria-label="Gold medal" /> })()} Gold: solved within the par time ({minutes(PAR_TIME_MS.Easy)} Easy, {minutes(PAR_TIME_MS.Medium)} Medium,
+        {' '}{minutes(PAR_TIME_MS.Hard)} Hard) without opening the example solution.
+        {(() => { const Icon = MEDALS.silver.icon; return <Icon size={16} aria-label="Silver medal" /> })()} Silver: within double the par time, also without the solution.
+        {(() => { const Icon = MEDALS.bronze.icon; return <Icon size={16} aria-label="Bronze medal" /> })()} Bronze: any other solve.
+       </p>
         <p className="m-0">Only active time counts, so a long break will not ruin your record. Questions marked done by hand(HTML and CSS) are not timed.
         </p>
       </section>

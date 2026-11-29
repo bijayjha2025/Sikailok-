@@ -28,7 +28,7 @@ function StatsStrip({ totals, streak  }) {
      <span className="flex flex-wrap gap-x-3 text-xl">
       {Object.entries(MEDALS).map(([key, medal]) => (
       <span key={key} title={`${medal.label}: ${medals[key]}`}>
-        <span aria-hidden="true">{medal.icon}</span> {medals[key]}
+        {(() => { const Icon = medal.icon; return <Icon className="inline" size={18} aria-label={`${medal.label} medal`} /> })()} {medals[key]}
         <span className="sr-only"> {medal.label}</span>
        </span>
        ))}
