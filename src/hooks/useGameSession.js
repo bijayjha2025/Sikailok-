@@ -16,11 +16,11 @@ export function useGameSession() {
     return () => window.clearInterval(timer)
   }, [session?.isActive, session?.startedAt])
 
-  const startGame = useCallback(({ questions, seed, packId, packTitle, modeTitle, difficulty }) => {
+  const startGame = useCallback(({ questions, seed, packId, packTitle, modeTitle, difficulty, challengeId = null }) => {
     const rounds = createGameQuestions(questions, seed)
     if (rounds.length === 0) return false
 
-    setSession({ rounds, questionIndex: 0, score: 0, streak: 0, bestStreak: 0, correctAnswers: 0, elapsedSeconds: 0, startedAt: Date.now(), isActive: true, isComplete: false, currentAnswer: null, answeredCurrent: false, hintRevealed: false, feedback: null, result: null, packId, packTitle, modeTitle, difficulty, seed,
+    setSession({ rounds, questionIndex: 0, score: 0, streak: 0, bestStreak: 0, correctAnswers: 0, elapsedSeconds: 0, startedAt: Date.now(), isActive: true, isComplete: false, currentAnswer: null, answeredCurrent: false, hintRevealed: false, feedback: null, result: null, packId, packTitle, modeTitle, difficulty, seed, challengeId,
     })
     return true
   }, [])

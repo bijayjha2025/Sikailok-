@@ -1,10 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
+import { Database, Globe2, Monitor, Network, ShieldCheck } from 'lucide-react'
+import { FaPython } from 'react-icons/fa'
 import { QuestionInteraction } from '../components/playground/QuestionTypes'
 import { playgroundDifficulties, playgroundPacks, playgroundQuestions } from '../content/playgroundQuestions'
 import { useGameSession } from '../hooks/useGameSession'
 import { usePlaygroundProgress } from '../hooks/usePlaygroundProgress'
 import PixelScene from './PixelScene'
 import { createGameSeed } from '../utils/playgroundGame'
+import { createChallengeSeed, createPlaygroundLink, MAX_CHALLENGE_RESULTS, readPlaygroundLink } from '../utils/playgroundChallenge'
+
+const packIcons = {
+  python: FaPython,
+  web: Globe2,
+  databases: Database,
+  networking: Network,
+  cybersecurity: ShieldCheck,
+  general: Monitor,
+}
 
 const gameModes = [
   { id: 'quick-quiz', title: 'Quick Quiz', description: 'Warm up with quick knowledge checks.', types: ['mcq', 'truefalse', 'spotbug'], },
@@ -35,12 +47,47 @@ function hasAnswer(question, answer) {
   return typeof answer === 'string' && answer.length > 0
 }
 
+function ChallengeScoreboard({ results }) {
+ if (results.length === 0) return null
+
+ const rankedResults = [...results].sort((first, second) => (
+   second.score - first.score || first.elapsedSeconds - second.elapsedSeconds
+ ))
+
+ return (
+  <section className="grid gap-2" aria-label="Challenge results">
+   <h2 className="m-0 text-lg font-extrabold">Shared results</h2>
+   <ol className="m-0 grid gap-2 pl-6">
+    {rankedResults.map((result, index) => (
+    <li key={result.id} className="pixel-info">
+     <strong>{index + 1}. {result.player}</strong>
+     <span> — {result.score} points · {result.correctAnswers}/{result.questionsAnswered} correct · {formatTime(result.elapsedSeconds)}</span>
+    </li>
+    ))}
+   </ol>
+   <p className="m-0 text-sm text-slate-600">Scores are shared in the link and are not independently verified.</p>
+   </section>
+  )
+}
+
 function Playground({ onBack }) {
-  const [packId, setPackId] = useState(playgroundPacks[0].id)
-  const [modeId, setModeId] = useState(gameModes[0].id)
-  const [difficulty, setDifficulty] = useState(playgroundDifficulties[0])
+  const [initialLink] = useState(() => readPlaygroundLink(window.location.search, {
+    packs: playgroundPacks,
+    modes: gameModes,
+    difficulties: playgroundDifficulties,
+  }))
+  const [packId, setPackId] = useState(initialLink.challenge?.packId || playgroundPacks[0].id)
+  const [modeId, setModeId] = useState(initialLink.challenge?.modeId || gameModes[0].id)
+  const [difficulty, setDifficulty] = useState(initialLink.challenge?.difficulty || playgroundDifficulties[0])
+  const [challenge, setChallenge] = useState(initialLink.challenge)
+  const [challengeResults, setChallengeResults] = useState(initialLink.results)
+  const [challengeSubmission, setChallengeSubmission] = useState(null)
+  const [playerName, setPlayerName] = useState('')
+  const [linkError, setLinkError] = useState(initialLink.error)
+  const [shareStatus, setShareStatus] = useState('')
   const [draftAnswer, setDraftAnswer] = useState(null)
   const sessionRecorder = useRef(null)
+  const challengeSubmissionRecorder = useRef(null)
   const { progress, recordGame } = usePlaygroundProgress()
   const { session, currentQuestion, hintCost, startGame, submitAnswer, revealHint, nextQuestion, endSession } = useGameSession()
 
@@ -48,16 +95,33 @@ function Playground({ onBack }) {
   const selectedMode = gameModes.find((mode) => mode.id === modeId) || gameModes[0]
   const personalBestKey = `${selectedPack.id}:${difficulty}`
   const personalBest = progress.personalBests[personalBestKey] || 0
+  const PackIcon = packIcons[selectedPack.id]
+  const challengeLink = challenge ? createPlaygroundLink(challenge, [], window.location.href) : ''
+  const resultSubmission = challengeSubmission ? { ...challengeSubmission, player: playerName.trim().slice(0, 40) || challengeSubmission.player, } : null
+  const resultLinkResults = resultSubmission ? [...challengeResults, resultSubmission] : challengeResults
+  const resultLink = challenge && resultSubmission && challengeResults.length < MAX_CHALLENGE_RESULTS ? createPlaygroundLink(challenge, resultLinkResults, window.location.href) : ''
 
   useEffect(() => {
-    if (!session?.result || sessionRecorder.current === session.result) return
-    sessionRecorder.current = session.result
-    recordGame({
-      packId: session.packId,
-      difficulty: session.difficulty,
-      ...session.result,
-    })
-  }, [recordGame, session])
+    if (!session?.result) return
+
+    if (sessionRecorder.current !== session.result) {
+      sessionRecorder.current = session.result
+      recordGame({
+        packId: session.packId,
+        difficulty: session.difficulty,
+        ...session.result,
+      })
+    }
+
+    if (session.challengeId && challengeSubmissionRecorder.current !== session.result) {
+      challengeSubmissionRecorder.current = session.result
+      setChallengeSubmission({
+        id: createChallengeSeed(),
+        player: `Player ${challengeResults.length + 1}`,
+        ...session.result,
+      })
+    }
+  }, [challengeResults.length, recordGame, session])
 
   function beginGame() {
     const questions = playgroundQuestions.filter((question) => (
@@ -65,11 +129,60 @@ function Playground({ onBack }) {
       && question.difficulty === difficulty
       && selectedMode.types.includes(question.type)
     ))
-    const seed = createGameSeed()
+    const seed = challenge?.seed || createGameSeed()
     sessionRecorder.current = null
+    challengeSubmissionRecorder.current = null
+    setChallengeSubmission(null)
     setDraftAnswer(null)
-    startGame({ questions, seed, packId: selectedPack.id, packTitle: selectedPack.title, modeTitle: selectedMode.title, difficulty,
+    startGame({
+      questions,
+      seed,
+      packId: selectedPack.id,
+      packTitle: selectedPack.title,
+      modeTitle: selectedMode.title,
+      difficulty,
+      challengeId: challenge?.seed || null,
     })
+  }
+
+  function createChallenge() {
+    setChallenge({
+      seed: createChallengeSeed(),
+      packId: selectedPack.id,
+      modeId: selectedMode.id,
+      difficulty,
+    })
+    setChallengeResults([])
+    setChallengeSubmission(null)
+    setPlayerName('')
+    setShareStatus('')
+    setLinkError(null)
+  }
+
+  function clearChallenge() {
+    setChallenge(null)
+    setChallengeResults([])
+    setChallengeSubmission(null)
+    setPlayerName('')
+    setShareStatus('')
+    const url = new URL(window.location.href)
+    ;['challenge', 'pack', 'mode', 'difficulty', 'results'].forEach((key) => url.searchParams.delete(key))
+    setLinkError(null)
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`)
+  }
+
+  async function copyLink(link, label) {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        setShareStatus('Clipboard access is unavailable. Select the link and copy it manually.')
+        return
+      }
+
+      await navigator.clipboard.writeText(link)
+      setShareStatus(`${label} copied. Paste it into any messaging app.`)
+    } catch {
+      setShareStatus('Could not copy the link. Select it and copy it manually.')
+    }
   }
 
   function leaveSession() {
@@ -100,7 +213,7 @@ function Playground({ onBack }) {
       <section className="grid gap-5" aria-label="Game session">
        <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-         <p className="pixel-kicker m-0">{session.packTitle} / {session.modeTitle}</p>
+         <p className="pixel-kicker m-0">{session.packTitle} / {session.modeTitle}{session.challengeId ? ' / Friend challenge' : ''}</p>
          <h1 className="m-0 mt-1 text-2xl font-extrabold">{session.difficulty} round</h1>
         </div>
         <button className="game-button" type="button" onClick={leaveSession}>Exit game</button>
@@ -161,9 +274,32 @@ function Playground({ onBack }) {
       
        ) : session?.isComplete ? (
        <section className="grid gap-4" aria-label="Game results">
-        <p className="pixel-kicker m-0">{session.packTitle} / {session.modeTitle}</p>
+        <p className="pixel-kicker m-0">{session.packTitle} / {session.modeTitle}{session.challengeId ? ' / Friend challenge' : ''}</p>
         <h1 className="pixel-title m-0">Round complete!</h1>
          <p className="pixel-info m-0">You scored <strong>{session.result.score} points</strong> and answered{' '}<strong>{session.result.correctAnswers} of {session.result.questionsAnswered}</strong>{' '}correct in {formatTime(session.result.elapsedSeconds)}.</p>
+
+        {session.challengeId ? (
+         <div className="grid gap-3 rounded border-2 border-slate-300 p-4">
+          <h2 className="m-0 text-lg font-extrabold">Share your result</h2>
+          <label className="grid gap-2 font-bold">Your name
+           <input className="pixel-field font-normal" type="text" maxLength={40} value={playerName} onChange={(event) => setPlayerName(event.target.value)} placeholder={challengeSubmission?.player || 'Add a name'} autoComplete="nickname" />
+          </label>
+          
+          {resultLink ? (
+           <>
+            <label className="grid gap-2 font-bold">Result link
+             <input className="pixel-field text-sm font-normal" type="text" readOnly value={resultLink} onFocus={(event) => event.target.select()} />
+            </label>
+            <button className="game-button" type="button" onClick={() => copyLink(resultLink, 'Result link')}>Copy result link</button>
+            {shareStatus ? <p className="m-0 text-sm text-slate-700" role="status">{shareStatus}</p> : null}
+           </>
+          ) : (
+           <p className="m-0 text-sm text-amber-900">This challenge already has the maximum of {MAX_CHALLENGE_RESULTS} shared results.</p>
+            )}
+           <ChallengeScoreboard results={resultLinkResults} />
+           <p className="m-0 text-sm text-slate-600">Send this link back to the challenge creator to compare scores. Anyone can edit a shared result because this game has no server.</p>
+          </div>
+         ) : null}
          
          {session.result.score >= (progress.personalBests[`${session.packId}:${session.difficulty}`] || 0) ? (
           <p className="pixel-quest my-0"><strong>New personal best!</strong><span>Great work — your score is saved for this pack and difficulty.</span></p>
@@ -171,7 +307,10 @@ function Playground({ onBack }) {
           
           <div className="flex flex-wrap gap-3">
            <button className="game-button-primary" type="button" onClick={beginGame}>Play again</button>
-           <button className="game-button" type="button" onClick={leaveSession}>Choose another game</button>
+           <button className="game-button" type="button" onClick={() => {
+             leaveSession()
+             if (challenge) clearChallenge()
+           }}>Choose another game</button>
           </div>
          </section>
          
@@ -184,16 +323,20 @@ function Playground({ onBack }) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-           <label className="grid gap-2 font-bold">Topic pack
-           <select className="pixel-field" value={packId} onChange={(event) => setPackId(event.target.value)}>
+           <label className="grid gap-2 font-bold">
+           <span className="flex items-center gap-2">
+            <PackIcon aria-hidden="true" size={18} />
+            Topic pack
+           </span>
+           <select className="pixel-field" value={packId} disabled={Boolean(challenge)} onChange={(event) => setPackId(event.target.value)}>
             {playgroundPacks.map((pack) => (
-            <option key={pack.id} value={pack.id}>{pack.icon} {pack.title}</option>
+            <option key={pack.id} value={pack.id}>{pack.title}</option>
             ))}
            </select>
            </label>
            
            <label className="grid gap-2 font-bold">Game mode
-           <select className="pixel-field" value={modeId} onChange={(event) => setModeId(event.target.value)}>
+           <select className="pixel-field" value={modeId} disabled={Boolean(challenge)} onChange={(event) => setModeId(event.target.value)}>
             {gameModes.map((mode) => (
             <option key={mode.id} value={mode.id}>{mode.title}</option>
             ))}
@@ -201,13 +344,31 @@ function Playground({ onBack }) {
             </label>
             
             <label className="grid gap-2 font-bold">Difficulty
-            <select className="pixel-field" value={difficulty} onChange={(event) => setDifficulty(event.target.value)}>
+            <select className="pixel-field" value={difficulty} disabled={Boolean(challenge)} onChange={(event) => setDifficulty(event.target.value)}>
               {playgroundDifficulties.map((level) => <option key={level} value={level}>{level}</option>)}
             </select>
             </label>
            </div>
 
            <p className="m-0 text-sm text-slate-600">{selectedMode.description}</p>
+
+           {linkError ? <p className="m-0 rounded border border-amber-700 bg-amber-50 p-3 text-amber-950" role="alert">{linkError}</p> : null}
+
+           {challenge ? (
+            <div className="grid gap-3 rounded border-2 border-[#1c2b4a] bg-white p-4">
+             <h2 className="m-0 text-lg font-extrabold">Friend challenge ready</h2>
+             <p className="m-0 text-sm text-slate-700">Share this unique link. Everyone who opens it gets the same {selectedPack.title} · {selectedMode.title} · {difficulty} round.</p>
+             <label className="grid gap-2 font-bold">Challenge link
+              <input className="pixel-field text-sm font-normal" type="text" readOnly value={challengeLink} onFocus={(event) => event.target.select()} />
+             </label>
+             <div className="flex flex-wrap gap-3">
+              <button className="game-button" type="button" onClick={() => copyLink(challengeLink, 'Challenge link')}>Copy challenge link</button>
+              <button className="game-button" type="button" onClick={clearChallenge}>Choose another game</button>
+             </div>
+             <p className="m-0 text-sm text-slate-600">No account or backend is used. Friends can exchange result links to compare scores; results are self-reported. The app must be hosted at a URL your friends can access.</p>
+             <ChallengeScoreboard results={challengeResults} />
+            </div>
+           ) : null}
 
            <div className="pixel-quest my-0">
             <strong>Your progress</strong>
@@ -216,9 +377,21 @@ function Playground({ onBack }) {
             </span>
            </div>
 
-          <button className="game-button-primary justify-self-start px-5 py-3" type="button" onClick={beginGame}>
-           Start {selectedMode.title}
-          </button>
+          {shareStatus ? <p className="m-0 text-sm text-slate-700" role="status">{shareStatus}</p> : null}
+          <div className="flex flex-wrap gap-3">
+           {challenge ? (
+            <button className="game-button-primary justify-self-start px-5 py-3" type="button" onClick={beginGame}>
+             Start this challenge
+            </button>
+           ) : (
+            <>
+             <button className="game-button" type="button" onClick={createChallenge}>Challenge friends</button>
+             <button className="game-button-primary justify-self-start px-5 py-3" type="button" onClick={beginGame}>
+              Start {selectedMode.title}
+             </button>
+            </>
+           )}
+          </div>
          </section>
          )}
        </div>
