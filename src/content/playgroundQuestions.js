@@ -2,7 +2,6 @@ export const playgroundPacks = [
   {
     id: 'python',
     title: 'Python',
-    icon: '🐍',
     concepts: [
       { term: 'Variable', definition: 'A named place to store a value.', falseClaim: 'A command that always repeats code.' },
       { term: 'Loop', definition: 'A structure that repeats instructions.', falseClaim: 'A container that stores one named value.' },
@@ -37,7 +36,6 @@ export const playgroundPacks = [
   {
     id: 'web',
     title: 'Web',
-    icon: '🌐',
     concepts: [
       { term: 'HTML', definition: 'Markup that gives web page content its structure.', falseClaim: 'A database language that stores web pages.' },
       { term: 'CSS', definition: 'Rules that control how web content looks.', falseClaim: 'A markup tag that creates a database table.' },
@@ -72,7 +70,6 @@ export const playgroundPacks = [
   {
     id: 'databases',
     title: 'Databases',
-    icon: '🗄️',
     concepts: [
       { term: 'Table', definition: 'A database structure organized into rows and columns.', falseClaim: 'A command that encrypts a network connection.' },
       { term: 'Primary key', definition: 'A column or set of columns that uniquely identifies a row.', falseClaim: 'A duplicate value shared by every row.' },
@@ -107,7 +104,6 @@ export const playgroundPacks = [
   {
     id: 'networking',
     title: 'Networking',
-    icon: '📡',
     concepts: [
       { term: 'Router', definition: 'A device that forwards traffic between networks.', falseClaim: 'A file format used to style web pages.' },
       { term: 'DNS', definition: 'A system that helps translate domain names to IP addresses.', falseClaim: 'A database command that deletes a table.' },
@@ -142,7 +138,6 @@ export const playgroundPacks = [
   {
     id: 'cybersecurity',
     title: 'Cybersecurity',
-    icon: '🛡️',
     concepts: [
       { term: 'Least privilege', definition: 'Giving an account only the access it needs.', falseClaim: 'Giving every account administrator access.' },
       { term: 'Multi-factor authentication', definition: 'Using more than one kind of proof to verify an identity.', falseClaim: 'Reusing one password on multiple sites.' },
@@ -177,7 +172,6 @@ export const playgroundPacks = [
   {
     id: 'general',
     title: 'General Computing',
-    icon: '💻',
     concepts: [
       { term: 'CPU', definition: 'A processor that executes program instructions.', falseClaim: 'Temporary memory that loses contents when power is off.' },
       { term: 'RAM', definition: 'Fast, temporary memory used by running programs.', falseClaim: 'A permanent folder used to organize files.' },
