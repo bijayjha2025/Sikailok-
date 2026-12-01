@@ -1,3 +1,5 @@
+import { Check } from 'lucide-react'
+
 function QuestionList({ questions, activeId, solvedIds, onSelect }) {
   if (!questions.length) {
     return <p className="m-2 text-sm">No questions match those filters. Clear a filter to see more.</p>
@@ -14,7 +16,7 @@ function QuestionList({ questions, activeId, solvedIds, onSelect }) {
       <button className={`grid w-full cursor-pointer gap-1 border-2 p-3 text-left ${isActive ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-white hover:border-[#1c2b4a]'}`} type="button" onClick={() => onSelect(question)} aria-current={isActive ? 'true' : undefined}>
       <span className="flex items-start justify-between gap-2 font-bold">
        <span>{question.title}</span>
-       {isSolved && <span className="text-green-800" aria-label="Solved">✓</span>}
+       {isSolved && <Check className="text-green-800" size={18} strokeWidth={3} aria-label="Solved" />}
       </span>
       <span className="text-xs text-slate-600">{question.topic} · {question.difficulty} · {question.language.toUpperCase()}</span>
       </button>

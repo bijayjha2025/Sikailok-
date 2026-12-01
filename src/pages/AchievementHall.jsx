@@ -4,7 +4,14 @@ import { findFixExercises, dryRunExercises } from '../content/computerLabExercis
 import { projectExercises, dataLabExercises } from '../content/computerLabPracticalExercises.js'
 import { playgroundPacks } from '../content/playgroundQuestions.js'
 import { motion } from 'motion/react'
-import { Award, BadgeCheck, BookMarked, BookOpen, Brain, Bug, CheckCircle2, Code2, CircleDollarSign, Coins, Compass, Cpu, Crown, Crosshair,Database, Flame, FlaskConical, Gamepad2, Gem, Gauge, Globe2, GraduationCap, Lightbulb, Medal, Microscope, Layers3, Network, Percent, Rocket, ShieldCheck, Target, TrendingUp, Star, Trophy, UserRound, Zap } from 'lucide-react'
+import { ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Bug, CheckCircle2, Code2, CircleDollarSign, Coins, Compass, Cpu, Crown, Crosshair, Database, Flame, FlaskConical, Gamepad2, Gem, Gauge, Globe2, GraduationCap, Lightbulb, Medal, Microscope, Layers3, Network, Percent, Rocket, ShieldCheck, Target, TrendingUp, Star, Trophy, UserRound, Zap } from 'lucide-react'
+import { MEDALS, PAR_TIME_MS } from '../content/achievementCatalog.js'
+import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
+import { useAchievements } from '../hooks/useAchievements.js'
+import PlayerBanner from '../components/achievementHall/PlayerBanner.jsx'
+import StatsStrip from '../components/achievementHall/StatsStrip.jsx'
+import SubjectShelf from '../components/achievementHall/SubjectShelf.jsx'
+import BadgeGrid from '../components/achievementHall/BadgeGrid.jsx'
 
 const achievementIcons = {
   'Campus Student': UserRound,
@@ -60,7 +67,11 @@ function readStorage(key, fallback) {
   }
 }
 
-function AchievementHall({ onBack, onNavigate }) {
+const minutes = (ms) => `${ms / 60000} min`
+
+function AchievementHall({ onBack, onNavigate, onOpenExams }) {
+  const practiceProgress = usePracticeProgress()
+  const practiceAchievements = useAchievements(practiceQuestions, practiceProgress.entries)
   const profile = readStorage('main-school-profile', {})
   const practice = readStorage('examinationHall.progress.v1', {})
   const lab = readStorage('computer-lab.progress.v1', [])
@@ -349,9 +360,36 @@ function AchievementHall({ onBack, onNavigate }) {
             <p className="pixel-kicker">Sikailok Academy / Location</p>
             <h1 className="pixel-title m-0">Achievement Hall</h1>
             <p className="pixel-info m-0">
-              Your learning badges are updated from progress saved across the campus.
+              Track your campus-wide learning badges and timed Examination Hall achievements.
             </p>
+            {onOpenExams && (
+              <button className="game-button-primary justify-self-start" type="button" onClick={onOpenExams}>
+                Practise in the Examination Hall <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            )}
           </div>
+
+          <PlayerBanner rank={practiceAchievements.rank} totals={practiceAchievements.totals} streak={practiceAchievements.streak} trophies={practiceAchievements.trophies} />
+          <StatsStrip totals={practiceAchievements.totals} streak={practiceAchievements.streak} />
+
+          <section className="grid gap-3" aria-label="Practice subjects">
+            <h2 className="m-0 text-xl font-extrabold">Practice subjects</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {practiceAchievements.subjects.map((subject) => <SubjectShelf key={subject.id} subject={subject} />)}
+            </div>
+          </section>
+
+          <BadgeGrid badges={practiceAchievements.badges} unlockedAt={practiceAchievements.unlockedAt} />
+
+          <section className="pixel-info m-0 grid gap-1 text-sm" aria-label="How medals work">
+            <strong>How medals work</strong>
+            <p className="m-0 flex flex-wrap items-center gap-1">
+              {(() => { const Icon = MEDALS.gold.icon; return <Icon size={16} aria-label="Gold medal" /> })()} Gold: solved within the par time ({minutes(PAR_TIME_MS.Easy)} Easy, {minutes(PAR_TIME_MS.Medium)} Medium, {minutes(PAR_TIME_MS.Hard)} Hard) without opening the example solution.
+              {(() => { const Icon = MEDALS.silver.icon; return <Icon size={16} aria-label="Silver medal" /> })()} Silver: within double the par time, also without the solution.
+              {(() => { const Icon = MEDALS.bronze.icon; return <Icon size={16} aria-label="Bronze medal" /> })()} Bronze: any other solve.
+            </p>
+            <p className="m-0">Only active time counts, so a long break will not ruin your record. Questions marked done by hand (HTML and CSS) are not timed.</p>
+          </section>
 
           <div className="pixel-quest my-0">
             <strong>Achievement progress</strong>

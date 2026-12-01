@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import NotesViewer from '../components/library/NotesViewer'
 import PixelScene from './PixelScene'
 
@@ -76,7 +77,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
     <main className="pixel-page">
       <header className="pixel-page-header">
         <button className="game-button" type="button" onClick={onBack}>
-          <span aria-hidden="true">←</span> Back to campus
+          <span aria-hidden="true"><ArrowLeft size={16} /></span> Back to campus
         </button>
         <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
       </header>
@@ -133,7 +134,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                 type="button"
                 onClick={() => onNavigate(`/library/${subject}`)}
               >
-                ← Back to {selectedSubject.title} chapters
+                <ArrowLeft size={16} aria-hidden="true" /> Back to {selectedSubject.title} chapters
               </button>
               <p className="pixel-kicker">
                 Sikailok Academy / {selectedSubject.title} / {currentLesson.chapterTitle}
@@ -146,7 +147,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                     type="button"
                     onClick={() => onNavigate(subjectLessons[currentIndex - 1].route)}
                   >
-                    ← Previous: {subjectLessons[currentIndex - 1].title}
+                    <ArrowLeft size={16} aria-hidden="true" /> Previous: {subjectLessons[currentIndex - 1].title}
                   </button>
                 ) : <span />}
                 {currentIndex < subjectLessons.length - 1 ? (
@@ -155,7 +156,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                     type="button"
                     onClick={() => onNavigate(subjectLessons[currentIndex + 1].route)}
                   >
-                    Next: {subjectLessons[currentIndex + 1].title} →
+                    Next: {subjectLessons[currentIndex + 1].title} <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 ) : null}
               </nav>
@@ -167,7 +168,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                 type="button"
                 onClick={() => onNavigate('/library')}
               >
-                ← Back to subjects
+                <ArrowLeft size={16} aria-hidden="true" /> Back to subjects
               </button>
               <p className="pixel-kicker">Sikailok Academy / Subject</p>
               <h1 className="pixel-title m-0">{selectedSubject.title}</h1>

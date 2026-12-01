@@ -1,9 +1,15 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 
-function QuestionPanel({ question, position, total, solved, onToggleSolved, onNext, onPrevious, hasNext, hasPrevious }) {
+function QuestionPanel({ question, position, total, solved, onToggleSolved, onSolutionOpened, onNext, onPrevious, hasNext, hasPrevious }) {
   const [showSolution, setShowSolution] = useState(false)
   const checkedByRunner = question.expected !== undefined
+
+  function toggleSolution() {
+    if (!showSolution) onSolutionOpened?.()
+    setShowSolution((value) => !value)
+  }
 
   return (
    <article className="pixel-quest my-0">
@@ -13,7 +19,7 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onNe
     </div>
 
     <h2 className="m-0 text-xl font-extrabold">{question.title}
-    {solved && <span className="ml-2 text-base text-green-800">✓ Solved</span>}</h2>
+    {solved && <span className="ml-2 inline-flex items-center gap-1 text-base text-green-800"><Check size={16} strokeWidth={3} aria-hidden="true" /> Solved</span>}</h2>
     <p className="m-0 whitespace-pre-line leading-6">{question.prompt}</p>
 
     <AnimatePresence initial={false}>
@@ -36,14 +42,14 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onNe
     </AnimatePresence>
 
     <div className="flex flex-wrap items-center gap-2">
-     <button className="game-button" type="button" onClick={() => setShowSolution((value) => !value)}>{showSolution ? 'Hide example solution' : 'Show example solution'}</button>
+     <button className="game-button" type="button" onClick={toggleSolution}>{showSolution ? 'Hide example solution' : 'Show example solution'}</button>
       {!checkedByRunner && (
      <button className="game-button" type="button" onClick={onToggleSolved}>{solved ? 'Mark as not done' : 'Mark as done'}</button>
      )}
      <span className="flex-1" />
-     <button className="game-button" type="button" onClick={onPrevious} disabled={!hasPrevious}>← Previous</button>
+     <button className="game-button" type="button" onClick={onPrevious} disabled={!hasPrevious}><ArrowLeft size={16} aria-hidden="true" /> Previous</button>
      <span className="text-xs font-semibold text-slate-600">{position} / {total}</span>
-     <button className="game-button" type="button" onClick={onNext} disabled={!hasNext}>Next →</button>
+     <button className="game-button" type="button" onClick={onNext} disabled={!hasNext}>Next <ArrowRight size={16} aria-hidden="true" /></button>
     </div>
    </article>
   )

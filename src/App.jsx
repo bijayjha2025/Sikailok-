@@ -49,7 +49,7 @@ function App() {
     <AnimatePresence mode="wait">
      {Page ? (
       <motion.div key={path} className="min-h-screen" initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, scale: 0.995, filter: 'blur(4px)' }} transition={{ duration: 0.56, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: '50% 12%' }}>
-       <Page onBack={() => navigate('/')} onNavigate={navigate} subject={libraryRoute ? libraryRoute[1] : null} chapterSlug={libraryRoute ? libraryRoute[2] : null} lessonSlug={libraryRoute ? libraryRoute[3] || libraryRoute[4] : null} />
+       <Page onBack={() => navigate('/')} onNavigate={navigate} onOpenAchievements={() => navigate('/achievement-hall')} onOpenExams={() => navigate('/examination-hall')} subject={libraryRoute ? libraryRoute[1] : null} chapterSlug={libraryRoute ? libraryRoute[2] : null} lessonSlug={libraryRoute ? libraryRoute[3] || libraryRoute[4] : null} />
        </motion.div>
        ) : (
        <motion.main key="campus" className="min-h-screen p-3" initial={{ opacity: 0, scale: 0.99, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 1.005, filter: 'blur(4px)' }} transition={{ duration: 0.58, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: 'center center' }}>
