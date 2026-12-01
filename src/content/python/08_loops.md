@@ -7,7 +7,7 @@ Python provides two main types of loops:
 2. `while` loop
 
 ## 1. `for` Loop
-A **`for` loop** is used to iterate over a sequence (such as a list, string, or range) and execute a block of code for each item.
+A `for` loop is used to iterate over a sequence (such as a list, string, or range) and execute a block of code for each item.
 
 ### Syntax
 ```python
@@ -16,14 +16,14 @@ for variable in sequence:
 ```
 
 ### Example
-**Program to print numbers from 0 to 4:**
+Program to print numbers from 0 to 4:
 
 ```python
 for i in range(5):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 0
 1
@@ -35,7 +35,7 @@ for i in range(5):
 Here, `range(5)` generates the numbers 0, 1, 2, 3, and 4. Therefore, the loop executes five times.
 
 ## `range()` Function
-The **`range()` function generates a sequence of numbers**. It has three common forms:
+The `range()` function generates a sequence of numbers. It has three common forms:
 
 ### a. `range(stop)`
 Generates numbers starting from 0 up to, but not including, the stop value.
@@ -45,7 +45,7 @@ for i in range(5):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 0
 1
@@ -61,7 +61,7 @@ for i in range(2, 7):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 2
 3
@@ -77,7 +77,7 @@ for i in range(1, 10, 2):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 1
 3
@@ -87,13 +87,13 @@ for i in range(1, 10, 2):
 ```
 
 A negative step can be used to count backwards.
-**Example:**
+Example:
 ```python
 for i in range(5, 0, -1):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 5
 4
@@ -112,7 +112,7 @@ for ch in name:
     print(ch)
 ```
 
-**Output:**
+Output:
 ```text
 P
 y
@@ -125,7 +125,7 @@ n
 Here, the loop accesses and prints each character of the string one by one.
 
 ## 2. `while` Loop
-A **`while` loop** executes a block of code repeatedly as long as the given condition is `True`.
+A `while` loop executes a block of code repeatedly as long as the given condition is `True`.
 
 ### Syntax
 ```python
@@ -134,7 +134,7 @@ while condition:
 ```
 
 ### Example
-**Program to print numbers from 1 to 5:**
+Program to print numbers from 1 to 5:
 
 ```python
 i = 1
@@ -143,7 +143,7 @@ while i <= 5:
     i += 1
 ```
 
-**Output:**
+Output:
 ```text
 1
 2
@@ -163,7 +163,7 @@ When `i` becomes 6, the condition becomes `False`, and the loop stops.
 > **Important:** If the condition never becomes `False`, the loop may run indefinitely. Such a loop is called an infinite loop.
 
 ## 3. Nested Loop
-A loop written inside another loop is called a **nested loop**.
+A loop written inside another loop is called a nested loop.
 
 ### Example
 ```python
@@ -172,7 +172,7 @@ for i in range(1, 4):
         print(i, j)
 ```
 
-**Output:**
+Output:
 
 ```text
 1 1
@@ -194,7 +194,7 @@ Loop control statements are used to change the normal execution of a loop. Pytho
 ### a. `break` Statement
 The `break` statement immediately terminates the loop when it is executed.
 
-**Example:**
+Example:
 ```python
 for i in range(1, 6):
     if i == 4:
@@ -202,7 +202,7 @@ for i in range(1, 6):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 1
 2
@@ -214,7 +214,7 @@ When `i` becomes 4, the `break` statement terminates the loop.
 ### b. `continue` Statement
 The `continue` statement skips the remaining statements in the current iteration and moves to the next iteration.
 
-**Example:**
+Example:
 ```python
 for i in range(1, 6):
     if i == 3:
@@ -222,7 +222,7 @@ for i in range(1, 6):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 1
 2
@@ -235,7 +235,7 @@ When `i` becomes 3, the statement is skipped for that iteration.
 ### c. `pass` Statement
 The `pass` statement does nothing. It is used as a placeholder when a statement is required syntactically, but no action is needed yet.
 
-**Example:**
+Example:
 ```python
 for i in range(1, 6):
     if i == 3:
@@ -243,7 +243,7 @@ for i in range(1, 6):
     print(i)
 ```
 
-**Output:**
+Output:
 ```text
 1
 2

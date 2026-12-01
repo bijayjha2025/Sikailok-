@@ -1,7 +1,7 @@
 # Dictionary in Python
-A **dictionary** is a collection of data stored in key-value pairs. Each value is accessed using its corresponding key instead of an index number. A dictionary is created using curly brackets `{}`.
+A dictionary is a collection of data stored in key-value pairs. Each value is accessed using its corresponding key instead of an index number. A dictionary is created using curly brackets `{}`.
 
-## Syntax
+Syntax
 ```python
 dictionary_name = {
     key1: value1,
@@ -9,7 +9,7 @@ dictionary_name = {
 }
 ```
 
-## Example
+Example
 ```python
 student = {
     "name": "Arjun",
@@ -19,7 +19,7 @@ student = {
 print(student)
 ```
 
-**Output:**
+Output:
 ```text
 {'name': 'Arjun', 'age': 16, 'grade': 10}
 ```
@@ -36,7 +36,7 @@ print(student)
 ## Accessing Dictionary Values
 We can access a value using its corresponding key.
 
-### Example
+Example
 ```python
 student = {
     "name": "Arjun",
@@ -48,7 +48,7 @@ print(student["age"])
 print(student["grade"])
 ```
 
-**Output:**
+Output:
 ```text
 Arjun
 16
@@ -69,7 +69,7 @@ print(student.get("age"))
 print(student.get("address"))
 ```
 
-**Output:**
+Output:
 ```text
 Arjun
 16
@@ -91,7 +91,7 @@ student["grade"] = 10
 print(student)
 ```
 
-**Output:**
+Output:
 ```text
 {'name': 'Arjun', 'age': 16, 'grade': 10}
 ```
@@ -110,7 +110,7 @@ student["age"] = 17
 print(student)
 ```
 
-**Output:**
+Output:
 ```text
 {'name': 'Arjun', 'age': 17, 'grade': 10}
 ```
@@ -128,7 +128,7 @@ student = {
 print(student.keys())
 ```
 
-**Output:**
+Output:
 ```text
 dict_keys(['name', 'age', 'grade'])
 ```
@@ -145,7 +145,7 @@ student = {
 print(student.values())
 ```
 
-**Output:**
+Output:
 ```text
 dict_values(['Arjun', 16, 10])
 ```
@@ -162,7 +162,7 @@ student = {
 print(student.items())
 ```
 
-**Output:**
+Output:
 ```text
 dict_items([('name', 'Arjun'), ('age', 16), ('grade', 10)])
 ```
@@ -180,7 +180,7 @@ student.update({"grade": 10, "age": 17})
 print(student)
 ```
 
-**Output:**
+Output:
 ```text
 {'name': 'Arjun', 'age': 17, 'grade': 10}
 ```
@@ -198,7 +198,7 @@ student.pop("age")
 print(student)
 ```
 
-**Output:**
+Output:
 ```text
 {'name': 'Arjun', 'grade': 10}
 ```
@@ -216,7 +216,7 @@ student.popitem()
 print(student)
 ```
 
-**Output:**
+Output:
 ```text
 {'name': 'Arjun', 'age': 16}
 ```
@@ -234,7 +234,7 @@ student.clear()
 print(student)
 ```
 
-**Output:**
+Output:
 ```text
 {}
 ```
@@ -250,7 +250,7 @@ student = {
 print(len(student))
 ```
 
-**Output:**
+Output:
 ```text
 3
 ```
@@ -269,7 +269,7 @@ for key in student:
     print(key)
 ```
 
-**Output:**
+Output:
 ```text
 name
 age
@@ -287,7 +287,7 @@ for value in student.values():
     print(value)
 ```
 
-**Output:**
+Output:
 ```text
 Arjun
 16
@@ -305,7 +305,7 @@ for key, value in student.items():
     print(key, ":", value)
 ```
 
-**Output:**
+Output:
 ```text
 name : Arjun
 age : 16

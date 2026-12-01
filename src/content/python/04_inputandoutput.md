@@ -13,7 +13,7 @@ print(value)
 print("Hello, World!")
 ```
 
-**Output:**
+Output:
 ```text
 Hello, World!
 ```
@@ -24,7 +24,7 @@ print(100)
 print(25.5)
 ```
 
-**Output:**
+Output:
 ```text
 100
 25.5
@@ -38,7 +38,7 @@ print(name)
 print(age)
 ```
 
-**Output:**
+Output:
 ```text
 Tommy
 15
@@ -51,7 +51,7 @@ age = 15
 print(name, age)
 ```
 
-**Output:**
+Output:
 ```text
 Tommy 15
 ```
@@ -63,7 +63,7 @@ age = 15
 print("My name is", name, "and I am", age, "years old.")
 ```
 
-**Output:**
+Output:
 ```text
 My name is Tommy and I am 15 years old.
 ```
@@ -84,7 +84,7 @@ name = input("Enter your name: ")
 print("Your name is", name)
 ```
 
-**Output:**
+Output:
 ```text
 Enter your name: Arjun
 Your name is Arjun
@@ -96,7 +96,7 @@ age = input("Enter your age: ")
 print("Your age is", age)
 ```
 
-**Output:**
+Output:
 ```text
 Enter your age: 16
 Your age is 16
@@ -114,7 +114,7 @@ print("Address:", address)
 print("Age:", age)
 ```
 
-**Output:**
+Output:
 ```text
 Enter your name: Arjun
 Enter your address: Palpa
@@ -135,7 +135,7 @@ sum = num1 + num2
 print("Sum =", sum)
 ```
 
-**Output:**
+Output:
 ```text
 Enter first number: 10
 Enter second number: 20
@@ -162,7 +162,7 @@ Escape sequences are special characters used inside strings to perform specific 
 print("Hello\nEveryone")
 ```
 
-**Output:**
+Output:
 ```text
 Hello
 Everyone
@@ -174,7 +174,7 @@ Everyone
 print("Hello\tWorld")
 ```
 
-**Output:**
+Output:
 ```text
 Hello    World
 # Here, `\t` creates a horizontal tab space.
@@ -185,7 +185,7 @@ Hello    World
 print("C:\\Python")
 ```
 
-**Output:**
+Output:
 ```text
 C:\Python
 ```
@@ -195,7 +195,7 @@ C:\Python
 print('It\'s Python')
 ```
 
-**Output:**
+Output:
 ```text
 It's Python
 ```
@@ -205,7 +205,7 @@ It's Python
 print("He said \"Hello\"")
 ```
 
-**Output:**
+Output:
 ```text
 He said "Hello"
 ```

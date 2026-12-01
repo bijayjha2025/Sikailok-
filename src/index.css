@@ -9,6 +9,10 @@
     text-rendering: optimizeLegibility;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     min-width: 320px;
@@ -19,25 +23,50 @@
 @layer components {
   .game-button {
     @apply rounded-[3px] border-2 border-[#1c2b4a] bg-white px-[10px] py-[6px] text-sm text-[#1c2b4a] cursor-pointer;
+    transform: scale(1);
+    transition: transform 160ms ease, color 160ms ease, background-color 160ms ease;
   }
 
   .game-button:hover,
   .game-button:focus-visible {
     @apply bg-[#ffd23f] outline-none;
+    transform: translate(-1px, -1px) scale(1.02);
+  }
+
+  .game-button:focus-visible {
+    box-shadow: inset 0 0 0 2px #b68a00;
+  }
+
+  .game-button:active {
+    transform: translate(0, 0) scale(.99);
   }
 
   .game-button-primary {
     @apply rounded-[3px] border-2 border-[#1c2b4a] bg-[#ffd23f] px-[10px] py-[6px] text-sm font-bold text-[#1c2b4a] cursor-pointer;
+    transform: scale(1);
+    transition: transform 160ms ease, color 160ms ease, background-color 160ms ease;
   }
 
   .game-button-primary:hover,
   .game-button-primary:focus-visible {
     @apply outline-none;
+    background-color: #ffe57a;
+    transform: translate(-1px, -1px) scale(1.02);
+  }
+
+  .game-button-primary:focus-visible {
+    box-shadow: inset 0 0 0 2px #b68a00;
+  }
+
+  .game-button-primary:active {
+    transform: translate(0, 0) scale(.99);
   }
 
   .pixel-page {
     @apply min-h-screen p-3;
-    background: #e8f1fb;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .86), transparent 34rem),
+      linear-gradient(160deg, #edf6ff 0%, #e8f1fb 52%, #dce9f5 100%);
     color: #1c2b4a;
   }
 
@@ -53,6 +82,7 @@
     overflow: hidden;
     border: 4px solid #1c2b4a;
     background: #7ec6f2;
+    box-shadow: 5px 5px 0 rgba(28, 43, 74, .16);
   }
 
   .pixel-scene svg {
@@ -66,6 +96,23 @@
     border: 3px solid #1c2b4a;
     background: #fff;
     box-shadow: 5px 5px 0 #1c2b4a;
+  }
+
+  .pixel-page button {
+    transition: transform 160ms ease, color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .pixel-page button:hover:not(:disabled),
+  .pixel-page button:focus-visible:not(:disabled) {
+    transform: translate(-1px, -1px) scale(1.02);
+  }
+
+  .pixel-page button:active:not(:disabled) {
+    transform: translate(0, 0) scale(.99);
+  }
+
+  .pixel-page button:disabled {
+    cursor: not-allowed;
   }
 
   .pixel-kicker {
@@ -84,6 +131,15 @@
     line-height: 1.5;
   }
 
+  .pixel-page [role="alert"],
+  .pixel-page [role="status"]:not([data-motion="managed"]) {
+    animation: feedback-arrive 220ms ease-out both;
+  }
+
+  .pixel-page [role="progressbar"] > div {
+    transition: width 420ms cubic-bezier(.2, .75, .25, 1);
+  }
+
   .pixel-quest {
     @apply my-6 grid gap-1.5 p-3.5;
     border: 2px solid #1c2b4a;
@@ -93,9 +149,31 @@
 
   .pixel-field {
     @apply w-full rounded-[3px] border-2 border-[#1c2b4a] bg-white px-3 py-[9px] text-[#1c2b4a] outline-none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
   }
 
   .pixel-field:focus-visible {
     @apply ring-3 ring-[#ffd23f]/70;
+    border-color: #b68a00;
+  }
+}
+
+@keyframes feedback-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
