@@ -1,3 +1,5 @@
+import { motion } from 'motion/react'
+
 const scenes = {
   'main-school': {
     sign: 'SIKAILOK ACADEMY',
@@ -61,16 +63,22 @@ function PixelScene({ title, scene }) {
   const windowRows = [99, 134]
 
   return (
-   <div className="pixel-scene">
-    <svg viewBox="0 0 480 270" role="img" aria-label={`${title} pixel-art scene`} shapeRendering="crispEdges">
+   <motion.div className="pixel-scene" whileHover={{ boxShadow: '7px 7px 0 rgba(28, 43, 74, .24)' }} transition={{ duration: 0.24, ease: 'easeOut' }}>
+    <motion.svg  viewBox="0 0 480 270"  role="img" aria-label={`${title} pixel-art scene`} shapeRendering="crispEdges"
+     initial={{ opacity: 0, scale: 0.965, y: 10, filter: 'blur(4px)' }} animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+     transition={{ duration: 0.72, delay: 0.08, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: 'center center' }}>
      <rect width="480" height="270" fill="#7ec6f2" />
      <rect y="30" width="480" height="30" fill="#8fd0f5" />
      <rect y="60" width="480" height="30" fill="#a1daf7" />
-     <rect x="384" y="30" width="20" height="20" fill="#ffd23f" />
-     <rect x="64" y="38" width="48" height="8" fill="#f6f9ff" />
-     <rect x="72" y="30" width="32" height="8" fill="#f6f9ff" />
-     <rect x="276" y="64" width="40" height="8" fill="#f6f9ff" />
-     <rect x="284" y="56" width="24" height="8" fill="#f6f9ff" />
+     <motion.rect x="384" y="30" width="20" height="20" fill="#ffd23f" initial={{ opacity: 0.82, scale: 0.94 }} animate={{ opacity: [0.82, 1, 0.82], scale: [0.94, 1, 0.94] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />
+     <motion.g initial={{ x: -12 }} animate={{ x: 14 }} transition={{ duration: 18, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}>
+      <rect x="64" y="38" width="48" height="8" fill="#f6f9ff" />
+      <rect x="72" y="30" width="32" height="8" fill="#f6f9ff" />
+     </motion.g>
+     <motion.g initial={{ x: 15 }} animate={{ x: -18 }} transition={{ duration: 24, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}>
+      <rect x="276" y="64" width="40" height="8" fill="#f6f9ff" />
+      <rect x="284" y="56" width="24" height="8" fill="#f6f9ff" />
+     </motion.g>
      <path d="M0 142 44 106 88 132 140 94 194 137 250 101 306 132 360 96 420 133 480 104V183H0Z" fill="#8fa8cc" />
      <path d="M0 155 48 124 98 151 148 113 204 155 260 121 316 151 370 116 430 153 480 125V190H0Z" fill="#6c86b0" />
      <rect y="174" width="480" height="96" fill="#6dbb58" />
@@ -249,8 +257,8 @@ function PixelScene({ title, scene }) {
         <rect x="408" y="18" width="6" height="6" fill="#ffd23f" />
         <rect x="418" y="18" width="6" height="6" fill="#ff8fb8" />
         <rect x="428" y="18" width="6" height="6" fill="#fff" />
-      </svg>
-    </div>
+      </motion.svg>
+    </motion.div>
   )
 }
 
