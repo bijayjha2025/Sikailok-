@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Database, Globe2, Monitor, Network, ShieldCheck } from 'lucide-react'
 import { FaPython } from 'react-icons/fa'
 import { QuestionInteraction } from '../components/playground/QuestionTypes'
@@ -209,8 +210,17 @@ function Playground({ onBack }) {
      <PixelScene title="Playground" scene="playground" />
      <div className="pixel-panel mt-4 grid gap-5 p-4 sm:p-6">
      
+     <AnimatePresence mode="wait" initial={false}>
      {showSession ? (
-      <section className="grid gap-5" aria-label="Game session">
+      <motion.section
+       key="game-session"
+       className="grid gap-5"
+       aria-label="Game session"
+       initial={{ opacity: 0, y: 12 }}
+       animate={{ opacity: 1, y: 0 }}
+       exit={{ opacity: 0, y: -8 }}
+       transition={{ duration: 0.3, ease: [0.2, 0.72, 0.2, 1] }}
+      >
        <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
          <p className="pixel-kicker m-0">{session.packTitle} / {session.modeTitle}{session.challengeId ? ' / Friend challenge' : ''}</p>
@@ -230,7 +240,15 @@ function Playground({ onBack }) {
          <div className="h-full bg-[#ffd23f] transition-[width]" style={{ width: `${(session.questionIndex / session.rounds.length) * 100}%` }} />
         </div>
 
-        <div className="grid gap-3">
+        <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+         key={currentQuestion.id}
+         className="grid gap-3"
+         initial={{ opacity: 0, x: 14 }}
+         animate={{ opacity: 1, x: 0 }}
+         exit={{ opacity: 0, x: -10 }}
+         transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
+        >
          <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-[#e8f1fb] px-3 py-1 text-xs font-bold">{typeNames[currentQuestion.type]}</span>
           <span className="pixel-kicker">{currentQuestion.topic}</span>
@@ -241,14 +259,26 @@ function Playground({ onBack }) {
          <pre className="m-0 overflow-x-auto rounded bg-[#1c2b4a] p-4 font-mono text-sm text-white"><code>{currentQuestion.code}</code></pre>
          ) : null}
          <QuestionInteraction question={currentQuestion} answer={draftAnswer} onChange={setDraftAnswer} disabled={session.answeredCurrent} />
-        </div>
+        </motion.div>
+        </AnimatePresence>
 
-       {session.feedback ? (
-        <div className={`grid gap-1 rounded border-2 p-3 ${session.feedback.correct ? 'border-emerald-700 bg-emerald-50' : 'border-amber-700 bg-amber-50'}`} role="status">
-         <strong>{session.feedback.message}</strong>
-         <span>{session.feedback.explanation}</span>
-        </div>
+       <AnimatePresence initial={false}>
+        {session.feedback ? (
+         <motion.div
+          key="answer-feedback"
+          className={`grid gap-1 rounded border-2 p-3 ${session.feedback.correct ? 'border-emerald-700 bg-emerald-50' : 'border-amber-700 bg-amber-50'}`}
+          role="status"
+          data-motion="managed"
+          initial={{ opacity: 0, height: 0, y: 6 }}
+          animate={{ opacity: 1, height: 'auto', y: 0 }}
+          exit={{ opacity: 0, height: 0, y: -4 }}
+          transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
+         >
+          <strong>{session.feedback.message}</strong>
+          <span>{session.feedback.explanation}</span>
+         </motion.div>
         ) : null}
+       </AnimatePresence>
 
         {session.hintRevealed ? (
          <p className="pixel-quest my-0" role="note"><strong>Hint</strong><span>{currentQuestion.hint}</span></p>
@@ -270,10 +300,18 @@ function Playground({ onBack }) {
          </button>
         )}
        </div>
-       </section>
+       </motion.section>
       
        ) : session?.isComplete ? (
-       <section className="grid gap-4" aria-label="Game results">
+       <motion.section
+        key="game-results"
+        className="grid gap-4"
+        aria-label="Game results"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.3, ease: [0.2, 0.72, 0.2, 1] }}
+       >
         <p className="pixel-kicker m-0">{session.packTitle} / {session.modeTitle}{session.challengeId ? ' / Friend challenge' : ''}</p>
         <h1 className="pixel-title m-0">Round complete!</h1>
          <p className="pixel-info m-0">You scored <strong>{session.result.score} points</strong> and answered{' '}<strong>{session.result.correctAnswers} of {session.result.questionsAnswered}</strong>{' '}correct in {formatTime(session.result.elapsedSeconds)}.</p>
@@ -312,10 +350,18 @@ function Playground({ onBack }) {
              if (challenge) clearChallenge()
            }}>Choose another game</button>
           </div>
-         </section>
+         </motion.section>
          
          ) : (
-         <section className="grid gap-5" aria-label="Choose a practice game">
+         <motion.section
+          key="game-setup"
+          className="grid gap-5"
+          aria-label="Choose a practice game"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.3, ease: [0.2, 0.72, 0.2, 1] }}
+         >
           <div className="grid gap-2">
            <p className="pixel-kicker m-0">Sikailok Academy / Play &amp; Practice</p>
            <h1 className="pixel-title m-0">Playground</h1>
@@ -392,8 +438,9 @@ function Playground({ onBack }) {
             </>
            )}
           </div>
-         </section>
+         </motion.section>
          )}
+     </AnimatePresence>
        </div>
      </section>
    </main>

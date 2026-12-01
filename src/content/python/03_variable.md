@@ -1,6 +1,6 @@
 # Variables, Keywords, Constants and Identifiers
 ## 1. Variables
-A **variable** is a name that refers to a value (object) in a program. We can think of it as a label attached to a value. Variables are created by assigning values using the assignment operator (`=`). Values can be assigned directly, calculated using other values, or received from a function.
+A variable is a name that refers to a value (object) in a program. We can think of it as a label attached to a value. Variables are created by assigning values using the assignment operator (`=`). Values can be assigned directly, calculated using other values, or received from a function.
 ```python
 #Example
 name = "Ram"
@@ -35,7 +35,7 @@ your_name = input("Enter your name:")
 - `student-name` (contains a hyphen)
 
 ## 2. Keywords
-**Keywords** are reserved words in Python which are already given some specific meaning and defined tasks to perform. They are part of the Python language and cannot be used as variable names.
+Keywords are reserved words in Python which are already given some specific meaning and defined tasks to perform. They are part of the Python language and cannot be used as variable names.
 
 ### Examples
 - `for`
@@ -51,7 +51,7 @@ your_name = input("Enter your name:")
 - `None`
 
 ## 3. Constants
-A **constant** is a value that should not change during the execution of a program. Python does not have a special `constant` keyword, but programmers write constants using CAPITAL LETTERS.
+A constant is a value that should not change during the execution of a program. Python does not have a special `constant` keyword, but programmers write constants using CAPITAL LETTERS.
 
 ### Examples
 ```python
@@ -62,7 +62,7 @@ DAYS_IN_WEEK = 7
 > Capital letters are only a naming convention in Python. The values can still be changed if we assign new values to these names.
 
 ## 4. Identifiers
-**Identifiers** are the names given to different elements in a Python program, such as variables, functions, classes, and modules.
+Identifiers are the names given to different elements in a Python program, such as variables, functions, classes, and modules.
 
 ### Examples
 ```python

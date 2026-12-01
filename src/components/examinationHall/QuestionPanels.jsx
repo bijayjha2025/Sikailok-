@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 
-function QuestionPanel({ question, position, total, solved, onToggleSolved, onNext, onPrevious, hasNext, hasPrevious }) {
+function QuestionPanel({ question, position, total, solved, onToggleSolved, onSolutionOpened, onNext, onPrevious, hasNext, hasPrevious }) {
   const [showSolution, setShowSolution] = useState(false)
   const checkedByRunner = question.expected !== undefined
 
@@ -21,15 +22,24 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onNe
     {solved && <span className="ml-2 inline-flex items-center gap-1 text-base text-green-800"><Check size={16} strokeWidth={3} aria-hidden="true" /> Solved</span>}</h2>
     <p className="m-0 whitespace-pre-line leading-6">{question.prompt}</p>
 
-    {showSolution && (
-     <div className="grid gap-2">
-      <strong>Example solution</strong>
-      <pre className="m-0 overflow-x-auto border-2 border-[#1c2b4a] bg-[#17243c] p-3 text-sm text-white"><code>{question.solution}</code></pre>
-      {checkedByRunner && (
-      <p className="m-0 whitespace-pre-wrap text-sm"><strong>Expected output:</strong>{'\n'}{question.expected || '(no output)'}</p>
-      )}
-     </div>
-    )}
+    <AnimatePresence initial={false}>
+     {showSolution && (
+      <motion.div
+       key="example-solution"
+       className="grid gap-2 overflow-hidden"
+       initial={{ opacity: 0, height: 0 }}
+       animate={{ opacity: 1, height: 'auto' }}
+       exit={{ opacity: 0, height: 0 }}
+       transition={{ duration: 0.26, ease: [0.2, 0.72, 0.2, 1] }}
+      >
+       <strong>Example solution</strong>
+       <pre className="m-0 overflow-x-auto border-2 border-[#1c2b4a] bg-[#17243c] p-3 text-sm text-white"><code>{question.solution}</code></pre>
+       {checkedByRunner && (
+       <p className="m-0 whitespace-pre-wrap text-sm"><strong>Expected output:</strong>{'\n'}{question.expected || '(no output)'}</p>
+       )}
+      </motion.div>
+     )}
+    </AnimatePresence>
 
     <div className="flex flex-wrap items-center gap-2">
      <button className="game-button" type="button" onClick={toggleSolution}>{showSolution ? 'Hide example solution' : 'Show example solution'}</button>

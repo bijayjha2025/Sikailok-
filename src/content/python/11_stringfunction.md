@@ -1,7 +1,7 @@
 
 # String, Numeric and Mathematical Functions
 ## 1. String Functions and Methods
-A **string** is a sequence of characters enclosed in quotation marks. It can contain letters, numbers, symbols, and spaces.
+A string is a sequence of characters enclosed in quotation marks. It can contain letters, numbers, symbols, and spaces.
 ```python
 #Examples of string
 name = "Monty"
@@ -18,7 +18,7 @@ text = "Hello Class"
 print(len(text))
 ```
 
-**Output:**
+Output:
 ```text
 11
 ```
@@ -31,7 +31,7 @@ text = "hello python"
 print(text.upper())
 ```
 
-**Output:**
+Output:
 ```text
 HELLO PYTHON
 ```
@@ -43,7 +43,7 @@ text = "HELLO PYTHON"
 print(text.lower())
 ```
 
-**Output:**
+Output:
 ```text
 hello python
 ```
@@ -57,7 +57,7 @@ text = "hello PYTHON"
 print(text.capitalize())
 ```
 
-**Output:**
+Output:
 ```text
 Hello python
 ```
@@ -70,7 +70,7 @@ text = "hello python programming"
 print(text.title())
 ```
 
-**Output:**
+Output:
 ```text
 Hello Python Programming
 ```
@@ -83,7 +83,7 @@ text = "Hello PYTHON"
 print(text.swapcase())
 ```
 
-**Output:**
+Output:
 ```text
 hELLO python
 ```
@@ -97,7 +97,7 @@ text = "banana"
 print(text.count("a"))
 ```
 
-**Output:**
+Output:
 ```text
 3
 ```
@@ -111,7 +111,7 @@ print(text.find("P"))
 print(text.find("z"))
 ```
 
-**Output:**
+Output:
 
 ```text
 0
@@ -127,7 +127,7 @@ print(text.rfind("a"))
 print(text.rfind("z"))
 ```
 
-**Output:**
+Output:
 ```text
 5
 -1
@@ -141,7 +141,7 @@ text = "banana"
 print(text.index("a"))
 ```
 
-**Output:**
+Output:
 ```text
 1
 ```
@@ -154,7 +154,7 @@ text = "banana"
 print(text.rindex("a"))
 ```
 
-**Output:**
+Output:
 ```text
 5
 ```
@@ -168,7 +168,7 @@ text = "Python"
 print(text.isalpha())
 ```
 
-**Output:**
+Output:
 ```text
 True
 ```
@@ -181,7 +181,7 @@ text = "Python123"
 print(text.isalnum())
 ```
 
-**Output:**
+Output:
 ```text
 True
 ```
@@ -194,7 +194,7 @@ text = "   "
 print(text.isspace())
 ```
 
-**Output:**
+Output:
 ```text
 True
 ```
@@ -206,7 +206,7 @@ text = "12345"
 print(text.isnumeric())
 ```
 
-**Output:**
+Output:
 ```text
 True
 ```
@@ -220,7 +220,7 @@ text = "hello"
 print(text.islower())
 ```
 
-**Output:**
+Output:
 ```text
 True
 ```
@@ -233,7 +233,7 @@ text = "PYTHON"
 print(text.isupper())
 ```
 
-**Output:**
+Output:
 
 ```text
 True
@@ -248,7 +248,7 @@ text = "   Hello Python   "
 print(text.strip())
 ```
 
-**Output:**
+Output:
 ```text
 Hello Python
 ```
@@ -261,7 +261,7 @@ text = "I like Java"
 print(text.replace("Java", "Python"))
 ```
 
-**Output:**
+Output:
 ```text
 I like Python
 ```
@@ -274,7 +274,7 @@ text = "Python Programming"
 print(text.startswith("Python"))
 ```
 
-**Output:**
+Output:
 ```text
 True
 ```
@@ -287,7 +287,7 @@ text = "Python Programming"
 print(text.endswith("Programming"))
 ```
 
-**Output:**
+Output:
 ```text
 True
 ```
@@ -299,7 +299,7 @@ text = "Hello Python Programming"
 print(text.split())
 ```
 
-**Output:**
+Output:
 ```text
 ['Hello', 'Python', 'Programming']
 ```
@@ -311,7 +311,7 @@ It joins the elements of an iterable, such as a list of strings, into a single s
 words = ["Hello", "Python", "Programming"]
 print(" ".join(words))
 ```
-**Output:**
+Output:
 ```text
 Hello Python Programming
 ```
@@ -326,7 +326,7 @@ Returns the absolute (non-negative) value of a number.
 print(abs(-15))
 ```
 
-**Output:**
+Output:
 ```text
 15
 ```
@@ -339,7 +339,7 @@ print(round(3.14159))
 print(round(3.14159, 2))
 ```
 
-**Output:**
+Output:
 ```text
 3
 3.14
@@ -351,7 +351,7 @@ Returns the largest value among the given numbers or elements.
 print(max(10, 25, 5, 40, 15))
 ```
 
-**Output:**
+Output:
 ```text
 40
 ```
@@ -362,7 +362,7 @@ Returns the smallest value among the given numbers or elements.
 print(min(10, 25, 5, 40, 15))
 ```
 
-**Output:**
+Output:
 ```text
 5
 ```
@@ -375,7 +375,7 @@ numbers = [10, 20, 30, 40]
 print(sum(numbers))
 ```
 
-**Output:**
+Output:
 ```text
 100
 ```
@@ -387,7 +387,7 @@ Returns a number raised to the power of another number.
 print(pow(2, 3))
 ```
 
-**Output:**
+Output:
 ```text
 8
 ```
@@ -398,7 +398,7 @@ Returns the quotient and remainder of a division in the form of a tuple.
 print(divmod(17, 5))
 ```
 
-**Output:**
+Output:
 ```text
 (3, 2)
 ```
@@ -408,7 +408,7 @@ Python provides a built-in module called `math` that contains various mathematic
 
 To use these functions, we first need to import the `math` module.
 
-### Syntax
+Syntax
 ```python
 import math
 ```
@@ -422,7 +422,7 @@ import math
 print(math.sqrt(25))
 ```
 
-**Output:**
+Output:
 ```text
 5.0
 ```
@@ -435,7 +435,7 @@ import math
 print(math.ceil(4.2))
 ```
 
-**Output:**
+Output:
 ```text
 5
 ```
@@ -448,7 +448,7 @@ import math
 print(math.floor(4.8))
 ```
 
-**Output:**
+Output:
 ```text
 4
 ```
@@ -461,7 +461,7 @@ import math
 print(math.factorial(5))
 ```
 
-**Output:**
+Output:
 ```text
 120
 ```
@@ -474,7 +474,7 @@ import math
 print(math.pow(2, 3))
 ```
 
-**Output:**
+Output:
 ```text
 8.0
 ```
@@ -487,7 +487,7 @@ import math
 print(math.pi)
 ```
 
-**Output:**
+Output:
 ```text
 3.141592653589793
 ```
@@ -500,7 +500,7 @@ import math
 print(math.e)
 ```
 
-**Output:**
+Output:
 ```text
 2.718281828459045
 ```
@@ -513,7 +513,7 @@ import math
 print(math.sin(math.pi / 2))
 ```
 
-**Output:**
+Output:
 ```text
 1.0
 ```
@@ -526,7 +526,7 @@ import math
 print(math.cos(0))
 ```
 
-**Output:**
+Output:
 ```text
 1.0
 ```
@@ -539,7 +539,7 @@ import math
 print(math.log(math.e))
 ```
 
-**Output:**
+Output:
 ```text
 1.0
 ```
@@ -558,7 +558,7 @@ word = "Palpa"
 print(word[0])
 ```
 
-**Output:**
+Output:
 ```text
 P
 ```
@@ -576,7 +576,7 @@ word = "Palpa"
 print(word[-1])
 ```
 
-**Output:**
+Output:
 ```text
 a
 ```

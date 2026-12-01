@@ -1,27 +1,26 @@
 # List in Python
-A **list** is a collection of multiple items stored in a single variable. Lists are used to store different values such as numbers, names, marks, and other data.
+A list is a collection of multiple items stored in a single variable. Lists are used to store different values such as numbers, names, marks, and other data.
 
 A list is created using square brackets `[]`, and its elements are separated by commas.
 ## Syntax
 ```python
 list_name = [item1, item2, item3, ...]
 ```
-
-## Example
+Example:
 ```python
 fruits = ["Apple", "Banana", "Mango", "Orange"]
 print(fruits)
 ```
 
-**Output:**
+Output:
 ```text
 ['Apple', 'Banana', 'Mango', 'Orange']
 ```
 
 ## Features of Lists
 1. A list can store multiple values.
-2. A list is **ordered**, meaning its elements maintain their positions.
-3. A list is **mutable**, meaning its elements can be changed after creation.
+2. A list is ordered, meaning its elements maintain their positions.
+3. A list is mutable, meaning its elements can be changed after creation.
 4. A list allows duplicate values.
 5. A list can contain different data types.
 6. List elements are accessed using index numbers, starting from `0`.
@@ -29,7 +28,7 @@ print(fruits)
 ## Accessing List Elements
 Each element in a list has an index number. The first element has index `0`, the second has index `1`, and so on.
 
-### Example
+Example:
 ```python
 fruits = ["Apple", "Banana", "Mango", "Orange"]
 print(fruits[0])
@@ -38,7 +37,7 @@ print(fruits[2])
 print(fruits[3])
 ```
 
-**Output:**
+Output:
 ```text
 Apple
 Banana
@@ -49,7 +48,7 @@ Orange
 ## Negative Indexing
 Python also supports negative indexing, which starts from the end of a list. `-1` represents the last element, and `-2` represents the second-last element.
 
-### Example
+Example:
 ```python
 fruits = ["Apple", "Banana", "Mango", "Orange"]
 print(fruits[-1])
@@ -58,7 +57,7 @@ print(fruits[-3])
 print(fruits[-4])
 ```
 
-**Output:**
+Output: 
 ```text
 Orange
 Mango
@@ -69,14 +68,14 @@ Apple
 ## Modifying List Elements
 Since lists are mutable, we can change their elements using their index numbers.
 
-### Example
+Example:
 ```python
 fruits = ["Apple", "Banana", "Mango", "Orange"]
 fruits[1] = "Grapes"
 print(fruits)
 ```
 
-**Output:**
+Output: 
 ```text
 ['Apple', 'Grapes', 'Mango', 'Orange'] #Here, `Grapes` is inserted at index `1` by replacing `Banana`.
 ```
@@ -93,7 +92,7 @@ fruits.append("Orange")
 print(fruits)
 ```
 
-**Output:**
+Output: 
 ```text
 ['Apple', 'Banana', 'Mango', 'Orange']
 ```
@@ -106,7 +105,7 @@ fruits.insert(1, "Grapes")
 print(fruits)
 ```
 
-**Output:**
+Output: 
 ```text
 ['Apple', 'Grapes', 'Banana', 'Mango']
 ```
@@ -120,7 +119,7 @@ fruits.remove("Banana")
 print(fruits)
 ```
 
-**Output:**
+Output: 
 ```text
 ['Apple', 'Mango', 'Banana']
 ```
@@ -134,7 +133,7 @@ fruits.pop()
 print(fruits)
 ```
 
-**Output:**
+Output: 
 ```text
 ['Apple', 'Banana']
 ```
@@ -146,7 +145,7 @@ fruits.pop(1)
 print(fruits)
 ```
 
-**Output:**
+Output: 
 ```text
 ['Apple', 'Mango']
 ```
@@ -160,7 +159,7 @@ numbers.sort()
 print(numbers)
 ```
 
-**Output:**
+Output: 
 ```text
 [1, 2, 3, 5, 8, 9]
 ```
@@ -172,7 +171,7 @@ numbers.sort(reverse=True)
 print(numbers)
 ```
 
-**Output:**
+Output: 
 ```text
 [9, 8, 5, 3, 2, 1]
 ```
@@ -186,7 +185,7 @@ numbers.reverse()
 print(numbers)
 ```
 
-**Output:**
+Output: 
 ```text
 [5, 4, 3, 2, 1]
 ```
@@ -199,7 +198,7 @@ numbers = [1, 2, 3, 2, 4, 2, 5]
 print(numbers.count(2))
 ```
 
-**Output:**
+Output: 
 ```text
 3
 ```
@@ -211,7 +210,7 @@ fruits = ["Apple", "Banana", "Mango", "Banana"]
 print(fruits.index("Banana"))
 ```
 
-**Output:**
+Output: 
 ```text
 1
 ```
@@ -223,7 +222,7 @@ fruits = ["Apple", "Banana", "Mango", "Orange"]
 print(len(fruits))
 ```
 
-**Output:**
+Output: 
 ```text
 4
 ```
@@ -231,14 +230,14 @@ print(len(fruits))
 ## Traversing a List Using a Loop
 We can use a `for` loop to access each element of a list one by one.
 
-### Example
+Example:
 ```python
 fruits = ["Apple", "Banana", "Mango", "Orange"]
 for fruit in fruits:
     print(fruit)
 ```
 
-**Output:**
+Output: 
 ```text
 Apple
 Banana
@@ -257,7 +256,7 @@ list_name[start:stop:step]
 - `stop` - Ending index (excluded).
 - `step` - The interval between elements.
 
-### Example
+Example:
 ```python
 numbers = [10, 20, 30, 40, 50, 60]
 print(numbers[1:4])
@@ -267,7 +266,7 @@ print(numbers[::2])
 print(numbers[::-1])
 ```
 
-**Output:**
+Output: 
 ```text
 [20, 30, 40]
 [10, 20, 30]
@@ -276,11 +275,11 @@ print(numbers[::-1])
 [60, 50, 40, 30, 20, 10]
 ```
 
-> **Note:** The stop index is excluded.
+> Note:  The stop index is excluded.
 
 ## Question: Find the Sum and Average of List Elements
 
-### Program
+Program
 ```python
 marks = [80, 75, 90, 85, 70]
 total = 0
@@ -291,7 +290,7 @@ print("Sum =", total)
 print("Average =", average)
 ```
 
-**Output:**
+Output: 
 
 ```text
 Sum = 400

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import { BarChart3, BookOpen, Bug, CheckCircle2, ChevronLeft, Circle, FolderKanban, Lightbulb, RotateCcw, Search, Shuffle, Terminal } from 'lucide-react'
 import PixelScene from './PixelScene'
 import { dryRunExercises, findFixExercises } from '../content/computerLabExercises'
@@ -248,7 +249,15 @@ function ComputerLab({ onBack }) {
       })}
       </div>
       
-      <section className="grid gap-4" role="tabpanel" aria-label={benchInfo[bench].title}>
+      <motion.section
+       key={bench}
+       className="grid gap-4"
+       role="tabpanel"
+       aria-label={benchInfo[bench].title}
+       initial={{ opacity: 0, y: 10 }}
+       animate={{ opacity: 1, y: 0 }}
+       transition={{ duration: 0.28, ease: [0.2, 0.72, 0.2, 1] }}
+      >
        <div className="grid gap-3">
        <div>
         <h2 className="m-0 mt-1 text-xl font-extrabold">{benchInfo[bench].title}</h2>
@@ -462,7 +471,7 @@ function ComputerLab({ onBack }) {
           {matchingQuestions.length === 0 ? <li className="list-none p-2 text-sm text-slate-600">No matching questions.</li> : null}
          </ul>
         </details>
-       </section>
+       </motion.section>
       </div>
 
       <p className="m-0 flex items-start gap-2 text-sm text-slate-600">

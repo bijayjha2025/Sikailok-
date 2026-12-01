@@ -1,7 +1,7 @@
 # Operators and Their Types
 
 ## What is an Operator?
-An **operator** is a special symbol that performs a specific operation on given values. These values on which an operation is performed are called **operands**.
+An operator is a special symbol that performs a specific operation on given values. These values on which an operation is performed are called operands.
 For example, in `a + b`, `a` and `b` are operands and `+` is an operator.
 
 We use operators to perform calculations, compare values, make decisions based on them, assign values to variables, and many other reasons.
@@ -78,7 +78,7 @@ Membership operators check whether a value exists in a sequence such as a string
 | `not in` | Checks whether a value is not present |
 
 ## `id()` Function
-Everything created in Python is an **object**, and every object has its own identity in Python.
+Everything created in Python is an object, and every object has its own identity in Python.
 The `id()` function gives the unique identity of an object. Its general syntax is:
 
 ```python

@@ -1,6 +1,6 @@
 # Data Types and Typecasting
 ## Data Types in Python
-A **data type** tells us what kind of value a variable refers to. We need to work with various kinds of data like name, address, date of birth, salary, age, result status, marks, etc. This is why we need to understand data types.
+A data type tells us what kind of value a variable refers to. We need to work with various kinds of data like name, address, date of birth, salary, age, result status, marks, etc. This is why we need to understand data types.
 
 Python has several built-in data types.
 ### 1. Numeric Data Types
@@ -9,7 +9,7 @@ Numeric data types are used to store numerical values. They are of three types:
 #### a. Integer (int)
 It is used to represent whole numbers without decimal points. It can be positive, negative, or zero. Examples: Age, number of items, roll number, grade, etc.
 
-**Examples:**
+Examples:
 ```python
 age = 15
 roll = 25
@@ -21,7 +21,7 @@ print(grade)
 print(a)
 ```
 
-**Output:**
+Output:
 ```text
 15
 25
@@ -32,7 +32,7 @@ print(a)
 #### b. Float (float)
 It is used to represent numbers with decimal points. Examples: Height, price, salary, radius, weight, etc.
 
-**Examples:**
+Examples:
 ```python
 p = 9.5
 height = 5.8
@@ -42,7 +42,7 @@ print(height)
 print(radius)
 ```
 
-**Output:**
+Output:
 ```text
 5.8
 33.32
@@ -51,7 +51,7 @@ print(radius)
 #### c. Complex (complex)
 It is used to represent complex numbers that have real and imaginary parts. In Python, the imaginary part is represented by the letter `j`.
 
-**Examples:**
+Examples:
 ```python
 z1 = 2 + 3j
 z2 = 3 - 4j
@@ -59,7 +59,7 @@ print(z1)
 print(z2)
 ```
 
-**Output:**
+Output:
 ```text
 (2+3j)
 (3-4j)
@@ -67,10 +67,10 @@ print(z2)
 ---
 
 ### 2. Text Type → String (str)
-A **string** is a sequence of characters enclosed within quotation marks.
+A string is a sequence of characters enclosed within quotation marks.
 We can use single (`'-------'`), double (`"-------"`), or triple (`"""-------"""`) quotation marks to create strings.
 
-**Examples:**
+Examples:
 ```python
 name = "Ram"
 number = "1234"
@@ -82,7 +82,7 @@ print(city)
 print(date)
 ```
 
-**Output:**
+Output:
 ```text
 Ram
 1234
@@ -90,7 +90,7 @@ Kathmandu
 20201011
 ```
 
-**Note:** Even if a number is enclosed within quotation marks, Python treats it as a string, not as a numeric value.
+> **Note:** Even if a number is enclosed within quotation marks, Python treats it as a string, not as a numeric value.
 
 For example:
 ```python
@@ -100,7 +100,7 @@ print(type(a))
 print(type(b))
 ```
 
-**Output:**
+Output:
 ```text
 <class 'int'>
 <class 'str'>
@@ -110,7 +110,7 @@ print(type(b))
 ### 3. Boolean (bool)
 It is used to represent two possible values: `True` or `False`. It is commonly used in decision-making and conditions.
 
-**Examples:**
+Examples:
 ```python
 isStudent = True
 rainedToday = False
@@ -119,32 +119,32 @@ print(isStudent)
 print(rainedToday)
 ```
 
-**Output:**
+Output:
 ```text
 True
 False
 ```
 
-**Note:** The first letter of `True` and `False` must always be capitalized in Python.
+> **Note:** The first letter of `True` and `False` must always be capitalized in Python.
 ---
 
 ### 4. NoneType
 It is a special data type that represents the absence of a value or a value that is not available.
 
-**Example:**
+Example:
 ```python
 rain = None
 print(rain)
 print(type(rain))
 ```
 
-**Output:**
+Output:
 ```text
 None
 <class 'NoneType'>
 ```
 
-**Example:**
+Example:
 ```python
 a = None
 print(type(a))
@@ -152,51 +152,51 @@ b = ""
 print(type(b))
 ```
 
-**Output:**
+Output:
 ```text
 <class 'NoneType'>
 <class 'str'>
 ```
 
-**Note:** If a variable has no value assigned to it using `None`, it is different from an empty string (`""`). Here, `b` contains an empty string, not `None`. So, `None` and `""` (empty string) are different.
+> Note: If a variable has no value assigned to it using `None`, it is different from an empty string (`""`). Here, `b` contains an empty string, not `None`. So, `None` and `""` (empty string) are different.
 ---
 
 ### 5. Sequence Types
 Sequence types are used to store multiple items in an ordered way. They include:
 
 #### a. List (list)
-A **list** is an ordered collection of items that can contain different data types. Lists are **mutable**, which means we can change their contents after they are created.
+A list is an ordered collection of items that can contain different data types. Lists are mutable, which means we can change their contents after they are created.
 
-**Example:**
+Example:
 ```python
 list1 = [1, 2, 3, "Hello", True]
 print(list1)
 ```
 
-**Output:**
+Output:
 ```text
 [1, 2, 3, 'Hello', True]
 ```
 
 #### b. Tuple (tuple)
-A **tuple** is an ordered collection of items that can contain different data types. Tuples are **immutable**, which means we cannot change their contents after they are created.
+A tuple is an ordered collection of items that can contain different data types. Tuples are immutable, which means we cannot change their contents after they are created.
 
-**Example:**
+Example:
 ```python
 tuple1 = (1, 2, 3, "Hello", True)
 print(tuple1)
 ```
 
-**Output:**
+Output:
 ```text
 (1, 2, 3, 'Hello', True)
 ```
 ---
 
 ### 6. Mapping Type → Dictionary (dict)
-A **dictionary** is a collection of key-value pairs. Each value is associated with a unique key. Dictionaries are **mutable**, which means we can add, remove, or change their items after they are created.
+A dictionary is a collection of key-value pairs. Each value is associated with a unique key. Dictionaries are mutable, which means we can add, remove, or change their items after they are created.
 
-**Example:**
+Example:
 ```python
 dictionary1 = {
     "name": "Lee",
@@ -207,22 +207,22 @@ dictionary1 = {
 print(dictionary1)
 ```
 
-**Output:**
+Output:
 ```text
 {'name': 'Lee', 'age': 23, 'isStudent': True}
 ```
 
 ---
 ### 7. Set (set)
-A **set** is an unordered collection of unique items. It does not allow duplicate values. Sets are **mutable**, which means we can add or remove items after they are created.
+A set is an unordered collection of unique items. It does not allow duplicate values. Sets are mutable, which means we can add or remove items after they are created.
 
-**Example:**
+Example:
 ```python
 set1 = {1, 2, 3, "Hello"}
 print(set1)
 ```
 
-**Output:**
+Output:
 ```text
 {1, 2, 3, 'Hello'}
 ```
@@ -231,9 +231,9 @@ print(set1)
 ---
 
 ## Checking Data Types Using type() Function
-The **`type()`** function is a built-in function in Python used to check the data type of a value or variable.
+The `type()` function is a built-in function in Python used to check the data type of a value or variable.
 
-**Example:**
+Example:
 ```python
 a = 10
 b = "Hello"
@@ -255,7 +255,7 @@ print(type(h))
 print(type(z))
 ```
 
-**Output:**
+Output:
 ```text
 <class 'int'>
 <class 'str'>
@@ -268,7 +268,7 @@ print(type(z))
 <class 'complex'>
 ```
 
-**Explanation:**
+Explanation:
 - `a` is an integer.
 - `b` is a string.
 - `c` is a float.
@@ -281,13 +281,13 @@ print(type(z))
 ---
 
 ## Typecasting in Python
-**Typecasting** is the process of converting one data type into another data type. By default, Python takes user input as a string. Therefore, we often need to convert the input into our desired format so that we can perform the required operations.
+Typecasting is the process of converting one data type into another data type. By default, Python takes user input as a string. Therefore, we often need to convert the input into our desired format so that we can perform the required operations.
 
 There are two types of typecasting in Python:
 ### 1. Implicit Typecasting
-When Python automatically converts one data type into another data type, it is called **implicit typecasting**.
+When Python automatically converts one data type into another data type, it is called implicit typecasting.
 
-**Example:**
+Example:
 ```python
 a = 13      # Integer
 b = 12.5    # Float
@@ -296,26 +296,26 @@ print(a + b)
 # Here, Python automatically converts the integer value 13 into a float value 13.0 and then performs the addition.
 ```
 
-**Output:**
+Output:
 ```text
 25.5
 ```
 ---
 
 ### 2. Explicit Typecasting
-When the programmer manually converts one data type into another data type using built-in functions, it is called **explicit typecasting**.
+When the programmer manually converts one data type into another data type using built-in functions, it is called explicit typecasting.
 Some commonly used typecasting functions are:
 
 #### a. int()
 Converts a value into an integer.
 
-**Example:**
+Example:
 ```python
 age = "16"
 print(int(age))
 ```
 
-**Output:**
+Output:
 ```text
 16
 ```
@@ -325,13 +325,13 @@ print(int(age))
 #### b. float()
 Converts a value into a floating-point number.
 
-**Example:**
+Example:
 ```python
 price = "99"
 print(float(price))
 ```
 
-**Output:**
+Output:
 ```text
 99.0
 ```
@@ -339,13 +339,13 @@ print(float(price))
 #### c. str()
 Converts a value into a string.
 
-**Example:**
+Example:
 ```python
 age = 15
 print(str(age))
 ```
 
-**Output:**
+Output:
 ```text
 15
 ```
@@ -353,7 +353,7 @@ print(str(age))
 #### d. bool()
 Converts a value into a Boolean value (`True` or `False`).
 
-**Example:**
+Example:
 ```python
 a = 10
 b = 0
@@ -362,7 +362,7 @@ print(bool(a))
 print(bool(b))
 ```
 
-**Output:**
+Output:
 ```text
 True
 False
@@ -382,13 +382,13 @@ print(a + b)
 # Here, Python joins the two strings instead of performing mathematical addition.
 ```
 
-**Sample Input:**
+Sample Input:
 ```text
 Enter a number: 10
 Enter second number: 20
 ```
 
-**Output:**
+Output:
 ```text
 1020
 ```
@@ -402,13 +402,13 @@ print(int(a) + int(b))
 # Here, int() converts the input strings into integers, allowing Python to perform mathematical addition.
 ```
 
-**Sample Input:**
+Sample Input:
 ```text
 Enter a number: 10
 Enter second number: 20
 ```
 
-**Output:**
+Output:
 ```text
 30
 ```

@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, Trophy } from 'lucide-react'
-
 import { practiceQuestions } from '../content/questionBank/index.js'
 import { languages, difficulties } from '../content/runnerConfig.js'
 import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
 import { useQuestionFilters } from '../hooks/useQuestionFilters.js'
 import { useEditorState } from '../hooks/useEditorState.js'
 import { useCodeRunner } from '../hooks/useCodeRunner.js'
-import { useSolveTimer } from '../hooks/useSolveTimer.js' 
+import { useSolveTimer } from '../hooks/useSolveTimer.js'
 import { useAchievements } from '../hooks/useAchievements.js'
 
 import QuestionFilters from '../components/examinationHall/QuestionFilter.jsx'
@@ -91,7 +91,17 @@ function ExaminationHall({ onBack, onOpenAchievements }) {
 
       <section className="grid content-start gap-4">
        {question ? (
-       <QuestionPanel key={question.id} question={question} position={filters.position} total={filters.filteredQuestions.length} solved={isSolved} onToggleSolved={handleToggleSolved} onSolutionOpened={timer.noteSolutionViewed} onNext={filters.goNext} onPrevious={filters.goPrevious} hasNext={filters.hasNext} hasPrevious={filters.hasPrevious} />
+       <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+         key={question.id}
+         initial={{ opacity: 0, x: 14 }}
+         animate={{ opacity: 1, x: 0 }}
+         exit={{ opacity: 0, x: -10 }}
+         transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
+        >
+         <QuestionPanel question={question} position={filters.position} total={filters.filteredQuestions.length} solved={isSolved} onToggleSolved={handleToggleSolved} onSolutionOpened={timer.noteSolutionViewed} onNext={filters.goNext} onPrevious={filters.goPrevious} hasNext={filters.hasNext} hasPrevious={filters.hasPrevious} />
+        </motion.div>
+       </AnimatePresence>
         ) : (
          <div className="pixel-info">No question is selected. Change a filter or search term to find a practice question.</div>
         )}
