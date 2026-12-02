@@ -1,6 +1,6 @@
 const SELECT_LABEL = 'grid gap-1 text-sm font-bold'
 
-function QuestionFilters({ filters, languages, difficulties, totalCount }) {
+function QuestionFilters({ filters, languages, difficulties, totalCount, practiceMode = false }) {
  return (
   <div className="grid gap-3">
    <label className={SELECT_LABEL} htmlFor="question-search">Search
@@ -8,19 +8,23 @@ function QuestionFilters({ filters, languages, difficulties, totalCount }) {
    </label>
 
    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-    <label className={SELECT_LABEL} htmlFor="language-filter">Language
-    <select id="language-filter" className="pixel-field" value={filters.language} onChange={(event) => filters.setLanguage(event.target.value)}>
-     <option value="all">All languages</option>
-     {languages.map((language) => <option key={language.id} value={language.id}>{language.label}</option>)}
-    </select>
-    </label>
-    
-    <label className={SELECT_LABEL} htmlFor="topic-filter">Lesson topic
-     <select id="topic-filter" className="pixel-field" value={filters.topic} onChange={(event) => filters.setTopic(event.target.value)}>
-      <option value="all">All topics</option>
-       {filters.topicOptions.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
-     </select>
-    </label>
+    {!practiceMode && (
+     <>
+      <label className={SELECT_LABEL} htmlFor="language-filter">Language
+      <select id="language-filter" className="pixel-field" value={filters.language} onChange={(event) => filters.setLanguage(event.target.value)}>
+       <option value="all">All languages</option>
+       {languages.map((language) => <option key={language.id} value={language.id}>{language.label}</option>)}
+      </select>
+      </label>
+      
+      <label className={SELECT_LABEL} htmlFor="topic-filter">Lesson topic
+       <select id="topic-filter" className="pixel-field" value={filters.topic} onChange={(event) => filters.setTopic(event.target.value)}>
+        <option value="all">All topics</option>
+         {filters.topicOptions.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
+       </select>
+      </label>
+     </>
+    )}
     
     <label className={SELECT_LABEL} htmlFor="difficulty-filter">Difficulty
      <select id="difficulty-filter" className="pixel-field" value={filters.difficulty} onChange={(event) => filters.setDifficulty(event.target.value)}>

@@ -8,6 +8,15 @@ const T = {
   lists: 'Lists',
   dicts: 'Dictionaries',
   funcs: 'Functions',
+  intro: 'Introduction to Python',
+  input: 'Input and Output',
+  types: 'Data Types',
+  operators: 'Operators and Types',
+  errors: 'Error Handling',
+  pandas: 'Pandas',
+  visualization: 'Data Visualization',
+  first: 'First Python Program',
+  libraries: 'Libraries',
 }
 
 const py = (topic, difficulty, key, variants, build) =>
@@ -16,6 +25,7 @@ const py = (topic, difficulty, key, variants, build) =>
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1)
 const dictLiteral = (pairs) => `{${pairs.map(([k, v]) => `"${k}": ${v}`).join(', ')}}`
 const listLiteral = (items) => `[${items.join(', ')}]`
+const pythonListDisplay = (items) => `[${items.map((item) => typeof item === 'string' ? `'${item}'` : item).join(', ')}]`
 
 export const pythonQuestions = [
   ...py(T.vars, 'Easy', 'greeting', ['Asha', 'Milan', 'Tenzin', 'Priya'], (name) => ({
@@ -214,5 +224,132 @@ export const pythonQuestions = [
     starter: `# Define greet(name)\n\nprint(greet("${name}"))\n`,
     solution: `def greet(name):\n    return "Hello, " + name + "!"\n\nprint(greet("${name}"))`,
     expected: `Hello, ${name}!`,
+  })),
+  ...py(T.intro, 'Easy', 'hello-python', ['Asha', 'Milan', 'Sita', 'Ravi'], (name) => ({
+    title: 'Run your first Python program',
+    prompt: `Print a welcome message for ${name} using print().`,
+    starter: '# Print the welcome message\n',
+    solution: `print("Welcome, ${name}!")`,
+    expected: `Welcome, ${name}!`,
+  })),
+  ...py(T.input, 'Easy', 'echo-name', ['Asha', 'Milan', 'Sita'], (name) => ({
+    title: 'Read and echo a name',
+    prompt: 'Read a name from input and print "Hello, " followed by the name.',
+    starter: 'name = input()\n# Print the greeting\n',
+    solution: 'name = input()\nprint("Hello, " + name)',
+    testInput: name,
+    expected: `Hello, ${name}`,
+  })),
+  ...py(T.input, 'Medium', 'two-number-input', [[12, 8], [25, 16], [40, 9]], ([a, b]) => ({
+    title: 'Add two input values',
+    prompt: 'Read two whole numbers on separate lines and print their sum.',
+    starter: 'a = int(input())\nb = int(input())\n# Print the sum\n',
+    solution: 'a = int(input())\nb = int(input())\nprint(a + b)',
+    testInput: `${a}\n${b}`,
+    expected: String(a + b),
+  })),
+  ...py(T.types, 'Easy', 'text-and-number', ['age', 'score', 'height'], (name) => ({
+    title: 'Convert text to a number',
+    prompt: `Read a text value, convert it to an integer, add 10, and print the result. Store it in a variable named ${name}.`,
+    starter: `${name} = input()\n# Convert and add 10\n`,
+    solution: `${name} = int(input())\nprint(${name} + 10)`,
+    testInput: '25',
+    expected: '35',
+  })),
+  ...py(T.types, 'Medium', 'data-types', ['42', '3.5', 'Python'], (value) => ({
+    title: 'Report a value type',
+    prompt: `Print the type name of ${value}. Use int for an integer, float for a decimal, or str for text.`,
+    starter: 'value = None\n# Create the value and print type(value).__name__\n',
+    solution: value === '42'
+      ? 'value = 42\nprint(type(value).__name__)'
+      : value === '3.5'
+        ? 'value = 3.5\nprint(type(value).__name__)'
+        : 'value = "Python"\nprint(type(value).__name__)',
+    expected: value === '42' ? 'int' : value === '3.5' ? 'float' : 'str',
+  })),
+  ...py(T.operators, 'Easy', 'arithmetic-order', [[8, 3], [12, 5], [20, 7]], ([a, b]) => ({
+    title: 'Arithmetic expression',
+    prompt: `Evaluate ${a} + ${b} * 2 and print the result.`,
+    starter: '# Write the expression and print it\n',
+    solution: `print(${a} + ${b} * 2)`,
+    expected: String(a + b * 2),
+  })),
+  ...py(T.operators, 'Medium', 'percentage', [[80, 25], [160, 15], [240, 40]], ([total, percent]) => ({
+    title: 'Calculate a percentage',
+    prompt: `Calculate ${percent}% of ${total} and print the result without a decimal.`,
+    starter: '# Calculate the percentage\n',
+    solution: `total = ${total}\npercent = ${percent}\nprint(int(total * percent / 100))`,
+    expected: String(Math.floor(total * percent / 100)),
+  })),
+  ...py(T.errors, 'Easy', 'safe-number', ['12', 'hello', '3.5'], (text) => ({
+    title: 'Handle invalid number input',
+    prompt: `Safely convert "${text}" to an integer. Print "Valid" if it works, otherwise print "Invalid".`,
+    starter: 'text = input()\n# Add try and except\n',
+    solution: 'text = input()\ntry:\n    int(text)\n    print("Valid")\nexcept ValueError:\n    print("Invalid")',
+    testInput: text,
+    expected: Number.isInteger(Number(text)) ? 'Valid' : 'Invalid',
+  })),
+  ...py(T.errors, 'Medium', 'divide-safely', [[12, 3], [20, 0], [35, 5]], ([a, b]) => ({
+    title: 'Catch division errors',
+    prompt: `Divide ${a} by ${b} safely. Print "Cannot divide by zero" for zero, otherwise print the whole-number quotient.`,
+    starter: 'numerator = 0\ndenominator = 0\n# Divide safely\n',
+    solution: `numerator = ${a}\ndenominator = ${b}\ntry:\n    print(numerator // denominator)\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")`,
+    expected: b === 0 ? 'Cannot divide by zero' : String(Math.floor(a / b)),
+  })),
+  ...py(T.pandas, 'Easy', 'pandas-series', [['Asha', 'Milan', 'Sita'], ['Pen', 'Notebook', 'Bag']], (names) => ({
+    title: 'Create a Pandas Series',
+    prompt: `Create a Pandas Series containing ${names.join(', ')} and print its values as a list.`,
+    starter: 'import pandas as pd\n# Create and print the Series\n',
+    solution: `import pandas as pd\nvalues = pd.Series(${JSON.stringify(names)})\nprint(values.tolist())`,
+    expected: pythonListDisplay(names),
+  })),
+  ...py(T.pandas, 'Medium', 'pandas-dataframe', [[['Asha', 92], ['Milan', 85]], [['Pen', 10], ['Bag', 650]]], (rows) => ({
+    title: 'Create a Pandas DataFrame',
+    prompt: 'Create a DataFrame with the given columns and print the first row.',
+    starter: 'import pandas as pd\n# Create the DataFrame\n',
+    solution: `import pandas as pd\nrows = ${JSON.stringify(rows)}\ndf = pd.DataFrame(rows, columns=["Name", "Value"])\nprint(df.iloc[0].tolist())`,
+    expected: pythonListDisplay(rows[0]),
+  })),
+  ...py(T.pandas, 'Hard', 'pandas-filter', [[100, 200, 300], [20, 60, 90]], (values) => ({
+    title: 'Filter Pandas rows',
+    prompt: 'Create a DataFrame with values and print the values greater than 50.',
+    starter: 'import pandas as pd\n# Filter the DataFrame\n',
+    solution: `import pandas as pd\ndf = pd.DataFrame({"value": ${JSON.stringify(values)}})\nprint(df[df["value"] > 50]["value"].tolist())`,
+    expected: JSON.stringify(values.filter((value) => value > 50)),
+  })),
+  ...py(T.visualization, 'Easy', 'matplotlib-labels', [['January', 'February'], ['Ram', 'Sita'], ['Math', 'Science']], (labels) => ({
+    title: 'Set chart labels',
+    prompt: `Create a simple Matplotlib bar chart for ${labels.join(' and ')}, then print "Chart created".`,
+    starter: 'import matplotlib.pyplot as plt\n# Create the chart and print a confirmation\n',
+    solution: `import matplotlib.pyplot as plt\nplt.bar(${JSON.stringify(labels)}, [10, 20])\nprint("Chart created")`,
+    expected: 'Chart created',
+  })),
+  ...py(T.visualization, 'Medium', 'matplotlib-line', [[10, 20, 30], [15, 25, 35], [5, 12, 18]], (values) => ({
+    title: 'Draw a line chart',
+    prompt: `Plot ${JSON.stringify(values)} as a line chart and print "Line chart ready".`,
+    starter: 'import matplotlib.pyplot as plt\n# Plot the values\n',
+    solution: `import matplotlib.pyplot as plt\nvalues = ${JSON.stringify(values)}\nplt.plot(values)\nprint("Line chart ready")`,
+    expected: 'Line chart ready',
+  })),
+  ...py(T.visualization, 'Hard', 'matplotlib-pie', [[40, 35, 25], [50, 30, 20], [30, 30, 40]], (parts) => ({
+    title: 'Draw a labelled pie chart',
+    prompt: 'Create a pie chart with three proportions, three labels, and print "Pie chart ready".',
+    starter: 'import matplotlib.pyplot as plt\n# Create the pie chart\n',
+    solution: `import matplotlib.pyplot as plt\nplt.pie(${JSON.stringify(parts)}, labels=["A", "B", "C"], autopct="%1.1f%%")\nprint("Pie chart ready")`,
+    expected: 'Pie chart ready',
+  })),
+  ...py(T.first, 'Easy', 'lesson-message', [1, 2, 3, 4], (lesson) => ({
+    title: 'Display a lesson message',
+    prompt: `Print "I am learning Python, lesson ${lesson}."`,
+    starter: '# Print the lesson message\n',
+    solution: `print("I am learning Python, lesson ${lesson}.")`,
+    expected: `I am learning Python, lesson ${lesson}.`,
+  })),
+  ...py(T.libraries, 'Easy', 'sqrt', [16, 25, 81], (number) => ({
+    title: 'Use the math library',
+    prompt: `Import math and print the square root of ${number}.`,
+    starter: 'import math\n# Print the square root\n',
+    solution: `import math\nprint(int(math.sqrt(${number})))`,
+    expected: String(Math.sqrt(number)),
   })),
 ]

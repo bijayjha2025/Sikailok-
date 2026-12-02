@@ -1,10 +1,14 @@
 import { languages, difficulties } from '../runnerConfig.js'
 import { pythonQuestions } from './python.js'
+import { pythonCurriculumQuestions } from './pythonCurriculum.js'
+import { pythonGradePracticeQuestions } from './pythonGradePractice.js'
 import { htmlQuestions } from './html.js'
 import { cssQuestions } from './css.js'
 import { sqlQuestions } from './sql.js'
+import { attachPracticeLesson } from '../practiceCatalog.js'
 
-const all = [...pythonQuestions, ...htmlQuestions, ...cssQuestions, ...sqlQuestions]
+const all = [...pythonQuestions, ...pythonCurriculumQuestions, ...pythonGradePracticeQuestions, ...htmlQuestions, ...cssQuestions, ...sqlQuestions]
+  .map(attachPracticeLesson)
 
 const languageOrder = languages.map((l) => l.id)
 const topicOrder = []

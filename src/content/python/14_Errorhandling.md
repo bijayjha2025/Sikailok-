@@ -1,18 +1,18 @@
 # Error Handling: Errors and Exceptions in Python
 ## Introduction to Errors in Python
-An error is a mistake in a program that may prevent it from running correctly or producing the expected result.
+As a programmer, we know that errors are an inevitable part of the coding process. No matter how well you plan and code, things can (and often do) go wrong. That’s where error handling comes into play. 
 
-Errors are common while writing programs. Python provides different ways to identify and handle errors.
-**Examples:**
+### Errors
+An error is an issue/mistake in a program that may prevent it from running currently or producing the expected result. Errors are common while writing programs. Some common examples of errors are:
 - Writing a wrong statement.
 - Dividing a number by zero.
 - Using an undefined variable.
 - Writing an incorrect calculation.
 
 Errors can be broadly discussed in three categories:
-
 ### Syntax Errors
-A syntax error occurs when we write code that does not follow the rules of Python.
+A syntax error occurs when we write code that does not follow the rules of Python or simply when the written code violates the Python rules.
+
 Example:
 ```python
 print("Hello World"
@@ -58,10 +58,8 @@ Sum = -10
 Here, the program should calculate the sum, but we have used the subtraction operator `-` instead of the addition operator `+`.
 ```
 
-## 2. What is an Exception in Python?
-An exception is an error that occurs during the execution of a program and interrupts its normal flow.
-
-Python provides a way to handle exceptions so that the program can continue running instead of stopping unexpectedly.
+### Exceptions
+An exception is an error or unexpected event that occurs during the execution of a program and interrupts its normal flow. They are not unconditionally fatal. Python provides a way to handle exceptions so that the program can continue running instead of stopping unexpectedly.
 
 **Examples of Common Exceptions:**
 | Exception | Meaning |
@@ -80,7 +78,7 @@ print(a / b)
 ```
 Here, Python raises a `ZeroDivisionError` because division by zero is not allowed.
 
-## What is Exception Handling?
+## Exception Handling
 Exception handling is the process of handling errors that occur during the execution of a program so that the program does not stop unexpectedly.
 Python uses the `try` and `except` blocks to handle exceptions.
 
@@ -90,7 +88,7 @@ Exception handling helps us:
 - Handle errors in a controlled way.
 - Make programs more reliable.
 
-## 4. try-except Block in Python
+## try-except Block in Python
 The `try-except` block is used to handle exceptions in Python.
 The `try` block contains code that may cause an exception.
 The `except` block contains code that executes when a matching exception occurs in the `try` block.
@@ -130,7 +128,7 @@ Here:
 - Since `b` is 0, a `ZeroDivisionError` occurs.
 - The `except` block handles the error and displays a message.
 
-## 5. Handling Specific Exceptions
+## Handling Specific Exceptions
 We can handle a specific type of exception by writing its name after the `except` keyword. This helps us display a suitable message for a particular error.
 
 ### Syntax:

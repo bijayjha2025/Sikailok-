@@ -6,12 +6,30 @@ self.onmessage = async ({ data }) => {
   try {
     importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js')
     const pyodide = await loadPyodide()
+    await pyodide.loadPackagesFromImports(data.code)
     const inputLines = data.stdin.split(/\\r?\\n/)
     pyodide.setStdout({ batched: (line) => output.push(line) })
     pyodide.setStderr({ batched: (line) => output.push(line) })
     pyodide.setStdin({ stdin: () => inputLines.length ? inputLines.shift() : null })
     await pyodide.runPythonAsync(data.code)
-    self.postMessage({ output: output.join('\\n') })
+    const image = pyodide.runPython(\`
+import base64
+import io
+import sys
+
+if "matplotlib.pyplot" in sys.modules:
+    import matplotlib.pyplot as plt
+    figure_numbers = plt.get_fignums()
+    if figure_numbers:
+        image_buffer = io.BytesIO()
+        plt.figure(figure_numbers[-1]).savefig(image_buffer, format="png", bbox_inches="tight")
+        "data:image/png;base64," + base64.b64encode(image_buffer.getvalue()).decode("ascii")
+    else:
+        ""
+else:
+    ""
+\`)
+    self.postMessage({ output: output.join('\\n'), image })
   } catch (error) {
     self.postMessage({ output: output.join('\\n'), error: String(error) })
   }

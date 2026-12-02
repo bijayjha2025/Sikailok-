@@ -26,7 +26,7 @@ export function useQuestionFilters(questions, { solvedIds } = {}) {
       if (activeTopic !== ALL && q.topic !== activeTopic) return false
       if (difficulty !== ALL && q.difficulty !== difficulty) return false
       if (query && !`${q.title} ${q.topic} ${q.prompt}`.toLowerCase().includes(query)) return false
-      if (status !== ALL && q.id !== selectedId) {
+      if (status !== ALL) {
         if ((status === 'solved') !== Boolean(solvedIds?.has(q.id))) return false
       }
       return true

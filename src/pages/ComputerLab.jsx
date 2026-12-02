@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { BarChart3, BookOpen, Bug, CheckCircle2, ChevronLeft, Circle, FolderKanban, Lightbulb, RotateCcw, Search, Shuffle, Terminal } from 'lucide-react'
+import { BarChart3, BookOpen, Bug, CheckCircle2, ChevronLeft, Circle, ClipboardCheck, FolderKanban, Lightbulb, RotateCcw, Search, Shuffle, Terminal } from 'lucide-react'
 import PixelScene from './PixelScene'
 import { dryRunExercises, findFixExercises } from '../content/computerLabExercises'
 import { dataLabExercises, projectExercises } from '../content/computerLabPracticalExercises'
+import { examExercises } from '../content/computerLabExamExercises'
 import { outputsMatch, runWorker, workerFor } from '../utils/codeRunner'
 import { selectRandomExercise } from '../utils/computerLabProgress'
 
@@ -13,6 +14,7 @@ const exerciseBanks = {
   'dry-run': dryRunExercises,
   project: projectExercises,
   'data-lab': dataLabExercises,
+  exam: examExercises,
 }
 const allExercises = Object.values(exerciseBanks).flat()
 const exerciseIds = new Set(allExercises.map((exercise) => exercise.id))
@@ -21,6 +23,7 @@ const benchInfo = {
   'dry-run': { title: 'Dry Run', icon: Terminal, shortTitle: 'Dry Run' },
   project: { title: 'Project Workshop', icon: FolderKanban, shortTitle: 'Projects' },
   'data-lab': { title: 'Data Lab', icon: BarChart3, shortTitle: 'Data Lab' },
+  exam: { title: 'Exam Practice', icon: ClipboardCheck, shortTitle: 'Exam Practice' },
 }
 
 function readProgress() {
@@ -161,15 +164,15 @@ function ComputerLab({ onBack }) {
     setFeedback({ kind: 'error', text: 'That output does not match yet. Trace the values one line at a time.' })
   }
 
-  async function checkProject() {
+  async function checkProgram() {
     if (!projectCode.trim()) {
-      setFeedback({ kind: 'error', text: 'Write your program before running the project checks.' })
+      setFeedback({ kind: 'error', text: bench === 'exam' ? 'Write your program before running the exam tests.' : 'Write your program before running the project checks.' })
       return
     }
 
     const cases = JSON.stringify(question.tests)
     const source = [
-      'import contextlib', 'import io', `student_source = ${JSON.stringify(projectCode)}`, `test_cases = ${cases}`, 'for test_number, test in enumerate(test_cases, start=1):', '    namespace = {}', '    exec(test["setup"], namespace)', '    captured = io.StringIO()', '    with contextlib.redirect_stdout(captured):', '        exec(student_source, namespace)', '    actual = captured.getvalue().rstrip()',
+      'import contextlib', 'import io', `student_source = ${JSON.stringify(projectCode)}`, `test_cases = ${cases}`, 'for test_number, test in enumerate(test_cases, start=1):', '    input_lines = iter(test.get("stdin", "").splitlines())', '    namespace = {"input": lambda prompt="": next(input_lines)}', '    exec(test["setup"], namespace)', '    captured = io.StringIO()', '    with contextlib.redirect_stdout(captured):', '        exec(student_source, namespace)', '    actual = captured.getvalue().rstrip()',
       '    expected = test["expected"].rstrip()', '    if actual != expected:', '        raise AssertionError(f"Check {test_number}: expected {expected!r}, got {actual!r}")', '    print(f"Check {test_number} passed")', ].join('\n')
 
     setProjectRunning(true)
@@ -182,7 +185,10 @@ function ComputerLab({ onBack }) {
       }
 
       markCompleted(question.id)
-      setFeedback({ kind: 'success', text: 'Project complete. All checks passed.' })
+      setFeedback({
+        kind: 'success',
+        text: bench === 'exam' ? 'Correct. Your program passed every exam test case.' : 'Project complete. All checks passed.',
+      })
     } catch (error) {
       setFeedback({ kind: 'error', text: error.message || 'The project runner could not start.' })
     } finally {
@@ -223,21 +229,22 @@ function ComputerLab({ onBack }) {
      <div>
       <p className="pixel-kicker m-0">Experiment · Debug · Learn</p>
       <h1 className="pixel-title m-0 mt-2">Computer Laboratory</h1>
-      <p className="pixel-info m-0">Debug programs, predict output, build useful projects, and learn to make sense of data through hands-on experiments.</p>
+      <p className="pixel-info m-0">Debug programs, predict output, build useful projects, practice exam-style programming, and learn to make sense of data.</p>
      </div>
 
-     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Laboratory progress">
+     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Laboratory progress">
       <div className="pixel-info"><strong>Find &amp; Fix</strong><br />{findFixExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {findFixExercises.length} solved</div>
       <div className="pixel-info"><strong>Dry Run</strong><br />{dryRunExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {dryRunExercises.length} solved</div>
       <div className="pixel-info"><strong>Project Workshop</strong><br />{projectExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {projectExercises.length} built</div>
       <div className="pixel-info"><strong>Data Lab</strong><br />{dataLabExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {dataLabExercises.length} explored</div>
+      <div className="pixel-info"><strong>Exam Practice</strong><br />{examExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {examExercises.length} solved</div>
       <div className="pixel-info"><strong>Total experiments</strong><br />{completedOverall} / {allExercises.length} completed</div>
      </div>
 
      {progress.error ? <p className="m-0 rounded border border-amber-700 bg-amber-50 p-3 text-amber-950" role="status">{progress.error}</p> : null}
      
      <div className="grid gap-4">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Choose an experiment">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label="Choose an experiment">
       {Object.entries(benchInfo).map(([id, info]) => {
       const Icon = info.icon
       
@@ -353,9 +360,10 @@ function ComputerLab({ onBack }) {
           ) : null}
          {!solutionShown ? <button className="game-button justify-self-start" type="button" onClick={() => setSolutionShown(true)}>Reveal output</button> : null}
          </>
-         ) : bench === 'project' ? (
+         ) : bench === 'project' || bench === 'exam' ? (
 
         <>
+         {bench === 'project' ? (
          <div className="grid gap-3 rounded border border-[#1c2b4a] bg-[#fff8df] p-3">
           <strong>Project brief</strong>
           <p className="m-0">{question.brief}</p>
@@ -363,7 +371,13 @@ function ComputerLab({ onBack }) {
            {question.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
           </ul>
          </div>
-        <p className="m-0 text-sm text-slate-600">Available data: <code>{question.tests[0].setup.split('\n').map((line) => line.split(' = ')[0]).join(', ')}</code></p>
+         ) : (
+          <div className="rounded border border-[#1c2b4a] bg-[#f4f8ff] p-3">
+           <strong>Exam-style programming question</strong>
+           <p className="m-0 mt-1 text-sm">Write a complete Python program for the topic. Your solution is checked against multiple test cases.</p>
+          </div>
+         )}
+        {bench === 'project' && <p className="m-0 text-sm text-slate-600">Available data: <code>{question.tests[0].setup.split('\n').map((line) => line.split(' = ')[0]).join(', ')}</code></p>}
         <label className="grid gap-2 font-bold">Your Python program
          <textarea className="pixel-field min-h-52 font-mono text-sm font-normal" value={projectCode}
               onChange={(event) => {
@@ -373,8 +387,8 @@ function ComputerLab({ onBack }) {
         </label>
         
         <div className="flex flex-wrap gap-2">
-         <button className="game-button-primary" type="button" disabled={projectRunning} onClick={checkProject}>
-          {projectRunning ? 'Running checks…' : 'Run project checks'}
+         <button className="game-button-primary" type="button" disabled={projectRunning} onClick={checkProgram}>
+          {projectRunning ? 'Running checks…' : bench === 'exam' ? 'Run exam tests' : 'Run project checks'}
          </button>
          
          <button className="game-button inline-flex items-center gap-2" type="button" onClick={() => setHintShown((shown) => !shown)}>
@@ -389,11 +403,11 @@ function ComputerLab({ onBack }) {
          {hintShown ? <p className="pixel-quest my-0" role="note"><strong>Hint</strong><span>{question.hint}</span></p> : null}
           {solutionShown ? (
            <div className="grid gap-2 rounded border border-emerald-700 bg-emerald-50 p-3">
-            <strong>One possible solution</strong>
+             <strong>{bench === 'exam' ? 'Example answer' : 'One possible solution'}</strong>
             <pre className="m-0 overflow-x-auto font-mono text-sm">{question.solution}</pre>
            </div>
           ) : null}
-         <p className="m-0 text-sm text-slate-600">Your program runs in a worker with test data. The code is not sent to a server.</p>
+          <p className="m-0 text-sm text-slate-600">Your program runs in a browser worker. Your code is not sent to a server.</p>
          </>
          ) : (
          
@@ -475,7 +489,7 @@ function ComputerLab({ onBack }) {
       </div>
 
       <p className="m-0 flex items-start gap-2 text-sm text-slate-600">
-       <BookOpen className="mt-0.5 shrink-0" aria-hidden="true" size={16} />Project code runs in a browser worker. Other answers are checked against exercise criteria. Progress is saved separately for each bench in this browser.
+       <BookOpen className="mt-0.5 shrink-0" aria-hidden="true" size={16} />Project and exam programs run in a browser worker. Other answers are checked against exercise criteria. Progress is saved separately for each bench in this browser.
       </p>
      </div>
     </section>

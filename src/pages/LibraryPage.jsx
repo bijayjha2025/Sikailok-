@@ -140,6 +140,16 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                 Sikailok Academy / {selectedSubject.title} / {currentLesson.chapterTitle}
               </p>
               <NotesViewer content={currentLesson.content} />
+            
+            {subject === 'python' && (
+             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-[#1c2b4a] bg-[#fff3c4] p-4">
+              <div className="grid gap-1">
+               <strong>Ready to practice this lesson?</strong>
+               <span className="text-sm text-slate-700">Solve focused questions only for {currentLesson.title}.</span>
+              </div>
+             <button className="game-button-primary" type="button" onClick={() => onNavigate(`/practice?subject=${encodeURIComponent(subject)}&lesson=${encodeURIComponent(currentLesson.slug)}&title=${encodeURIComponent(currentLesson.title)}`)}>Practice this chapter</button>
+             </div>
+             )}
               <nav className="flex flex-wrap justify-between gap-3 border-t border-slate-200 pt-4" aria-label="Lesson navigation">
                 {currentIndex > 0 ? (
                   <button

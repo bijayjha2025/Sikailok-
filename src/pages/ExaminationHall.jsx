@@ -16,9 +16,54 @@ import QuestionPanel from '../components/examinationHall/QuestionPanels.jsx'
 import CodeRunnerPanel from '../components/examinationHall/CodeRunnerPanel.jsx'
 import AchievementToast from '../components/achievementHall/AchievementToast.jsx'
 
-function ExaminationHall({ onBack, onOpenAchievements }) {
+function recommendDifficulty(questions, entries) {
+  const stats = Object.fromEntries(['Easy', 'Medium', 'Hard'].map((level) => [level, {
+    total: 0,
+    solved: 0,
+    failedRuns: 0,
+  }]))
+
+  questions.forEach((item) => {
+    const level = stats[item.difficulty]
+    if (!level) return
+    const entry = entries[item.id]
+    level.total += 1
+    if (entry) {
+      level.solved += 1
+      level.failedRuns += entry.failedRuns
+    }
+  })
+
+  if (stats.Medium.failedRuns >= 3 && stats.Medium.solved < 3) return 'Easy'
+  if (stats.Hard.failedRuns >= 2 && stats.Hard.solved === 0) return 'Medium'
+  if (stats.Medium.total > 0 && stats.Medium.solved >= Math.min(3, stats.Medium.total)) return 'Hard'
+  if (
+    stats.Easy.total > 0
+    && stats.Easy.solved >= Math.min(3, stats.Easy.total)
+    && stats.Easy.failedRuns <= 2
+  ) return 'Medium'
+  return 'Easy'
+}
+
+function ExaminationHall({
+  onBack,
+  onOpenAchievements,
+  practiceMode = false,
+  practiceSubject = null,
+  lessonSlug = null,
+  practiceTitle = null,
+}) {
   const progress = usePracticeProgress()
-  const filters = useQuestionFilters(practiceQuestions, { solvedIds: progress.solvedIds })
+  const sessionQuestions = practiceMode
+    ? practiceQuestions.filter((item) => item.language === practiceSubject && (
+        item.lessonSlug === lessonSlug
+        || item.lessonAliases?.includes(lessonSlug)
+      ))
+    : practiceQuestions
+  const filters = useQuestionFilters(sessionQuestions, { solvedIds: progress.solvedIds })
+  const recommendedDifficulty = practiceMode
+    ? recommendDifficulty(sessionQuestions, progress.entries)
+    : null
   const question = filters.activeQuestion
   const editor = useEditorState(question)
   const runner = useCodeRunner({ questionId: question?.id ?? null, language: editor.language })
@@ -76,16 +121,44 @@ function ExaminationHall({ onBack, onOpenAchievements }) {
     <section className="pixel-page-content max-w-[1200px]">
      <div className="pixel-panel grid gap-5 p-4 sm:p-6">
       <div className="grid gap-3">
-       <p className="pixel-kicker">Sikailok Academy / Practice Studio</p>
-       <h1 className="pixel-title m-0">Examination Hall</h1>
-       <p className="pixel-info m-0">Pick a question from your lessons, write a solution, and run it in the browser.The question bank currently has {practiceQuestions.length} practice variations.</p>
-       <p className="m-0 text-sm font-bold" aria-live="polite">You have solved {solvedCount} of {practiceQuestions.length} questions.</p>
+       <p className="pixel-kicker">{practiceMode ? 'Sikailok Academy / Chapter Practice' : 'Sikailok Academy / Practice Studio'}</p>
+       <h1 className="pixel-title m-0">{practiceMode ? practiceTitle || 'Chapter Practice' : 'Examination Hall'}</h1>
+       <p className="pixel-info m-0">{practiceMode
+        ? 'Practice the questions for this completed lesson, then return to your notes whenever you need.'
+        : `Choose a question by topic and difficulty. Write and run programs, or answer knowledge questions before revealing the answer key. The question bank has ${practiceQuestions.length} questions.`}</p>
+       <p className="m-0 text-sm font-bold" aria-live="polite">{practiceMode
+        ? `You have solved ${sessionQuestions.filter((item) => progress.solvedIds.has(item.id)).length} of ${sessionQuestions.length} questions in this practice session.`
+        : `You have solved ${solvedCount} of ${practiceQuestions.length} questions.`}</p>
+       {practiceMode && sessionQuestions.length === 0 && (
+        <p className="pixel-info m-0">No practice questions are linked to this chapter yet.</p>
+       )}
+       {practiceMode && sessionQuestions.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#1c2b4a] bg-[#f4f8ff] p-3">
+         <p className="m-0 text-sm">
+          Suggested level: <strong>{recommendedDifficulty}</strong>
+          <span className="text-slate-600"> · Based on completed questions and their saved attempts.</span>
+         </p>
+         <button
+          className="game-button"
+          type="button"
+          onClick={() => filters.setDifficulty(recommendedDifficulty)}
+         >
+          Practice {recommendedDifficulty}
+         </button>
+        </div>
+       )}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(270px,0.8fr)_minmax(0,1.5fr)]">
        <section className="grid content-start gap-3" aria-label="Question library">
         <h2 className="m-0 text-xl font-extrabold">Question library</h2>
-        <QuestionFilters filters={filters} languages={languages} difficulties={difficulties} totalCount={practiceQuestions.length} />
+        <QuestionFilters
+         filters={filters}
+         languages={practiceMode ? languages.filter((item) => item.id === practiceSubject) : languages}
+         difficulties={difficulties}
+         totalCount={sessionQuestions.length}
+         practiceMode={practiceMode}
+        />
         <QuestionList questions={filters.filteredQuestions} activeId={question?.id} solvedIds={progress.solvedIds} onSelect={filters.selectQuestion}/>
        </section>
 
@@ -106,7 +179,9 @@ function ExaminationHall({ onBack, onOpenAchievements }) {
          <div className="pixel-info">No question is selected. Change a filter or search term to find a practice question.</div>
         )}
 
-      <CodeRunnerPanel languages={languages} question={question} editor={editor} runner={runner} onRun={handleRun} onReset={handleReset}/>
+      {question?.kind === 'knowledge'
+       ? <div className="pixel-panel p-4 text-sm leading-6">Write your response above, then reveal the answer key and mark the question done when you are ready.</div>
+       : <CodeRunnerPanel languages={languages} question={question} editor={editor} runner={runner} onRun={handleRun} onReset={handleReset}/>}
       </section>
       </div>
      </div>

@@ -121,8 +121,8 @@ Some commonly used standard libraries and modules are:
 - `random`
 - `turtle`
 
-### Math Module
-The `math` is a built-in library used to perform different mathematical calculations. It provides ready-made functions such as finding square roots, calculating powers, and finding factorials.
+### a. Math Module
+The `math` is a built-in module used to perform different mathematical calculations. It provides ready-made functions such as finding square roots, calculating powers, and finding factorials, and many other.
 
 Example 1: Finding Square Root
 ```python
@@ -130,28 +130,25 @@ import math
 number = 25
 print("Square Root =", math.sqrt(number))
 ```
-
 Output:
 ```text
 Square Root = 5.0
 ```
 
 Example 2: Finding Power
-The `pow()` function is used to calculate the power of a number.
-
+- The `pow()` function is used to calculate the power of a number.
 ```python
 import math
 print(math.pow(2, 3))
 # Here, 2 is raised to the power of 3.
 ```
-
 Output:
 ```text
 8.0
 ```
 
 Example 3: Finding Factorial
-The `factorial()` function is used to find the factorial of a number.
+- The `factorial()` function is used to find the factorial of a number.
 ```python
 import math
 print(math.factorial(5))
@@ -163,7 +160,7 @@ Output:
 ```
 
 Example 4: Finding the Value of Pi
-The `pi` value is used in mathematical calculations involving circles.
+- The `pi` value is used in mathematical calculations involving circles.
 ```python
 import math
 print("Value of Pi =", math.pi)
@@ -184,12 +181,11 @@ Value of Pi = 3.141592653589793
 | `floor()` | Rounds a number down to the previous integer. | `math.floor(4.8)` |
 | `pi` | Gives the value of pi. | `math.pi` |
 
-### Random Module
+### b. Random Module
 The `random` module is used to generate random numbers and select random items. It is useful in games, quizzes, and other programs where we need random values.
 
 Example 1: Generating a Random Number
 - The `randint()` function generates a random integer between two given numbers, including both numbers.
-
 ```python
 import random
 number = random.randint(1, 10)
@@ -238,7 +234,18 @@ Possible Output:
 ```text
 Result: Head
 ```
+Example 5: randrange
+```python
+import random
+number = random.randrange(1, 7)
+print(number)
+#randrange is same as randint, but the stopping value in randrange is excluded.
+```
 
+Possible Output:
+```text
+1/2/3/4/5/6
+```
 **Some Common Functions of Random Module**
 | Function | Use |
 |---|---|
@@ -249,8 +256,8 @@ Result: Head
 
 **Note:** The `shuffle()` function changes the original list instead of returning a new shuffled list.
 
-### Turtle Module
-The `turtle` module is used to draw different shapes and pictures on the screen. It provides a small arrow-like cursor called a turtle, which moves according to the commands given in the program. It is mainly used by beginners to learn programming through drawing.
+### c. Turtle Module
+The `turtle` module is used to draw different shapes, pictures, figures, or designs on the screen. It helps us to represent the graphics of the terminal. It provides a small arrow-like cursor called a turtle, which moves according to the commands given in the program. It is mainly used by beginners to learn programming through drawing.
 
 Example 1: Drawing a Square
 ```python
@@ -294,6 +301,21 @@ This program draws an equilateral triangle.
 **Some Common Turtle Commands**
 | Command | Use |
 |---|---|
+|forward()| Moves the turtle forward by a specified amount|
+|backward():| Moves the turtle backward by a specified amount|
+|right():| Turns the turtle clockwise by a specified angle|
+|left():| Turns the turtle counterclockwise by a specified angle|
+|goto():| Moves the turtle to a specified position|
+|pendown():| Puts down the turtle’s tail so that it draws when it moves|
+|penup():| Stops the turtle from drawing|
+|Turtle():| Creates and returns a new turtle object|
+|mainloop():| Tells the window to wait for the user to do something|
+|color()|Changes the color of the turtle’s pen|
+|fillcolor()|Changes the color of the turtle will use to fill a polygon|
+
+Some Example of using Turtle Commands
+| Command | Use |
+|---|---|
 | `forward(100)` | Moves the turtle forward by 100 steps. |
 | `backward(100)` | Moves the turtle backward by 100 steps. |
 | `right(90)` | Turns the turtle to the right by 90 degrees. |
@@ -306,17 +328,41 @@ This program draws an equilateral triangle.
 > **Note:** Turtle programs need a graphical environment to display the drawing window. They may not work in some online Python compilers.
 
 ## Introduction to Popular Python Libraries
-Apart from standard libraries, Python also provides many popular libraries that are used for different purposes.
-Some of them need to be installed separately before use.
+Apart from standard libraries, Python also provides many popular libraries that are used for different purposes. Some of them need to be installed separately before use.
 
-### Pandas Library
-Pandas is a popular Python library used to work with data. It helps us store, organize, manage, and analyze data easily. It is commonly used when working with information arranged in rows and columns, just like a table in a spreadsheet.
+### a. Pandas Library
+Pandas is a popular Python library used to work with data. It helps us store, organize, manage, and analyze data easily. It is commonly used when working with information arranged in rows and columns, just like a table in a spreadsheet. It is even more important way of working with large datasets. It is also a comprehensive tool for reading and writing data between different formats. It supports reading and writing data to / from various file formats (CSV, Excel, SQL, etc.).
+
+To run panda, we need to install it using following command.
+```python
+pip install pandas
+```
+
+Alternatively, you can use:
+```bash
+python -m pip install pandas
+```
+
+Once installed, verify the installation using:
+```bash
+import pandas as pd
+
+print(pd.__version__)
+```
 
 **Uses of Pandas:**
 - To organize data in rows and columns.
 - To read data from files.
 - To search and filter data.
 - To calculate the total, average, and other values from data.
+
+**Some commonly used functions in pandas are:**
+| Command | Use |
+|---|---|
+|pandas.read_csv()|Loads data from a CSV file into a table-like structure called a DataFrame.|
+|DataFrame.info()|Shows a summary of the DataFrame: column names, data types, and missing values.
+|DataFrame.shape|Returns the size of the DataFrame as a tuple (rows, columns).|
+|pandas.DataFrame()|Creates a table (DataFrame) with rows and columns that can hold different types of data|
 
 Example:
 ```python
@@ -347,7 +393,8 @@ Here:
 - `print(df)` displays the table.
 
 ### Matplotlib Library
-Matplotlib is a Python library used to create graphs and charts from data. It helps us understand data easily through pictures and graphical representations.
+Matplotlib is a Python library used in data visualizations.  It was created by John D. Hunter. It is open source and we can use it freely. It allows us to create graphs and charts from data, making it easier to understand data through pictures and graphical representations. It can create different types of visualization reports like line plots, scatter plots, histograms, bar charts, pie charts, box plots, and many more different plots. This library also supports 3-dimensional plotting
+
 **Uses of Matplotlib:**
 - To draw line graphs.
 - To create bar charts.
@@ -385,6 +432,15 @@ plt.show()
 | Come with the Python installation. | Usually need to be installed separately. |
 | No separate installation is required. | Installation may be required before use. |
 | Examples: `math`, `random`, `turtle`. | Examples: `pandas`, `matplotlib`. |
+
+```bash
+python -m pip install matplotlib
+```
+
+Alternately,
+```bash
+pip install matplotlib
+```
 
 ## Installing External Libraries
 Some Python libraries do not come with the standard Python installation. We need to install them before using them.
