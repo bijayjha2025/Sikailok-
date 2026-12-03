@@ -1,9 +1,9 @@
 # Error Handling: Errors and Exceptions in Python
 ## Introduction to Errors in Python
-As a programmer, we know that errors are an inevitable part of the coding process. No matter how well you plan and code, things can (and often do) go wrong. That’s where error handling comes into play. 
+As a programmer, we know that errors are an inevitable part of the coding process. No matter how well we plan and code, things can go wrong. That’s where error handling comes into play. 
 
 ### Errors
-An error is an issue/mistake in a program that may prevent it from running currently or producing the expected result. Errors are common while writing programs. Some common examples of errors are:
+An error is a mistake or problem in a program that may prevent it from executing correctly or producing the expected result. Errors are common while writing programs. Some common examples of errors are:
 - Writing a wrong statement.
 - Dividing a number by zero.
 - Using an undefined variable.
@@ -37,8 +37,8 @@ print(a / b)
 Output:
 ```text
 ZeroDivisionError: division by zero
-Here, the program tries to divide 10 by 0, which is not allowed.
 ```
+Here, the program tries to divide 10 by 0, which is not allowed.
 
 ### Logical Errors
 A logical error occurs when a program runs without showing an error, but produces an incorrect result because of a mistake in the logic.
@@ -55,11 +55,11 @@ print("Sum =", a - b)
 Output:
 ```text
 Sum = -10
-Here, the program should calculate the sum, but we have used the subtraction operator `-` instead of the addition operator `+`.
 ```
+Here, the program should calculate the sum, but we have used the subtraction operator `-` instead of the addition operator `+`.
 
 ### Exceptions
-An exception is an error or unexpected event that occurs during the execution of a program and interrupts its normal flow. They are not unconditionally fatal. Python provides a way to handle exceptions so that the program can continue running instead of stopping unexpectedly.
+An exception is an error or unexpected event that occurs during the execution of a program and interrupts its normal flow. Python provides a way to handle exceptions so that the program can continue running instead of stopping unexpectedly.
 
 **Examples of Common Exceptions:**
 | Exception | Meaning |
@@ -80,7 +80,6 @@ Here, Python raises a `ZeroDivisionError` because division by zero is not allowe
 
 ## Exception Handling
 Exception handling is the process of handling errors that occur during the execution of a program so that the program does not stop unexpectedly.
-Python uses the `try` and `except` blocks to handle exceptions.
 
 Exception handling helps us:
 - Prevent programs from stopping unexpectedly.
@@ -88,45 +87,87 @@ Exception handling helps us:
 - Handle errors in a controlled way.
 - Make programs more reliable.
 
-## try-except Block in Python
-The `try-except` block is used to handle exceptions in Python.
-The `try` block contains code that may cause an exception.
-The `except` block contains code that executes when a matching exception occurs in the `try` block.
+Python provides four important blocks for exception handling:
+1. try
+2. except
+3. else
+4. finally
+
+# Blocks in exception handling
+- The `try` block contains the code that might generate an error during program execution.
+- The `except` block is used to handle errors generated inside the try block. If an error occurs, Python executes the matching except block instead of stopping the program abruptly.
+- The `else` block executes only when no error occurs inside the try block. In simple words, if the try block executes successfully, the else block runs.
+-  The `finally` block normally executes, whether an exception occurs or not. It is used to execute important statements that should run at the end of the operation.
 
 ### Syntax:
 ```python
 try:
-    statements
-except:
-    statements
+    statements that might generate an error
+except ErrorType:
+    statements to handle the error
+else:
+    statements to execute if no error occurs
+finally:
+    statements that always execute
 ```
 
-### Working of try-except Block
-1. Python first executes the statements inside the `try` block.
-2. If no exception occurs, the `except` block is skipped.
-3. If an exception occurs, Python stops executing the remaining statements in the `try` block.
-4. Python executes the matching `except` block.
-5. After handling the exception, the program continues with the statements after the `try-except` block.
+> Note: The else and finally blocks are optional. We can use try with except, or try with finally, or combine the blocks as required.
 
-### Example: Handling Division by Zero
+#### Example of using all four blocks together.
+```python
+try:
+    a = int(input("Enter first number: "))
+    b = int(input("Enter second number: "))
+
+    result = a / b
+
+except ValueError:
+    print("Please enter valid numbers")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+else:
+    print("Result =", result)
+
+finally:
+    print("Program execution completed")
+```
+### Working of the blocks
+1. Python first executes the statements inside the try block.
+2. If no exception occurs, the except block is skipped and the else block executes (if provided).
+3. If an exception occurs, Python stops executing the remaining statements in the try block.
+4. Python searches for a matching except block and executes it.
+5. The else block is skipped if an exception occurs.
+6. The finally block normally executes at the end, whether an exception occurs or not.
+7. After exception handling, the program continues with the statements following the exception-handling structure, provided the exception was handled.
+
+### Things to consider
+- try is compulsory.
+- At least one except or finally block must follow try.
+- except is used to handle errors.
+- else and finally are optional.
+- Multiple except blocks can be used to handle different errors.
+
+### Example: A simple example to handle division by zero
 ```python
 try:
     a = 10
     b = 0
     print(a / b)
 
-except:
+except ZeroDivisionError:
     print("Cannot divide by zero")
-```
-
-Output:
-```text
-Cannot divide by zero
 ```
 Here:
 - The `try` block contains the division operation.
 - Since `b` is 0, a `ZeroDivisionError` occurs.
 - The `except` block handles the error and displays a message.
+
+Output:
+```text
+Cannot divide by zero
+```
 
 ## Handling Specific Exceptions
 We can handle a specific type of exception by writing its name after the `except` keyword. This helps us display a suitable message for a particular error.
@@ -166,14 +207,13 @@ try:
 except ValueError:
     print("Please enter a valid integer")
 ```
+# Here, the user enters `hello`, which cannot be converted into an integer. Therefore, Python raises a `ValueError`, and the `except` block handles it.
 
 Example Output:
 ```text
 Enter a number: hello
 Please enter a valid integer
 ```
-
-Here, the user enters `hello`, which cannot be converted into an integer. Therefore, Python raises a `ValueError`, and the `except` block handles it.
 
 ## Handling Multiple Exceptions
 A program may contain different types of errors. We can use multiple `except` blocks to handle different exceptions separately.
@@ -204,6 +244,9 @@ except ValueError:
 except ZeroDivisionError:
     print("Cannot divide by zero")
 ```
+Here:
+`ValueError` handles invalid number input.
+`ZeroDivisionError` handles division by zero.
 
 Example Output 1:
 ```text
@@ -217,92 +260,11 @@ Enter first number: hello
 Please enter numbers only
 ```
 
-Here:
-- `ValueError` handles invalid number input.
-- `ZeroDivisionError` handles division by zero.
-
-## try-except-else Block
-The `else` block is used with `try-except`.
-The `else` block executes only when no exception occurs in the `try` block.
-
-### Syntax:
-```python
-try:
-    statements
-
-except ExceptionName:
-    statements
-
-else:
-    statements
-```
-
-### Example:
-```python
-try:
-    a = 10
-    b = 2
-    result = a / b
-
-except ZeroDivisionError:
-    print("Cannot divide by zero")
-
-else:
-    print("Result =", result)
-```
-
-**Output:**
-
-```text
-Result = 5.0
-```
-
-Here, no exception occurs in the `try` block, so the `else` block executes.
-
-## 8. try-except-finally Block
-The `finally` block is used to execute code whether an exception occurs or not. It is commonly used for cleanup tasks, such as closing files.
-
-### Syntax:
-```python
-try:
-    statements
-
-except ExceptionName:
-    statements
-
-finally:
-    statements
-```
-
-### Example:
-```python
-try:
-    a = 10
-    b = 0
-    print(a / b)
-
-except ZeroDivisionError:
-    print("Cannot divide by zero")
-
-finally:
-    print("Program completed")
-```
-
-Output:
-```text
-Cannot divide by zero
-Program completed
-```
-
-Here:
-- The `except` block handles the exception.
-- The `finally` block executes whether an exception occurs or not.
-
 ## Difference Between Errors and Exceptions
 | Errors | Exceptions |
 |---|---|
-| Errors are mistakes in a program. | Exceptions are errors that occur during program execution and can often be handled. |
-| Some errors occur before the program starts running, such as syntax errors. | Exceptions commonly occur while the program is running. |
-| Examples: Syntax errors and logical errors. | Examples: `ZeroDivisionError`, `ValueError`, `NameError`. |
+| Errors are general problems or mistakes in a program. | Exceptions are events raised by Python that interrupt normal program execution. |
+| They may occur due to incorrect syntax, logic or operations. | They can often be handled using exception handling. |
+| Examples: Syntax errors and logical errors. | Examples: `ZeroDivisionError`, `ValueError`, `NameError`, `TypeError`. |
 
 **Note:** In Python, exceptions are also part of the broader error system. The term "error" is commonly used in general, while "exception" refers to an event that Python can raise and handle.

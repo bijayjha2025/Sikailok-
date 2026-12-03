@@ -223,10 +223,15 @@ function openLocation(h){
  const path=pagePaths[h.id];
  if(path)window.parent.postMessage({type:'campus-navigation',path},window.location.origin);
 }
+function setInfo(title,description){
+ const heading=document.createElement('b');
+ heading.textContent=title;
+ info.replaceChildren(heading,document.createElement('br'),document.createTextNode(description));
+}
 function enter(h){
  const k=kids[0],t=++tok;
  k.in=null;
- const msg=()=>{info.innerHTML='<b>'+h.n+'</b><br>'+h.d};
+ const msg=()=>setInfo(h.n,h.d);
  go(k,h.dx,h.dy,()=>{
   if(t!==tok)return;
   if(!DC[h.id]){msg();return}
@@ -256,7 +261,7 @@ HS.forEach(h=>{const b=document.createElement('button');b.textContent=h.n;b.oncl
 const nb=document.createElement('button');nb.textContent='Switch to evening';nb.onclick=()=>{duskT=duskT?0:1;nb.textContent=duskT?'Switch to daytime':'Switch to evening'};bt.appendChild(nb);
 const dl=document.createElement('button');dl.textContent='Download PNG (background only)';dl.onclick=()=>{const a=document.createElement('a');a.download='sikailok-campus.png';a.href=bg.toDataURL();a.click()};bt.appendChild(dl);
 x=bg.getContext('2d');build();x=mainCtx;
-info.innerHTML='<b>Welcome to Sikailok!</b><br>Your explorer is arriving through the main gate. Hover a building to highlight it, and click it to send them there.';
+setInfo('Welcome to Sikailok!','Your explorer is arriving through the main gate. Hover a building to highlight it, and click it to send them there.');
 go(kids[0],240,236,null,'gate');
 requestAnimationFrame(frame);
 </script></body></html>

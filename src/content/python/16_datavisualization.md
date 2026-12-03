@@ -6,12 +6,11 @@ Python provides different libraries for data visualization, such as:
 - **Matplotlib:** Used to create different types of graphs and charts.
 - **Plotly:** Used to create interactive charts and graphs.
 - **GGPlot:** Used to create attractive data visualizations.
+- **Plotnine:** Used to create attractive data visualizations using a grammar of graphics.
 
 ### Using Matplotlib
 Matplotlib is a popular Python library used to create graphs and charts.
-
 First, install Matplotlib using the following command:
-
 ```bash
 pip install matplotlib
 ```
@@ -25,7 +24,6 @@ import matplotlib.pyplot as plt
 A **Line Chart** is a graph used to represent data points connected by straight lines. It is commonly used to show changes or trends over time.
 
 **Example:**
-
 ```python
 import matplotlib.pyplot as plt
 
@@ -39,12 +37,17 @@ plt.ylabel("Sales")
 plt.show()
 ```
 
-## 2. Pie Chart
+Explanation:
+- plot() creates a line chart.
+- title() adds a title to the chart.
+- xlabel() adds a label to the X-axis.
+- ylabel() adds a label to the Y-axis.
+- show() displays the chart.
 
+## 2. Pie Chart
 A **Pie Chart** is a circular graph divided into different parts. Each part represents a proportion or percentage of the total data.
 
 **Example:**
-
 ```python
 import matplotlib.pyplot as plt
 
@@ -56,12 +59,15 @@ plt.title("Subject-wise Marks")
 plt.show()
 ```
 
-## 3. Bar Graph
+Explanation:
+- pie() creates a pie chart.
+- labels displays the names of the categories.
+- autopct="%1.1f%%" displays the percentage of each category up to one decimal place.
 
+## 3. Bar Graph
 A **Bar Graph** is used to compare different categories of data using rectangular bars. The length or height of each bar represents its value.
 
 **Example:**
-
 ```python
 import matplotlib.pyplot as plt
 
@@ -74,6 +80,11 @@ plt.xlabel("Students")
 plt.ylabel("Marks")
 plt.show()
 ```
+
+Explanation:
+- bar() creates a bar graph.
+- The names of students are displayed on the X-axis.
+- Their marks are displayed on the Y-axis.
 
 ### Important Functions of Matplotlib
 

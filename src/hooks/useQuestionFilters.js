@@ -31,7 +31,7 @@ export function useQuestionFilters(questions, { solvedIds } = {}) {
       }
       return true
     })
-  }, [questions, language, activeTopic, difficulty, status, search, selectedId, solvedIds])
+  }, [questions, language, activeTopic, difficulty, status, search, solvedIds])
 
   const activeQuestion = filteredQuestions.find((q) => q.id === selectedId) ?? filteredQuestions[0] ?? null
   const activeIndex = activeQuestion ? filteredQuestions.indexOf(activeQuestion) : -1

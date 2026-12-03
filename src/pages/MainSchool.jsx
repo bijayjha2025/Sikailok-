@@ -3,11 +3,22 @@ import { ArrowLeft } from 'lucide-react'
 import PixelScene from './PixelScene'
 
 const defaultProfile = {name: '', school:'', className: '', goal: '', }
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 
 function getInitialProfile() {
   try {
     const savedProfile = window.localStorage.getItem('main-school-profile')
-    return savedProfile ? { ...defaultProfile, ...JSON.parse(savedProfile) } : defaultProfile
+    if (!savedProfile) return defaultProfile
+
+    const parsed = JSON.parse(savedProfile)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return defaultProfile
+
+    return {
+      name: typeof parsed.name === 'string' ? parsed.name : '',
+      school: typeof parsed.school === 'string' ? parsed.school : '',
+      className: ['7', '8', '9', '10'].includes(String(parsed.className)) ? String(parsed.className) : '',
+      goal: typeof parsed.goal === 'string' ? parsed.goal : '',
+    }
   } catch {
     return defaultProfile
   }
@@ -17,7 +28,7 @@ function MainSchool({ onBack }) {
   const [profile, setProfile] = useState(getInitialProfile)
   const [savedProfile, setSavedProfile] = useState(getInitialProfile)
   const [photoUrl, setPhotoUrl] = useState('')
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState(null)
   const fileInputRef = useRef(null)
 
   useEffect(() => {
@@ -36,14 +47,20 @@ function MainSchool({ onBack }) {
     if (!file) return
 
     if (!file.type.startsWith('image/')) {
-      setStatus('Please choose an image file.')
+      setStatus({ kind: 'error', text: 'Please choose an image file.' })
+      event.target.value = ''
+      return
+    }
+
+    if (file.size > MAX_PHOTO_BYTES) {
+      setStatus({ kind: 'error', text: 'Please choose an image smaller than 5 MB.' })
       event.target.value = ''
       return
     }
 
     if (photoUrl) URL.revokeObjectURL(photoUrl)
     setPhotoUrl(URL.createObjectURL(file))
-    setStatus('')
+    setStatus(null)
   }
 
   const removePhoto = () => {
@@ -67,9 +84,13 @@ function MainSchool({ onBack }) {
     }
 
     setProfile(cleanedProfile)
-    setSavedProfile(cleanedProfile)
-    window.localStorage.setItem('main-school-profile', JSON.stringify(cleanedProfile))
-    setStatus('Your learning profile was saved.')
+    try {
+      window.localStorage.setItem('main-school-profile', JSON.stringify(cleanedProfile))
+      setSavedProfile(cleanedProfile)
+      setStatus({ kind: 'success', text: 'Your learning profile was saved.' })
+    } catch {
+      setStatus({ kind: 'error', text: 'Your profile could not be saved in this browser. Check your storage settings and try again.' })
+    }
   }
 
   const initials = profile.name
@@ -80,7 +101,7 @@ function MainSchool({ onBack }) {
     .map((namePart) => namePart[0].toUpperCase())
     .join('')
 
-  const hasSavedProfile = Boolean(savedProfile.name && savedProfile.school && savedProfile.className)
+  const hasSavedProfile = Boolean(savedProfile.name && savedProfile.className)
 
   return (
    <main className="pixel-page">
@@ -100,7 +121,7 @@ function MainSchool({ onBack }) {
        </div>
        {hasSavedProfile && (
         <div className="pixel-info grid gap-1.5 border-l-5 border-l-[#4f9e56] bg-[#f4faef]">
-         <strong>Welcome back, {savedProfile.name}! from {savedProfile.school}</strong>
+         <strong>Welcome back, {savedProfile.name}{savedProfile.school ? ` from ${savedProfile.school}` : ''}!</strong>
          <span className="text-[0.88rem] leading-[1.45] text-[#52627d]">Class {savedProfile.className}{savedProfile.goal ? ` · Goal: ${savedProfile.goal}` : ''}</span>
         </div>
        )}
@@ -118,7 +139,7 @@ function MainSchool({ onBack }) {
        
        <div className="grid gap-[3px]">
         <strong>Profile photo</strong>
-        <span className="text-[0.78rem] text-[#52627d]">Optional</span>
+        <span className="text-[0.78rem] text-[#52627d]">Optional · preview only, not saved</span>
         <div className="mt-1.5 flex flex-wrap gap-2">
          <label className="game-button cursor-pointer px-2.5 py-[7px] text-[0.82rem] font-bold" htmlFor="profile-photo">{photoUrl ? 'Change photo' : 'Upload photo'}</label>
          {photoUrl && (
@@ -156,9 +177,11 @@ function MainSchool({ onBack }) {
        <small className="text-[#52627d]">Example: improve my coding skills</small>
       </div>
 
+      <p className="m-0 text-sm text-[#52627d]">Your profile is stored only in this browser on this device. It is not sent to a server.</p>
+
       <button className="game-button-primary justify-self-start" type="submit">Save profile</button>
        {status && (
-       <p className="m-0 text-[0.88rem] font-extrabold text-[#397c40]" role="status">{status}</p>
+       <p className={`m-0 text-[0.88rem] font-extrabold ${status.kind === 'error' ? 'text-amber-900' : 'text-[#397c40]'}`} role={status.kind === 'error' ? 'alert' : 'status'}>{status.text}</p>
         )}
      </form>
      </div>

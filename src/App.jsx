@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import './index.css'
-import AchievementHall from './pages/AchievementHall'
-import ComputerLab from './pages/ComputerLab'
-import ExaminationHall from './pages/ExaminationHall'
-import Library from './pages/LibraryPage'
-import MainSchool from './pages/MainSchool'
-import Playground from './pages/Playground'
+
+const AchievementHall = lazy(() => import('./pages/AchievementHall.jsx'))
+const ComputerLab = lazy(() => import('./pages/ComputerLab.jsx'))
+const ExaminationHall = lazy(() => import('./pages/ExaminationHall.jsx'))
+const Library = lazy(() => import('./pages/LibraryPage.jsx'))
+const MainSchool = lazy(() => import('./pages/MainSchool.jsx'))
+const Playground = lazy(() => import('./pages/Playground.jsx'))
 
 const routes = {
   '/main-school': MainSchool,
@@ -19,6 +20,7 @@ const routes = {
 
 function App() {
   const [path, setPath] = useState(() => window.location.pathname)
+  const campusFrameRef = useRef(null)
   const navigate = (nextPath) => {
     window.history.pushState({}, '', nextPath)
     setPath(window.location.pathname)
@@ -26,8 +28,14 @@ function App() {
 
   useEffect(() => {
     const handleRouteChange = () => setPath(window.location.pathname)
-    const handleCampusNavigation = ({ origin, data }) => {
-      if (origin === window.location.origin && data?.type === 'campus-navigation') {
+    const handleCampusNavigation = ({ origin, source, data }) => {
+      if (
+        origin === window.location.origin
+        && source === campusFrameRef.current?.contentWindow
+        && data?.type === 'campus-navigation'
+        && typeof data.path === 'string'
+        && Object.prototype.hasOwnProperty.call(routes, data.path)
+      ) {
         navigate(data.path)
       }
     }
@@ -51,6 +59,7 @@ function App() {
     <AnimatePresence mode="wait">
      {Page ? (
       <motion.div key={path} className="min-h-screen" initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, scale: 0.995, filter: 'blur(4px)' }} transition={{ duration: 0.56, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: '50% 12%' }}>
+       <Suspense fallback={<main className="pixel-page grid min-h-screen place-items-center" role="status">Loading your learning space…</main>}>
        <Page
         onBack={practiceRoute
           ? () => {
@@ -68,10 +77,11 @@ function App() {
         practiceMode={practiceRoute}
         practiceSubject={practiceParams?.get('subject') ?? null}
         practiceTitle={practiceParams?.get('title') ?? null} />
+        </Suspense>
        </motion.div>
        ) : (
        <motion.main key="campus" className="min-h-screen p-3" initial={{ opacity: 0, scale: 0.99, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 1.005, filter: 'blur(4px)' }} transition={{ duration: 0.58, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: 'center center' }}>
-        <iframe title="Sikailok Academy campus" src="/Campus.html" className="block w-full min-h-[calc(100vh-24px)] border-0" />
+        <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html" className="block w-full min-h-[calc(100vh-24px)] border-0" />
        </motion.main>
         )}
      </AnimatePresence>
