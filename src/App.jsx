@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import PageAtmosphere from './components/PageAtmosphere.jsx'
 import './index.css'
 
 const AchievementHall = lazy(() => import('./pages/AchievementHall.jsx'))
@@ -58,7 +59,8 @@ function App() {
    <MotionConfig reducedMotion="user">
     <AnimatePresence mode="wait">
      {Page ? (
-      <motion.div key={path} className="min-h-screen" initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, scale: 0.995, filter: 'blur(4px)' }} transition={{ duration: 0.56, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: '50% 12%' }}>
+      <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, scale: 0.995, filter: 'blur(4px)' }} transition={{ duration: 0.56, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: '50% 12%' }}>
+       <PageAtmosphere />
        <Suspense fallback={<main className="pixel-page grid min-h-screen place-items-center" role="status">Loading your learning space…</main>}>
        <Page
         onBack={practiceRoute

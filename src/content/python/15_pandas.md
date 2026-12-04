@@ -71,6 +71,13 @@ Hari,15
 ## Reading and Writing CSV Files Using Pandas Library
 Python provides the Pandas library to read and write CSV files easily.
 
+Advantages of using CSV Files:
+- CSV files are plain text, making them easy to open and edit in virtually any text editor or spreadsheet program (e.g., Excel, Google Sheets).
+- The structure of a CSV file is simple, so it’s easy to generate and parse them programmatically.
+- Almost every programming language, including Python, has built-in support for reading and writing CSV files.
+- Python’s csv module reads and writes data row by row, which means it can handle large files without consuming too much memory.
+- No additional installation is needed, and it is straightforward to implement.
+
 Installing Pandas:
 Before using Pandas, we need to install it using the following command:
 ```bash

@@ -86,6 +86,22 @@ Explanation:
 - The names of students are displayed on the X-axis.
 - Their marks are displayed on the Y-axis.
 
+## 4. Scatter Plot
+Dots are used to represent relationships between variables in scatter plots to observe relationships between variables. To draw a scatter plot, the matplotlib library provides the scatter() method.
+**Example:**
+```python
+import matplotlib.pyplot as plt
+
+students = ["Ram", "Sita", "Hari"]
+marks = [80, 90, 75]
+
+plt.scatter(students, marks)
+plt.title("Scatter Plot")
+plt.xlabel("Students")
+plt.ylabel("Marks")
+plt.show()
+```
+
 ### Important Functions of Matplotlib
 
 | Function | Purpose |
@@ -99,7 +115,6 @@ Explanation:
 | `show()` | Displays the graph. |
 
 ### Advantages of Data Visualization
-
 - Makes data easier to understand.
 - Helps compare different values.
 - Shows patterns and trends clearly.

@@ -63,10 +63,66 @@
 
   .pixel-page {
     @apply min-h-screen p-3;
-    background:
-      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .86), transparent 34rem),
-      linear-gradient(160deg, #edf6ff 0%, #e8f1fb 52%, #dce9f5 100%);
+    position: relative;
+    z-index: 1;
+    background: transparent;
     color: #1c2b4a;
+  }
+
+  .page-transition {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .page-atmosphere {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .9), transparent 34rem),
+      linear-gradient(155deg, #edf6ff 0%, #e8f1fb 50%, #dce9f5 100%);
+  }
+
+  .page-atmosphere-orb {
+    position: absolute;
+    width: clamp(16rem, 34vw, 32rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(72px);
+    opacity: .48;
+    will-change: transform;
+  }
+
+  .page-atmosphere-orb-blue {
+    top: -15rem;
+    left: 8%;
+    background: #8bc9f5;
+  }
+
+  .page-atmosphere-orb-gold {
+    top: 28%;
+    right: -14rem;
+    background: #ffda78;
+    opacity: .3;
+  }
+
+  .page-atmosphere-orb-violet {
+    bottom: -19rem;
+    left: 28%;
+    background: #b7b7f4;
+    opacity: .32;
+  }
+
+  .page-atmosphere-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(67, 102, 143, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(67, 102, 143, .045) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse at center, black, transparent 82%);
   }
 
   .pixel-page-header {
