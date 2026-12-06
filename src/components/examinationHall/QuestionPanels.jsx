@@ -42,7 +42,7 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onSo
        <strong>{isKnowledgeQuestion ? 'Answer' : 'Example solution'}</strong>
        {isKnowledgeQuestion
         ? <p className="m-0 whitespace-pre-wrap leading-6">{question.solution}</p>
-        : <pre className="m-0 overflow-x-auto border-2 border-[#1c2b4a] bg-[#17243c] p-3 text-sm text-white"><code>{question.solution}</code></pre>}
+        : <pre className="pixel-code-sample m-0 overflow-x-auto border-2 p-3 text-sm"><code>{question.solution}</code></pre>}
        {checkedByRunner && (
        <p className="m-0 whitespace-pre-wrap text-sm"><strong>Expected output:</strong>{'\n'}{question.expected || '(no output)'}</p>
        )}
@@ -56,9 +56,9 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onSo
      <button className="game-button" type="button" onClick={onToggleSolved}>{solved ? 'Mark as not done' : 'Mark as done'}</button>
      )}
      <span className="flex-1" />
-     <button className="game-button" type="button" onClick={onPrevious} disabled={!hasPrevious}><ArrowLeft size={16} aria-hidden="true" /> Previous</button>
+     <button className="game-button" type="button" onClick={onPrevious} disabled={!hasPrevious} aria-label="Previous question"><ArrowLeft size={16} aria-hidden="true" /></button>
      <span className="text-xs font-semibold text-slate-600">{position} / {total}</span>
-     <button className="game-button" type="button" onClick={onNext} disabled={!hasNext}>Next <ArrowRight size={16} aria-hidden="true" /></button>
+     <button className="game-button" type="button" onClick={onNext} disabled={!hasNext} aria-label="Next question"><ArrowRight size={16} aria-hidden="true" /></button>
     </div>
    </article>
   )

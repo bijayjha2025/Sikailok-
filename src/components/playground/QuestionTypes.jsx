@@ -1,3 +1,4 @@
+import PixelSelect from '../PixelSelect.jsx'
 
 function ChoiceButton({ children, selected, disabled, onClick }) {
   return (
@@ -94,15 +95,19 @@ function MatchQuestion({ question, answer = {}, onChange, disabled }) {
    <div className="grid gap-3">
     {question.leftItems.map((item) => (
     
-    <label key={item.id} className="grid gap-2 rounded border border-slate-200 p-3 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:items-center">
+    <div key={item.id} className="grid gap-2 rounded border border-slate-200 p-3 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:items-center">
      <span className="font-bold">{item.label}</span>
-    <select className="pixel-field" value={selectedPairs[item.id] || ''} disabled={disabled} onChange={(event) => onChange({ ...selectedPairs, [item.id]: event.target.value })}>
-     <option value="">Choose a definition</option>
-     {question.rightItems.map((definition) => (
-     <option key={definition.id} value={definition.id}>{definition.label}</option>
-    ))}
-    </select>
-    </label>
+     <PixelSelect
+      label={`Choose a definition for ${item.label}`}
+      value={selectedPairs[item.id] || ''}
+      disabled={disabled}
+      onChange={(value) => onChange({ ...selectedPairs, [item.id]: value })}
+      options={[
+       { value: '', label: 'Choose a definition' },
+       ...question.rightItems.map((definition) => ({ value: definition.id, label: definition.label })),
+      ]}
+     />
+    </div>
     ))}
    </div>
   )
@@ -116,12 +121,16 @@ function FlowchartQuestion({ question, answer = {}, onChange, disabled }) {
     {question.flowSteps.map((step) => (
     <li key={step.id} className="rounded border border-slate-200 bg-white p-3">
     {step.blank ? (
-     <select className="pixel-field" aria-label="Choose the missing flowchart step" value={selectedOptions[step.id] || ''} disabled={disabled} onChange={(event) => onChange({ ...selectedOptions, [step.id]: event.target.value })}>
-      <option value="">Choose a step</option>
-       {question.options.map((option) => (
-      <option key={option.id} value={option.id}>{option.label}</option>
-      ))}
-      </select>
+     <PixelSelect
+      label="Choose the missing flowchart step"
+      value={selectedOptions[step.id] || ''}
+      disabled={disabled}
+      onChange={(value) => onChange({ ...selectedOptions, [step.id]: value })}
+      options={[
+       { value: '', label: 'Choose a step' },
+       ...question.options.map((option) => ({ value: option.id, label: option.label })),
+      ]}
+     />
      ) : step.label}
     </li>
     ))}
@@ -139,3 +148,4 @@ export function QuestionInteraction({ question, answer, onChange, disabled }) {
    <Component question={question} answer={answer} onChange={onChange} disabled={disabled} />
   )
 }
+
