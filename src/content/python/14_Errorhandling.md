@@ -1,4 +1,4 @@
-# Error Handling: Errors and Exceptions in Python
+# Error Handling
 ## Introduction to Errors in Python
 As a programmer, we know that errors are an inevitable part of the coding process. No matter how well we plan and code, things can go wrong. That’s where error handling comes into play. 
 

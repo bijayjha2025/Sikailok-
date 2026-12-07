@@ -1,4 +1,4 @@
-# List in Python
+# Lists
 A list is a collection of multiple items stored in a single variable. Lists are used to store different values such as numbers, names, marks, and other data.
 
 A list is created using square brackets `[]`, and its elements are separated by commas.

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { BarChart3, BookOpen, Bug, CheckCircle2, ChevronLeft, Circle, ClipboardCheck, FolderKanban, Lightbulb, RotateCcw, Search, Shuffle, Terminal } from 'lucide-react'
-import PixelScene from './PixelScene'
+import { BarChart3, Bug, CheckCircle2, Circle, ClipboardCheck, FolderKanban, Lightbulb, RotateCcw, Search, Shuffle, Terminal } from 'lucide-react'
+import CampusPageHeader from '../components/CampusPageHeader.jsx'
 import { dryRunExercises, findFixExercises } from '../content/computerLabExercises'
 import { dataLabExercises, projectExercises } from '../content/computerLabPracticalExercises'
 import { examExercises } from '../content/computerLabExamExercises'
@@ -19,11 +19,11 @@ const exerciseBanks = {
 const allExercises = Object.values(exerciseBanks).flat()
 const exerciseIds = new Set(allExercises.map((exercise) => exercise.id))
 const benchInfo = {
-  fix: { title: 'Find & Fix', icon: Bug, shortTitle: 'Find & Fix' },
-  'dry-run': { title: 'Dry Run', icon: Terminal, shortTitle: 'Dry Run' },
-  project: { title: 'Project Workshop', icon: FolderKanban, shortTitle: 'Projects' },
-  'data-lab': { title: 'Data Lab', icon: BarChart3, shortTitle: 'Data Lab' },
-  exam: { title: 'Exam Practice', icon: ClipboardCheck, shortTitle: 'Exam Practice' },
+  fix: { title: 'Find & Fix', description: 'Repair a broken line of code.', icon: Bug },
+  'dry-run': { title: 'Dry Run', description: 'Predict what a program will print.', icon: Terminal },
+  project: { title: 'Project Workshop', description: 'Build a program and test it.', icon: FolderKanban },
+  'data-lab': { title: 'Data Lab', description: 'Read a table and answer questions.', icon: BarChart3 },
+  exam: { title: 'Exam Practice', description: 'Solve programming questions.', icon: ClipboardCheck },
 }
 
 function readProgress() {
@@ -49,15 +49,12 @@ function readProgress() {
 }
 
 function ComputerLab({ onBack }) {
-  const [bench, setBench] = useState('fix')
+  const [bench, setBench] = useState(null)
   const [initialState] = useState(() => {
     const progress = readProgress()
-    return {
-      progress,
-      questionId: selectRandomExercise(findFixExercises, progress.completedIds)?.id,
-    }
+    return { progress }
   })
-  const [questionId, setQuestionId] = useState(initialState.questionId)
+  const [questionId, setQuestionId] = useState(null)
   const [questionSearch, setQuestionSearch] = useState('')
   const [selectedLine, setSelectedLine] = useState(null)
   const [correction, setCorrection] = useState('')
@@ -69,14 +66,14 @@ function ComputerLab({ onBack }) {
   const [solutionShown, setSolutionShown] = useState(false)
   const [progress, setProgress] = useState(initialState.progress)
 
-  const allQuestions = exerciseBanks[bench]
+  const allQuestions = bench ? exerciseBanks[bench] : []
   const question = allQuestions.find((item) => item.id === questionId) || allQuestions[0]
   const completedInBench = allQuestions.filter((item) => progress.completedIds.includes(item.id)).length
-  const isCompleted = progress.completedIds.includes(question.id)
+  const isCompleted = question ? progress.completedIds.includes(question.id) : false
   const matchingQuestions = allQuestions.filter((item) => (
     `${item.id} ${item.topic} ${item.title}`.toLowerCase().includes(questionSearch.trim().toLowerCase())
   ))
-  const solvedCode = bench === 'fix'
+  const solvedCode = bench === 'fix' && question
     ? question.code.map((line, index) => (
       index === question.faultyLine ? question.correction : line
     ))
@@ -121,7 +118,7 @@ function ComputerLab({ onBack }) {
       try {
         window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(completedIds))
       } catch {
-        error = 'Progress could not be saved in this browser. You can continue this session.'
+        error = 'Progress could not be saved. You can continue this session.'
       }
     }
 
@@ -215,46 +212,51 @@ function ComputerLab({ onBack }) {
 
   return (
    <main className="pixel-page">
-    <header className="pixel-page-header">
-     <button className="game-button" type="button" onClick={onBack}>
-      <ChevronLeft aria-hidden="true" size={16} /> Back to campus
-     </button>
-    <p className="pixel-kicker hidden sm:block">Sikailok Academy / Experiment Hall</p>
-    </header>
+    <CampusPageHeader onBack={onBack} />
 
     <section className="pixel-page-content max-w-[1000px]">
-     <PixelScene title="Computer Laboratory" scene="computer-lab" />
-     <div className="pixel-panel mt-4 grid gap-5 p-4 sm:p-6">
+     <div className="pixel-panel pixel-location-panel grid gap-5 p-4 sm:p-6">
      
-     <div>
-      <p className="pixel-kicker m-0">Experiment · Debug · Learn</p>
-      <h1 className="pixel-title m-0 mt-2">Computer Laboratory</h1>
-      <p className="pixel-info m-0">Debug programs, predict output, build useful projects, practice exam-style programming, and learn to make sense of data.</p>
-     </div>
+     <h1 className="pixel-title m-0">Computer Laboratory</h1>
+     {!bench ? (
+      <section className="grid gap-3" aria-labelledby="lab-activity-heading">
+       <h2 id="lab-activity-heading" className="m-0 text-lg font-extrabold">Choose an activity</h2>
+       <div className="pixel-activity-choices" role="group" aria-label="Lab activities">
+        {Object.entries(benchInfo).map(([id, info]) => {
+         const Icon = info.icon
 
-     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Laboratory progress">
-      <div className="pixel-info"><strong>Find &amp; Fix</strong><br />{findFixExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {findFixExercises.length} solved</div>
-      <div className="pixel-info"><strong>Dry Run</strong><br />{dryRunExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {dryRunExercises.length} solved</div>
-      <div className="pixel-info"><strong>Project Workshop</strong><br />{projectExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {projectExercises.length} built</div>
-      <div className="pixel-info"><strong>Data Lab</strong><br />{dataLabExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {dataLabExercises.length} explored</div>
-      <div className="pixel-info"><strong>Exam Practice</strong><br />{examExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {examExercises.length} solved</div>
-      <div className="pixel-info"><strong>Total experiments</strong><br />{completedOverall} / {allExercises.length} completed</div>
-     </div>
-
-     {progress.error ? <p className="m-0 rounded border border-amber-700 bg-amber-50 p-3 text-amber-950" role="status">{progress.error}</p> : null}
-     
-     <div className="grid gap-4">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label="Choose an experiment">
-      {Object.entries(benchInfo).map(([id, info]) => {
-      const Icon = info.icon
-      
-      return (
-       <button key={id} className={bench === id ? 'game-button-primary flex items-center justify-center gap-2' : 'game-button flex items-center justify-center gap-2'} type="button" role="tab" aria-selected={bench === id} onClick={() => changeBench(id)} >
-        <Icon aria-hidden="true" size={18} /> {info.shortTitle}
-       </button>
-       )
-      })}
+         return (
+          <button key={id} className="pixel-activity-choice" type="button" onClick={() => changeBench(id)}>
+           <span className="pixel-activity-icon"><Icon aria-hidden="true" size={19} /></span>
+           <span className="grid gap-1">
+            <strong>{info.title}</strong>
+            <span className="text-sm font-normal text-[#52627d]">{info.description}</span>
+           </span>
+          </button>
+         )
+        })}
+       </div>
+      </section>
+     ) : (
+      <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+       <h2 className="m-0 text-lg font-extrabold">{benchInfo[bench].title}</h2>
+       <button className="game-button" type="button" onClick={() => setBench(null)}>Change activity</button>
       </div>
+
+      <details className="pixel-disclosure">
+       <summary>View lab progress</summary>
+       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Laboratory progress">
+        <div className="pixel-info"><strong>Find &amp; Fix</strong><br />{findFixExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {findFixExercises.length} solved</div>
+        <div className="pixel-info"><strong>Dry Run</strong><br />{dryRunExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {dryRunExercises.length} solved</div>
+        <div className="pixel-info"><strong>Project Workshop</strong><br />{projectExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {projectExercises.length} built</div>
+        <div className="pixel-info"><strong>Data Lab</strong><br />{dataLabExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {dataLabExercises.length} explored</div>
+        <div className="pixel-info"><strong>Exam Practice</strong><br />{examExercises.filter((item) => progress.completedIds.includes(item.id)).length} / {examExercises.length} solved</div>
+        <div className="pixel-info"><strong>Total experiments</strong><br />{completedOverall} / {allExercises.length} completed</div>
+       </div>
+      </details>
+
+      {progress.error ? <p className="m-0 rounded border border-amber-700 bg-amber-50 p-3 text-amber-950" role="status">{progress.error}</p> : null}
       
       <motion.section
        key={bench}
@@ -265,12 +267,6 @@ function ComputerLab({ onBack }) {
        animate={{ opacity: 1, y: 0 }}
        transition={{ duration: 0.28, ease: [0.2, 0.72, 0.2, 1] }}
       >
-       <div className="grid gap-3">
-       <div>
-        <h2 className="m-0 mt-1 text-xl font-extrabold">{benchInfo[bench].title}</h2>
-       </div>
-       </div>
-       
        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span><strong>{question.topic}</strong> · {completedInBench} / {allQuestions.length} completed in this bench</span>
         <span>{allQuestions.length - completedInBench} new questions remaining</span>
@@ -335,7 +331,7 @@ function ComputerLab({ onBack }) {
        ) : bench === 'dry-run' ? (
        
        <>
-       <pre className="m-0 overflow-x-auto rounded bg-[#1c2b4a] p-4 font-mono text-sm text-white"><code>{question.code.join('\n')}</code></pre>
+       <pre className="pixel-code-sample m-0 overflow-x-auto rounded border p-4 font-mono text-sm"><code>{question.code.join('\n')}</code></pre>
         <label className="grid gap-2 font-bold">Your predicted output
          <textarea className="pixel-field min-h-28 font-mono font-normal" value={prediction}
               onChange={(event) => {
@@ -407,13 +403,12 @@ function ComputerLab({ onBack }) {
             <pre className="m-0 overflow-x-auto font-mono text-sm">{question.solution}</pre>
            </div>
           ) : null}
-          <p className="m-0 text-sm text-slate-600">Your program runs in a browser worker. Your code is not sent to a server.</p>
          </>
          ) : (
          
          <>
-          <div className="overflow-x-auto rounded border border-slate-300">
-           <table className="w-full border-collapse text-left text-sm">
+          <div className="pixel-table-scroll overflow-x-auto rounded border border-slate-300">
+           <table className="w-full min-w-max border-collapse text-left text-sm">
             <thead className="bg-[#e8f1fb]">
              <tr>{question.headers.map((header) => <th key={header} className="border-b border-slate-300 px-3 py-2">{header}</th>)}</tr>
             </thead>
@@ -486,11 +481,9 @@ function ComputerLab({ onBack }) {
          </ul>
         </details>
        </motion.section>
-      </div>
+       </>
+     )}
 
-      <p className="m-0 flex items-start gap-2 text-sm text-slate-600">
-       <BookOpen className="mt-0.5 shrink-0" aria-hidden="true" size={16} />Project and exam programs run in a browser worker. Other answers are checked against exercise criteria. Progress is saved separately for each bench in this browser.
-      </p>
      </div>
     </section>
    </main>

@@ -1,4 +1,4 @@
-# Our First Python Program
+# First Program
 ```python
 print("Hello, from Python")
 ```

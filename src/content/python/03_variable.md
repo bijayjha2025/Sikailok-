@@ -1,4 +1,4 @@
-# Variables, Keywords, Constants and Identifiers
+# Variables and Identifiers
 ## 1. Variables
 A variable is a name that refers to a value (object) in a program. We can think of it as a label attached to a value. Variables are created by assigning values using the assignment operator (`=`). Values can be assigned directly, calculated using other values, or received from a function.
 ```python

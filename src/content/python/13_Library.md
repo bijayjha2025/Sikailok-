@@ -1,4 +1,4 @@
-# Concept of Libraries and Packages in Python
+# Libraries and Packages
 ## Introduction to libraries
 In Python, modules and libraries help us organize code, reuse existing files, and avoid writing everything from start.
 

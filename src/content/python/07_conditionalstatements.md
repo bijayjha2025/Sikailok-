@@ -1,4 +1,4 @@
-# Conditional Statements in Python
+# Conditional Statements
 ## Conditional Statements
 Conditional statements are used to make decisions in a program. They allow a program to execute different blocks of code depending on whether a given condition is `True` or `False`.
 

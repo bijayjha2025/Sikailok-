@@ -1,5 +1,5 @@
 
-# String, Numeric and Mathematical Functions
+# Common Functions and Methods
 ## 1. String Functions and Methods
 A string is a sequence of characters enclosed in quotation marks. It can contain letters, numbers, symbols, and spaces.
 ```python

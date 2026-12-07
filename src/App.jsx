@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import PageAtmosphere from './components/PageAtmosphere.jsx'
+import AppLoader from './components/AppLoader.jsx'
 import './index.css'
 
 const AchievementHall = lazy(() => import('./pages/AchievementHall.jsx'))
@@ -19,6 +19,25 @@ const routes = {
   '/playground': Playground,
 }
 
+function CampusBackdrop() {
+ return (
+  <div className="campus-backdrop" aria-hidden="true">
+   <iframe title="Animated academy campus background" src="/Campus.html?backdrop=1" tabIndex={-1} />
+  </div>
+ )
+}
+
+function CampusScreen({ campusFrameRef }) {
+  const [loaded, setLoaded] = useState(false)
+
+  return (
+   <motion.main key="campus" className="relative min-h-screen p-3" initial={{ opacity: 0, scale: 0.99, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 1.005, filter: 'blur(4px)' }} transition={{ duration: 0.58, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: 'center center' }}>
+    <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html" onLoad={() => setLoaded(true)} className="block w-full min-h-[calc(100vh-24px)] border-0" />
+    {!loaded && <div className="app-loader-overlay"><AppLoader label="Opening the academy campus" /></div>}
+   </motion.main>
+  )
+}
+
 function App() {
   const [path, setPath] = useState(() => window.location.pathname)
   const campusFrameRef = useRef(null)
@@ -26,6 +45,10 @@ function App() {
     window.history.pushState({}, '', nextPath)
     setPath(window.location.pathname)
   }
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [path])
 
   useEffect(() => {
     const handleRouteChange = () => setPath(window.location.pathname)
@@ -57,11 +80,11 @@ function App() {
   const practiceParams = practiceRoute ? new URLSearchParams(window.location.search) : null
   return (
    <MotionConfig reducedMotion="user">
+    {Page && <CampusBackdrop />}
     <AnimatePresence mode="wait">
      {Page ? (
       <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, scale: 0.995, filter: 'blur(4px)' }} transition={{ duration: 0.56, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: '50% 12%' }}>
-       <PageAtmosphere />
-       <Suspense fallback={<main className="pixel-page grid min-h-screen place-items-center" role="status">Loading your learning space…</main>}>
+       <Suspense fallback={<AppLoader />}>
        <Page
         onBack={practiceRoute
           ? () => {
@@ -82,9 +105,7 @@ function App() {
         </Suspense>
        </motion.div>
        ) : (
-       <motion.main key="campus" className="min-h-screen p-3" initial={{ opacity: 0, scale: 0.99, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 1.005, filter: 'blur(4px)' }} transition={{ duration: 0.58, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: 'center center' }}>
-        <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html" className="block w-full min-h-[calc(100vh-24px)] border-0" />
-       </motion.main>
+       <CampusScreen campusFrameRef={campusFrameRef} />
         )}
      </AnimatePresence>
     </MotionConfig>

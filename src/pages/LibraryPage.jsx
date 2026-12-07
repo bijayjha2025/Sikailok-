@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import NotesViewer from '../components/library/NotesViewer'
-import PixelScene from './PixelScene'
+import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import FirstTaskCard from '../components/FirstTaskCard.jsx'
 
 const subjects = [
   { id: 'html', title: 'HTML' },
@@ -63,7 +63,6 @@ const lessons = fileNotes
     || a.fileName.localeCompare(b.fileName))
 
 function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
-  const [questStarted, setQuestStarted] = useState(false)
   const selectedSubject = subjects.find((item) => item.id === subject)
   const subjectLessons = lessons.filter((lesson) => lesson.subjectId === subject)
   const currentLesson = subjectLessons.find((lesson) => (
@@ -75,70 +74,37 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
 
   return (
     <main className="pixel-page">
-      <header className="pixel-page-header">
-        <button className="game-button" type="button" onClick={onBack}>
-          <span aria-hidden="true"><ArrowLeft size={16} /></span> Back to campus
-        </button>
-        <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
-      </header>
+      <CampusPageHeader onBack={onBack} />
 
       <section className="pixel-page-content max-w-[1000px]">
-        <PixelScene
-          title={selectedSubject?.title || 'Library'}
-          scene="library"
-        />
-        <div className="pixel-panel mt-4 grid gap-5 p-4 sm:p-6">
+        <div className="pixel-panel pixel-location-panel grid gap-5 p-4 sm:p-6">
           {!selectedSubject ? (
             <>
               <div className="grid gap-3">
-                <p className="pixel-kicker">Sikailok Academy / Location</p>
                 <h1 className="pixel-title m-0">Library</h1>
-                <p className="pixel-info m-0">
-                  Explore notes and choose a subject for your next learning quest.
-                </p>
-                <div className="pixel-quest my-0">
-                  <strong>Current quest</strong>
-                  <span>Pick a subject and explore its notes.</span>
-                </div>
               </div>
-              {!questStarted ? (
-                <button
-                  className="game-button-primary justify-self-start"
-                  type="button"
-                  onClick={() => setQuestStarted(true)}
-                >
-                  Start quest
-                </button>
-              ) : (
-                <div className="grid gap-3">
-                  <h2 className="m-0 text-lg font-extrabold">Choose a subject</h2>
-                  <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a notes subject">
-                    {subjects.map((item) => (
-                      <button
-                        key={item.id}
-                        className="rounded-full border-2 border-[#1c2b4a] bg-white px-4 py-2 font-bold cursor-pointer hover:bg-[#fff3c4]"
-                        type="button"
-                        onClick={() => onNavigate(`/library/${item.id}`)}
-                      >
-                        {item.title}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <FirstTaskCard title="Choose a subject" instruction="Pick one to open its lessons.">
+               <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a notes subject">
+                {subjects.map((item) => (
+                 <button key={item.id}  className="game-button font-bold" type="button" onClick={() => onNavigate(`/library/${item.id}`)}>{item.title}</button>
+                ))}
+               </div>
+              </FirstTaskCard>
             </>
           ) : currentLesson ? (
             <>
               <button
                 className="game-button justify-self-start"
                 type="button"
+                aria-label={`Back to ${selectedSubject.title} chapters`}
                 onClick={() => onNavigate(`/library/${subject}`)}
               >
-                <ArrowLeft size={16} aria-hidden="true" /> Back to {selectedSubject.title} chapters
+                <ArrowLeft size={16} aria-hidden="true" />
               </button>
               <p className="pixel-kicker">
-                Sikailok Academy / {selectedSubject.title} / {currentLesson.chapterTitle}
+                {selectedSubject.title} / {currentLesson.chapterTitle}
               </p>
+              <FirstTaskCard title={`Read ${currentLesson.title}`} instruction="Start with the notes below. Use Next to continue." />
               <NotesViewer content={currentLesson.content} />
             
             {subject === 'python' && (
@@ -155,18 +121,20 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                   <button
                     className="game-button"
                     type="button"
+                    aria-label="Previous lesson"
                     onClick={() => onNavigate(subjectLessons[currentIndex - 1].route)}
                   >
-                    <ArrowLeft size={16} aria-hidden="true" /> Previous: {subjectLessons[currentIndex - 1].title}
+                    <ArrowLeft size={16} aria-hidden="true" />
                   </button>
                 ) : <span />}
                 {currentIndex < subjectLessons.length - 1 ? (
                   <button
                     className="game-button"
                     type="button"
+                    aria-label="Next lesson"
                     onClick={() => onNavigate(subjectLessons[currentIndex + 1].route)}
                   >
-                    Next: {subjectLessons[currentIndex + 1].title} <ArrowRight size={16} aria-hidden="true" />
+                    <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 ) : null}
               </nav>
@@ -176,12 +144,16 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
               <button
                 className="game-button justify-self-start"
                 type="button"
+                aria-label="Back to subjects"
                 onClick={() => onNavigate('/library')}
               >
-                <ArrowLeft size={16} aria-hidden="true" /> Back to subjects
+                <ArrowLeft size={16} aria-hidden="true" />
               </button>
-              <p className="pixel-kicker">Sikailok Academy / Subject</p>
+              <p className="pixel-kicker">Subject</p>
               <h1 className="pixel-title m-0">{selectedSubject.title}</h1>
+              {chapters.length > 0 && (
+                <FirstTaskCard title="Choose a lesson" instruction="Open any lesson below to begin." />
+              )}
               {chapters.length === 0 ? (
                 <p className="pixel-info m-0">No notes have been added to this subject yet.</p>
               ) : chapters.map((chapter) => {

@@ -1,4 +1,4 @@
-# Dictionary in Python
+# Dictionary
 A dictionary is a collection of data stored in key-value pairs. Each value is accessed using its corresponding key instead of an index number. A dictionary is created using curly brackets `{}`.
 
 Syntax
