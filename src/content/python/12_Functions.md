@@ -1,4 +1,4 @@
-# User-Defined Functions in Python
+# User-Defined Functions
 ## Functions in Python
 A function is a block of code or a set of statements that performs a particular task. It can be used whenever needed. There are two main types of functions in Python.
 

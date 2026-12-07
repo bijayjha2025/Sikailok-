@@ -1,4 +1,4 @@
-# Introduction to Data Visualization
+# Data Visualization and Matplotlib
 Data Visualization is the process of representing data in graphical form, such as charts and graphs. It makes data easier to understand, compare, and analyze.
 
 Python provides different libraries for data visualization, such as:

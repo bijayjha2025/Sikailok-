@@ -252,6 +252,20 @@ function PixelScene({ title, scene }) {
         <rect x="408" y="230" width="3" height="5" fill="#4a2f1a" />
         <rect x="413" y="230" width="3" height="5" fill="#4a2f1a" />
 
+        <motion.g animate={{ y: [0, -1.5, 0] }} transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}>
+         <rect x="434" y="244" width="17" height="4" fill="#00000025" />
+         <rect x="444" y="222" width="9" height="10" fill="#8e44ad" />
+         <rect x="440" y="218" width="9" height="9" fill="#f0bd8a" />
+         <rect x="439" y="215" width="12" height="4" fill="#2f5fa8" />
+         <rect x="448" y="217" width="5" height="2" fill="#2f5fa8" />
+         <rect x="441" y="227" width="9" height="12" fill="#ffd23f" />
+         <rect x="444" y="228" width="3" height="9" fill="#c0392b" />
+         <rect x="442" y="238" width="3" height="7" fill="#243a6b" />
+         <rect x="447" y="238" width="3" height="7" fill="#243a6b" />
+         <rect x="439" y="230" width="3" height="7" fill="#ffd23f" />
+         <rect x="449" y="230" width="3" height="7" fill="#ffd23f" />
+        </motion.g>
+
         <rect x="18" y="18" width="5" height="5" fill="#ffd23f" />
         <text x="30" y="24" fill="#1c2b4a" fontFamily="monospace" fontSize="8" fontWeight="bold">{title.toUpperCase()}</text>
         <rect x="408" y="18" width="6" height="6" fill="#ffd23f" />

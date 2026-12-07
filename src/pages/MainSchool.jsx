@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
-import PixelScene from './PixelScene'
+import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import FirstTaskCard from '../components/FirstTaskCard.jsx'
+import PixelSelect from '../components/PixelSelect.jsx'
 
 const defaultProfile = {name: '', school:'', className: '', goal: '', }
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024
@@ -83,13 +84,18 @@ function MainSchool({ onBack }) {
       goal: profile.goal.trim(),
     }
 
+    if (!cleanedProfile.name || !cleanedProfile.className) {
+      setStatus({ kind: 'error', text: 'Enter your name and choose your class.' })
+      return
+    }
+
     setProfile(cleanedProfile)
     try {
       window.localStorage.setItem('main-school-profile', JSON.stringify(cleanedProfile))
       setSavedProfile(cleanedProfile)
       setStatus({ kind: 'success', text: 'Your learning profile was saved.' })
     } catch {
-      setStatus({ kind: 'error', text: 'Your profile could not be saved in this browser. Check your storage settings and try again.' })
+      setStatus({ kind: 'error', text: 'Your profile could not be saved. Please try again.' })
     }
   }
 
@@ -105,19 +111,15 @@ function MainSchool({ onBack }) {
 
   return (
    <main className="pixel-page">
-    <header className="pixel-page-header">
-     <button className="game-button" type="button" onClick={onBack}><span aria-hidden="true"><ArrowLeft size={16} /></span> Back to campus</button>
-     <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
-    </header>
+    <CampusPageHeader onBack={onBack} />
 
-    <section className="pixel-page-content grid max-w-[1000px] gap-4">
-     <PixelScene title="Main School" scene="main-school" />
-     <div className="grid items-start gap-5 md:grid-cols-[minmax(220px,0.8fr)_minmax(380px,1.2fr)] md:gap-6">
+    <section className="pixel-page-content max-w-[1000px]">
+     <div className="pixel-location-body grid items-start gap-5 md:grid-cols-[minmax(220px,0.8fr)_minmax(380px,1.2fr)] md:gap-6">
       <div className="grid gap-3">
        <div className="pixel-panel p-4">
-        <p className="pixel-kicker">Student profile</p>
         <h1 className="pixel-title">Main School</h1>
-        <p className="pixel-info m-0">Set up your profile to save your class and learning goal.</p>
+        <FirstTaskCard title={hasSavedProfile ? 'Your profile is ready' : 'Set up your profile'}
+         instruction={hasSavedProfile ? 'Your profile is ready.' : 'Enter your name and class, then save.'} />
        </div>
        {hasSavedProfile && (
         <div className="pixel-info grid gap-1.5 border-l-5 border-l-[#4f9e56] bg-[#f4faef]">
@@ -128,56 +130,56 @@ function MainSchool({ onBack }) {
       </div>
 
      <form className="pixel-panel grid gap-[18px] p-4 sm:p-6" onSubmit={saveProfile}>
-      <div className="flex items-center gap-4 border-b border-[#d7deea] pb-5">
-       <div className="grid size-[86px] flex-none place-items-center overflow-hidden rounded-[3px] border-3 border-[#1c2b4a] bg-[#ffd23f] text-[1.6rem] font-extrabold" aria-label="Profile photo preview">
-       {photoUrl ? (
-        <img className="size-full object-cover" src={photoUrl} alt="Selected profile" />
-        ) : (
-        <span>{initials || '?'}</span>
-        )}
-       </div>
-       
-       <div className="grid gap-[3px]">
-        <strong>Profile photo</strong>
-        <span className="text-[0.78rem] text-[#52627d]">Optional · preview only, not saved</span>
-        <div className="mt-1.5 flex flex-wrap gap-2">
-         <label className="game-button cursor-pointer px-2.5 py-[7px] text-[0.82rem] font-bold" htmlFor="profile-photo">{photoUrl ? 'Change photo' : 'Upload photo'}</label>
-         {photoUrl && (
-          <button className="game-button px-2.5 py-[7px] text-[0.82rem] font-bold" type="button" onClick={removePhoto}>Remove</button> )}
-        </div>
-       <input ref={fileInputRef} id="profile-photo" className="sr-only" type="file" accept="image/*" onChange={handlePhotoChange} />
-       </div>
-      </div>
-
       <div className="grid gap-[7px]">
        <label className="font-extrabold" htmlFor="student-name">Full name</label>
        <input className="pixel-field" id="student-name" name="name" type="text" value={profile.name} onChange={updateProfile} placeholder="Enter your name" autoComplete="name" required />
       </div>
 
       <div className="grid gap-[7px]">
-       <label className='font-extrabold' htmlFor='student-school'>School</label>
-       <input className='pixel-field' id='student-school' name='school' value={profile.school} onChange={updateSchool} placeholder='Enter your school name' />
-       <small className='text-[#52627d]'>Example: Sikailok Academy</small>
-      </div>
-
-      <div className="grid gap-[7px]">
        <label className="font-extrabold" htmlFor="student-class">Class</label>
-       <select className="pixel-field" id="student-class" name="className" value={profile.className} onChange={updateProfile} required>
-        <option value="">Select your class</option>
-        <option value="7">Class 7</option>
-        <option value="8">Class 8</option>
-        <option value="9">Class 9</option>
-        <option value="10">Class 10</option>
-       </select>
-      </div>
-      
-      <div className="grid gap-[7px]">
-       <label className="font-extrabold" htmlFor="student-goal">Your goal</label>
-       <textarea className="pixel-field min-h-[100px] resize-y" id="student-goal" name="goal" value={profile.goal} onChange={updateProfile} placeholder="What do you want to achieve on this platform?" rows="4" />
-       <small className="text-[#52627d]">Example: improve my coding skills</small>
+       <PixelSelect id="student-class" label="Class" value={profile.className} required onChange={(className) => setProfile((current) => ({ ...current, className }))}
+        options={[
+         { value: '', label: 'Select your class' },
+         { value: '7', label: 'Class 7' },
+         { value: '8', label: 'Class 8' },
+         { value: '9', label: 'Class 9' },
+         { value: '10', label: 'Class 10' },
+        ]}
+       />
       </div>
 
-      <p className="m-0 text-sm text-[#52627d]">Your profile is stored only in this browser on this device. It is not sent to a server.</p>
+      <details className="pixel-disclosure">
+       <summary>Optional profile details</summary>
+       <div className="mt-3 grid gap-4">
+        <div className="flex items-center gap-4 border-b border-[#d7deea] pb-4">
+         <div className="grid size-[72px] flex-none place-items-center overflow-hidden rounded-[3px] border-2 border-[#1c2b4a] bg-[#ffd23f] text-xl font-extrabold" aria-label="Profile photo preview">
+          {photoUrl ? (
+           <img className="size-full object-cover" src={photoUrl} alt="Selected profile" />
+          ) : (
+           <span>{initials || '?'}</span>
+          )}
+         </div>
+         <div className="grid gap-1">
+          <strong>Profile photo</strong>
+          <div className="mt-1 flex flex-wrap gap-2">
+           <label className="game-button cursor-pointer font-bold" htmlFor="profile-photo">{photoUrl ? 'Change photo' : 'Upload photo'}</label>
+           {photoUrl && <button className="game-button font-bold" type="button" onClick={removePhoto}>Remove</button>}
+          </div>
+          <input ref={fileInputRef} id="profile-photo" className="sr-only" type="file" accept="image/*" onChange={handlePhotoChange} />
+         </div>
+        </div>
+
+        <div className="grid gap-[7px]">
+         <label className="font-extrabold" htmlFor="student-school">School</label>
+         <input className="pixel-field" id="student-school" name="school" value={profile.school} onChange={updateSchool} placeholder="Enter your school name" />
+        </div>
+
+        <div className="grid gap-[7px]">
+         <label className="font-extrabold" htmlFor="student-goal">Your goal</label>
+         <textarea className="pixel-field min-h-[100px] resize-y" id="student-goal" name="goal" value={profile.goal} onChange={updateProfile} placeholder="What do you want to achieve?" rows="4" />
+        </div>
+       </div>
+      </details>
 
       <button className="game-button-primary justify-self-start" type="submit">Save profile</button>
        {status && (

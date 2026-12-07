@@ -1,4 +1,4 @@
-# Operators and Their Types
+# Operators and Its Types
 
 ## What is an Operator?
 An operator is a special symbol that performs a specific operation on given values. These values on which an operation is performed are called operands.

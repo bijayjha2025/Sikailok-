@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import FirstTaskCard from '../components/FirstTaskCard.jsx'
+import PixelSelect from '../components/PixelSelect.jsx'
 import { Database, Globe2, Monitor, Network, ShieldCheck } from 'lucide-react'
 import { FaPython } from 'react-icons/fa'
 import { QuestionInteraction } from '../components/playground/QuestionTypes'
 import { playgroundDifficulties, playgroundPacks, playgroundQuestions } from '../content/playgroundQuestions'
 import { useGameSession } from '../hooks/useGameSession'
 import { usePlaygroundProgress } from '../hooks/usePlaygroundProgress'
-import PixelScene from './PixelScene'
 import { createGameSeed } from '../utils/playgroundGame'
 import { createChallengeSeed, createPlaygroundLink, MAX_CHALLENGE_RESULTS, readPlaygroundLink } from '../utils/playgroundChallenge'
 
@@ -201,14 +203,10 @@ function Playground({ onBack }) {
 
   return (
    <main className="pixel-page">
-    <header className="pixel-page-header">
-     <button className="game-button" type="button" onClick={onBack}><span aria-hidden="true">←</span> Back to campus</button>
-     <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
-    </header>
+    <CampusPageHeader onBack={onBack} />
 
     <section className="pixel-page-content max-w-[1000px]">
-     <PixelScene title="Playground" scene="playground" />
-     <div className="pixel-panel mt-4 grid gap-5 p-4 sm:p-6">
+     <div className="pixel-panel pixel-location-panel grid gap-5 p-4 sm:p-6">
      
      <AnimatePresence mode="wait" initial={false}>
      {showSession ? (
@@ -363,81 +361,69 @@ function Playground({ onBack }) {
           transition={{ duration: 0.3, ease: [0.2, 0.72, 0.2, 1] }}
          >
           <div className="grid gap-2">
-           <p className="pixel-kicker m-0">Sikailok Academy / Play &amp; Practice</p>
            <h1 className="pixel-title m-0">Playground</h1>
-           <p className="pixel-info m-0">Explore CS and IT through relaxed quizzes, puzzles, and hands-on challenges.Try again as often as you like and learn from each explanation.</p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-           <label className="grid gap-2 font-bold">
-           <span className="flex items-center gap-2">
-            <PackIcon aria-hidden="true" size={18} />
-            Topic pack
-           </span>
-           <select className="pixel-field" value={packId} disabled={Boolean(challenge)} onChange={(event) => setPackId(event.target.value)}>
-            {playgroundPacks.map((pack) => (
-            <option key={pack.id} value={pack.id}>{pack.title}</option>
-            ))}
-           </select>
-           </label>
-           
-           <label className="grid gap-2 font-bold">Game mode
-           <select className="pixel-field" value={modeId} disabled={Boolean(challenge)} onChange={(event) => setModeId(event.target.value)}>
-            {gameModes.map((mode) => (
-            <option key={mode.id} value={mode.id}>{mode.title}</option>
-            ))}
-            </select>
-            </label>
-            
-            <label className="grid gap-2 font-bold">Difficulty
-            <select className="pixel-field" value={difficulty} disabled={Boolean(challenge)} onChange={(event) => setDifficulty(event.target.value)}>
-              {playgroundDifficulties.map((level) => <option key={level} value={level}>{level}</option>)}
-            </select>
-            </label>
-           </div>
+          <FirstTaskCard title={challenge ? 'Start your challenge' : `Start ${selectedMode.title}`}
+           instruction={challenge ? `${selectedPack.title} · ${selectedMode.title} · ${difficulty} round is ready.` : `${selectedPack.title} · ${difficulty}. ${selectedMode.description}`}>
+           <button className="game-button-primary" type="button" onClick={beginGame}>
+            {challenge ? 'Start this challenge' : `Start ${selectedMode.title}`}
+           </button>
+          </FirstTaskCard>
 
-           <p className="m-0 text-sm text-slate-600">{selectedMode.description}</p>
+          {!challenge && (
+           <details className="pixel-disclosure">
+            <summary>Change game settings</summary>
+            <div className="mt-3 grid gap-4 sm:grid-cols-3">
+             <div className="grid gap-2 font-bold">
+             <label htmlFor="playground-pack" className="flex items-center gap-2"><PackIcon aria-hidden="true" size={18} />Topic pack</label>
+              <PixelSelect id="playground-pack" label="Topic pack" value={packId} onChange={setPackId} options={playgroundPacks.map((pack) => ({ value: pack.id, label: pack.title }))} />
+             </div>
+
+             <div className="grid gap-2 font-bold">
+             <label htmlFor="playground-mode">Game mode</label>
+              <PixelSelect id="playground-mode" label="Game mode" value={modeId} onChange={setModeId} options={gameModes.map((mode) => ({ value: mode.id, label: mode.title }))} />
+             </div>
+
+             <div className="grid gap-2 font-bold">
+             <label htmlFor="playground-difficulty">Difficulty</label>
+              <PixelSelect id="playground-difficulty" label="Difficulty" value={difficulty} onChange={setDifficulty} options={playgroundDifficulties.map((level) => ({ value: level, label: level }))} />
+             </div>
+            </div>
+           </details>
+          )}
 
            {linkError ? <p className="m-0 rounded border border-amber-700 bg-amber-50 p-3 text-amber-950" role="alert">{linkError}</p> : null}
 
            {challenge ? (
-            <div className="grid gap-3 rounded border-2 border-[#1c2b4a] bg-white p-4">
-             <h2 className="m-0 text-lg font-extrabold">Friend challenge ready</h2>
-             <p className="m-0 text-sm text-slate-700">Share this unique link. Everyone who opens it gets the same {selectedPack.title} · {selectedMode.title} · {difficulty} round.</p>
-             <label className="grid gap-2 font-bold">Challenge link
-              <input className="pixel-field text-sm font-normal" type="text" readOnly value={challengeLink} onFocus={(event) => event.target.select()} />
-             </label>
-             <div className="flex flex-wrap gap-3">
-              <button className="game-button" type="button" onClick={() => copyLink(challengeLink, 'Challenge link')}>Copy challenge link</button>
-              <button className="game-button" type="button" onClick={clearChallenge}>Choose another game</button>
+            <details className="pixel-disclosure">
+             <summary>Share this challenge</summary>
+             <div className="mt-3 grid gap-3">
+              <label className="grid gap-2 font-bold">Challenge link
+               <input className="pixel-field text-sm font-normal" type="text" readOnly value={challengeLink} onFocus={(event) => event.target.select()} /></label>
+              <div className="flex flex-wrap gap-3">
+               <button className="game-button" type="button" onClick={() => copyLink(challengeLink, 'Challenge link')}>Copy challenge link</button>
+               <button className="game-button" type="button" onClick={clearChallenge}>Choose another game</button>
+              </div>
+              <ChallengeScoreboard results={challengeResults} />
              </div>
-             <p className="m-0 text-sm text-slate-600">No account or backend is used. Friends can exchange result links to compare scores; results are self-reported. The app must be hosted at a URL your friends can access.</p>
-             <ChallengeScoreboard results={challengeResults} />
-            </div>
+            </details>
            ) : null}
 
-           <div className="pixel-quest my-0">
-            <strong>Your progress</strong>
-            <span>
-              Personal best in {selectedPack.title} · {difficulty}: {personalBest} points{' · '}{progress.gamesPlayed} games played
-            </span>
-           </div>
+           <details className="pixel-disclosure">
+            <summary>Your progress</summary>
+            <p className="mt-3 mb-0 text-sm">
+             Personal best in {selectedPack.title} · {difficulty}: {personalBest} points · {progress.gamesPlayed} games played
+            </p>
+           </details>
 
           {shareStatus ? <p className="m-0 text-sm text-slate-700" role="status">{shareStatus}</p> : null}
-          <div className="flex flex-wrap gap-3">
-           {challenge ? (
-            <button className="game-button-primary justify-self-start px-5 py-3" type="button" onClick={beginGame}>
-             Start this challenge
-            </button>
-           ) : (
-            <>
-             <button className="game-button" type="button" onClick={createChallenge}>Challenge friends</button>
-             <button className="game-button-primary justify-self-start px-5 py-3" type="button" onClick={beginGame}>
-              Start {selectedMode.title}
-             </button>
-            </>
-           )}
-          </div>
+          {!challenge && (
+           <details className="pixel-disclosure">
+            <summary>More ways to play</summary>
+            <button className="game-button mt-3" type="button" onClick={createChallenge}>Challenge friends</button>
+           </details>
+          )}
          </motion.section>
          )}
      </AnimatePresence>

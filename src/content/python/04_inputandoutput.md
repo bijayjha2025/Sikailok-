@@ -1,4 +1,4 @@
-# Input and Output in Python
+# Input and Output
 ## 1. Output in Python
 The `print()` function is used to display information or results on the screen.
 

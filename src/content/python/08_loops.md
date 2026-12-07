@@ -1,4 +1,4 @@
-# Loops in Python
+# Loops
 ## Loops
 Loop means repetition. A loop executes a block of code repeatedly as long as a given condition is satisfied or for a specified number of times.
 

@@ -1,4 +1,3 @@
-import PixelScene from './PixelScene'
 import { practiceQuestions } from '../content/questionBank/index.js'
 import { findFixExercises, dryRunExercises } from '../content/computerLabExercises.js'
 import { projectExercises, dataLabExercises } from '../content/computerLabPracticalExercises.js'
@@ -8,6 +7,8 @@ import { ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Bug, CheckC
 import { MEDALS, PAR_TIME_MS } from '../content/achievementCatalog.js'
 import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
 import { useAchievements } from '../hooks/useAchievements.js'
+import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import PlayerBanner from '../components/achievementHall/PlayerBanner.jsx'
 import StatsStrip from '../components/achievementHall/StatsStrip.jsx'
 import SubjectShelf from '../components/achievementHall/SubjectShelf.jsx'
@@ -341,34 +342,34 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
   ]
 
   const earnedCount = achievements.filter((item) => item.earned).length
+  const nextAchievement = achievements.find((item) => !item.earned)
   const completion = Math.round((earnedCount / achievements.length) * 100)
 
   return (
     <main className="pixel-page">
-      <header className="pixel-page-header">
-        <button className="game-button" type="button" onClick={onBack}>
-          <span aria-hidden="true">←</span> Back to campus
-        </button>
-        <p className="pixel-kicker hidden sm:block">Sikailok Academy / Stage 01</p>
-      </header>
+      <CampusPageHeader onBack={onBack} />
 
       <section className="pixel-page-content max-w-[1000px]">
-        <PixelScene title="Achievement Hall" scene="achievement-hall" />
 
-        <div className="pixel-panel mt-4 grid gap-5 p-4 sm:p-6">
+        <div className="pixel-panel pixel-location-panel grid gap-5 p-4 sm:p-6">
           <div className="grid gap-3">
-            <p className="pixel-kicker">Sikailok Academy / Location</p>
             <h1 className="pixel-title m-0">Achievement Hall</h1>
-            <p className="pixel-info m-0">
-              Track your campus-wide learning badges and timed Examination Hall achievements.
-            </p>
-            {onOpenExams && (
-              <button className="game-button-primary justify-self-start" type="button" onClick={onOpenExams}>
-                Practise in the Examination Hall <ArrowRight size={16} aria-hidden="true" />
+            <FirstTaskCard
+              title={nextAchievement ? `Work toward ${nextAchievement.title}` : 'All badges earned!'}
+              instruction={nextAchievement?.description || 'Keep learning with another practice question.'}
+            >
+              <button
+                className="game-button-primary"
+                type="button"
+                onClick={() => nextAchievement ? onNavigate(nextAchievement.route) : onOpenExams?.()}
+              >
+                {nextAchievement?.action || ''} <ArrowRight size={16} aria-hidden="true" />
               </button>
-            )}
+            </FirstTaskCard>
           </div>
 
+          <details className="pixel-disclosure">
+           <summary>Explore progress and badges</summary>
           <PlayerBanner rank={practiceAchievements.rank} totals={practiceAchievements.totals} streak={practiceAchievements.streak} trophies={practiceAchievements.trophies} />
           <StatsStrip totals={practiceAchievements.totals} streak={practiceAchievements.streak} />
 
@@ -447,6 +448,7 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
               </motion.article>
             ))}
           </motion.div>
+          </details>
         </div>
       </section>
     </main>
