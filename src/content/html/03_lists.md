@@ -1,14 +1,12 @@
 # Lists and Its Types
 ## HTML Lists
 A list is used to group related items in an organized way. HTML provides different types of lists to display information on a webpage.
-
-There are **three main types of HTML lists**:
+There are three main types of HTML lists:
 1. Unordered List
 2. Ordered List
 3. Description List
 
-We can also create a **Nested List** by placing one list inside another list.
----
+We can also create a Nested List by placing one list inside another list.
 
 ### a. Unordered List `<ul>`
 An unordered list displays items using bullet points. It is used when the order of items does not matter.
@@ -25,7 +23,7 @@ An unordered list displays items using bullet points. It is used when the order 
 </ul>
 ```
 
-**Example:**
+Example:
 ```html
 <!DOCTYPE html>
 <html>
@@ -46,7 +44,7 @@ An unordered list displays items using bullet points. It is used when the order 
 </html>
 ```
 
-**Output:**
+Output:
 Computer Devices
 - Radio
 - Television
@@ -57,7 +55,6 @@ Computer Devices
 
 #### Changing the Bullet Style
 We can change the bullet style of an unordered list using the CSS `list-style-type` property.
-
 Common bullet styles are:
 | Value | Description |
 |---|---|
@@ -93,19 +90,7 @@ Common bullet styles are:
 </html>
 ```
 
-**Output:**
-Square Bullets
-- Radio
-- Television
-- Laptop
-
-Circle Bullets
-- Mouse
-- Monitor
-- Speaker
-
-*Note: In modern HTML, CSS is used to change bullet styles. Older HTML examples may use the `type` attribute inside `<ul>`, such as `<ul type="square">`, but this method is outdated.*
----
+Note: In modern HTML, CSS is used to change bullet styles. Older HTML examples may use the `type` attribute inside `<ul>`, such as `<ul type="square">`, but this method is outdated.*
 
 ### b. Ordered List `<ol>`
 An ordered list displays items in a particular sequence using numbers, letters, or Roman numerals.
@@ -113,7 +98,7 @@ An ordered list displays items in a particular sequence using numbers, letters, 
 - Each item is written using the `<li>` tag.
 - By default, it displays numbers (1, 2, 3, ...).
 
-**Syntax:**
+Syntax:
 ```html
 <ol>
     <li>Item 1</li>
@@ -122,7 +107,7 @@ An ordered list displays items in a particular sequence using numbers, letters, 
 </ol>
 ```
 
-**Example:**
+Example:
 ```html
 <!DOCTYPE html>
 <html>
@@ -142,7 +127,7 @@ An ordered list displays items in a particular sequence using numbers, letters, 
 </html>
 ```
 
-**Output:**
+Output:
 Steps to Make Tea
 1. Boil water.
 2. Add tea leaves.
@@ -162,7 +147,7 @@ Common values are:
 | `I` | I, II, III, IV, ... |
 | `i` | i, ii, iii, iv, ... |
 
-**Example:**
+Example:
 ```html
 <!DOCTYPE html>
 <html>
@@ -189,7 +174,7 @@ Common values are:
 </html>
 ```
 
-**Output:**
+Output:
 Uppercase Letters
 A. Radio  
 B. Television  
@@ -201,10 +186,9 @@ ii. Monitor
 iii. Speaker
 
 #### Other Useful Attributes of Ordered Lists
-**1. Start Attribute**
+**1. Start Attribute**:
 The `start` attribute specifies the starting number of an ordered list.
-
-**Example:**
+Example:
 ```html
 <ol start="5">
     <li>Apple</li>
@@ -213,15 +197,15 @@ The `start` attribute specifies the starting number of an ordered list.
 </ol>
 ```
 
-**Output:**
+Output:
 5. Apple  
 6. Banana  
 7. Orange
 
-**2. Reversed Attribute**
+**2. Reversed Attribute**:
 The `reversed` attribute displays the list in descending order.
 
-**Example:**
+Example:
 ```html
 <ol reversed>
     <li>Apple</li>
@@ -230,7 +214,7 @@ The `reversed` attribute displays the list in descending order.
 </ol>
 ```
 
-**Output:**
+Output:
 3. Apple  
 2. Banana  
 1. Orange
@@ -239,7 +223,6 @@ The `reversed` attribute displays the list in descending order.
 
 ### c. Description List `<dl>`
 A description list is used to display a term and its description or definition.
-
 It uses three HTML tags:
 | Tag | Description |
 |---|---|
@@ -251,7 +234,7 @@ It uses three HTML tags:
 - `<dt>` specifies the term or name.
 - `<dd>` specifies the description of that term.
 
-**Example:**
+Example:
 ```html
 <!DOCTYPE html>
 <html>
@@ -280,26 +263,10 @@ It uses three HTML tags:
 </html>
 ```
 
-**Output:**
-Web Technologies
-**HTML**
-  Hypertext Markup Language.
-  It is used to structure a webpage.
-
-**CSS**
-  Cascading Style Sheets.
-  It is used to style a webpage.
-
-**JS**
-  JavaScript.
-  It is used to make a webpage interactive.
-
----
-
 ### d. Nested List
 A nested list means a list inside another list. We can place an unordered list inside an ordered list or an ordered list inside an unordered list.
 
-**Example:**
+Example:
 ```html
 <!DOCTYPE html>
 <html>
@@ -351,7 +318,7 @@ V. Monitor
 
 VI. Speaker
 
-**Note:** A nested list should always be placed inside the `<li>` element of its parent list.
+> **Note:** A nested list should always be placed inside the `<li>` element of its parent list.
 
 ---
 
@@ -363,5 +330,4 @@ VI. Speaker
 | The order of items matters. | The order of items generally does not matter. |
 | Uses numbers, letters or Roman numerals. | Uses different bullet styles. |
 | Example: Steps to make tea. | Example: List of fruits. |
-
 ---
