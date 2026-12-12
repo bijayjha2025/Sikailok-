@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Trophy } from 'lucide-react'
+import { ArrowLeft, Trophy } from 'lucide-react'
 import { practiceQuestions } from '../content/questionBank/index.js'
 import { languages, difficulties } from '../content/runnerConfig.js'
 import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
@@ -63,6 +63,7 @@ function ExaminationHall({
   practiceTitle = null,
 }) {
   const [selectedLanguage, setSelectedLanguage] = useState(practiceMode ? practiceSubject : null)
+  const questionChooserRef = useRef(null)
   const progress = usePracticeProgress()
   const sessionQuestions = practiceMode
     ? practiceQuestions.filter((item) => item.language === practiceSubject && (
@@ -85,6 +86,8 @@ function ExaminationHall({
   const achievements = useAchievements(practiceQuestions, progress.entries)
 
   const isSolved = question ? progress.solvedIds.has(question.id) : false
+  const selectedLanguageLabel = languages.find((item) => item.id === selectedLanguage)?.label
+  const solvedInSelection = selectedQuestions.filter((item) => progress.solvedIds.has(item.id)).length
 
   const { touch } = timer
   useEffect(() => {
@@ -115,80 +118,112 @@ function ExaminationHall({
     else progress.recordSolve(question.id)
   }
 
+  function handleSelectQuestion(nextQuestion) {
+    filters.selectQuestion(nextQuestion)
+    if (questionChooserRef.current) questionChooserRef.current.open = false
+  }
+
   return (
    <main className="pixel-page">
     <CampusPageHeader onBack={onBack}>
       {(practiceMode || selectedLanguage) && onOpenAchievements && (
-        <button className="game-button" type="button" onClick={onOpenAchievements} aria-label="Open achievements">
+        <button className="game-button game-button-icon" type="button" onClick={onOpenAchievements} aria-label="Open achievements">
           <Trophy size={16} aria-hidden="true" />
         </button>
       )}
     </CampusPageHeader>
 
     <section className="pixel-page-content max-w-[1200px]">
-     <div className="pixel-panel pixel-location-panel grid gap-5 p-4 sm:p-6">
-      <div className="grid gap-3">
-       <p className="pixel-kicker">{practiceMode ? 'Chapter practice' : 'Practice'}</p>
-       <h1 className="pixel-title m-0">{practiceMode ? practiceTitle || 'Chapter Practice' : 'Examination Hall'}</h1>
-      </div>
-
+     <div className="pixel-panel pixel-location-panel grid gap-4 p-3.5 sm:gap-5 sm:p-6">
+      <AnimatePresence mode="wait" initial={false}>
       {!practiceMode && !selectedLanguage ? (
-       <section className="grid gap-3" aria-labelledby="exam-language-heading">
-        <h2 id="exam-language-heading" className="m-0 text-lg font-extrabold">Choose a language</h2>
-        <div className="pixel-activity-choices" role="group" aria-label="Programming languages">
-         {languages.map((language) => (
-           <button key={language.id} className="pixel-activity-choice" type="button" onClick={() => setSelectedLanguage(language.id)}>
-            <span className="pixel-activity-icon font-mono font-extrabold" aria-hidden="true">{language.label.slice(0, 1)}</span>
-            <span className="grid gap-1">
-             <strong>{language.label}</strong>
-             <span className="text-sm font-normal text-[#52627d]">{languageDescriptions[language.id]}</span>
-            </span>
-           </button>
-         ))}
+       <motion.div
+        key="exam-language-picker"
+        className="grid gap-4"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
+       >
+        <div className="grid gap-2">
+         <p className="pixel-kicker">Practice</p>
+         <h1 className="pixel-title m-0">Examination Hall</h1>
         </div>
-       </section>
+        <section className="grid gap-3" aria-labelledby="exam-language-heading">
+         <h2 id="exam-language-heading" className="m-0 text-lg font-extrabold">Choose a language</h2>
+         <div className="pixel-activity-choices" role="group" aria-label="Programming languages">
+          {languages.map((language) => (
+            <motion.button
+             key={language.id}
+             className="pixel-activity-choice"
+             type="button"
+             whileTap={{ scale: 0.985 }}
+             onClick={() => setSelectedLanguage(language.id)}
+            >
+             <span className="pixel-activity-icon font-mono font-extrabold" aria-hidden="true">{language.label.slice(0, 1)}</span>
+             <span className="grid gap-1">
+              <strong>{language.label}</strong>
+              <span className="text-sm font-normal text-[#52627d]">{languageDescriptions[language.id]}</span>
+             </span>
+            </motion.button>
+          ))}
+         </div>
+        </section>
+       </motion.div>
       ) : (
-      <>
-       {!practiceMode && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-         <p className="m-0 text-sm font-bold">{languages.find((item) => item.id === selectedLanguage)?.label} practice</p>
-         <button className="game-button" type="button" onClick={() => setSelectedLanguage(null)}>Change language</button>
+      <motion.div
+       key={`exam-workspace-${selectedLanguage}`}
+       className="grid gap-4"
+       initial={{ opacity: 0, y: 10 }}
+       animate={{ opacity: 1, y: 0 }}
+       exit={{ opacity: 0, y: -8 }}
+       transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
+      >
+       <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+         {!practiceMode && (
+          <button
+           className="game-button game-button-icon shrink-0"
+           type="button"
+           aria-label="Back to languages"
+           onClick={() => setSelectedLanguage(null)}
+          >
+           <ArrowLeft size={16} aria-hidden="true" />
+          </button>
+         )}
+         <div className="min-w-0">
+          <p className="pixel-kicker">{practiceMode ? 'Chapter practice' : 'Examination Hall'}</p>
+          <h1 className="m-0 truncate text-xl font-extrabold sm:text-2xl">
+           {practiceMode ? practiceTitle || 'Chapter Practice' : `${selectedLanguageLabel} Practice`}
+          </h1>
+         </div>
         </div>
-       )}
-       <FirstTaskCard
-        title={question ? 'Solve this question' : 'Choose a question'}
-        instruction={!question && practiceMode && sessionQuestions.length === 0
-          ? 'No practice questions are linked to this lesson yet.'
-          : question?.kind === 'knowledge'
-            ? `Start with ${question.title}. Write your answer, then reveal it to check.`
-            : question
-              ? `Start with ${question.title}. Write your code, then run it to check.`
-              : 'Open the question library to choose a question.'}
-       />
-       <p className="m-0 text-sm font-bold" aria-live="polite">
-        Solved {selectedQuestions.filter((item) => progress.solvedIds.has(item.id)).length} of {selectedQuestions.length}.
-       </p>
-       {practiceMode && selectedQuestions.length === 0 && (
-        <p className="pixel-info m-0">No practice questions are linked to this chapter yet.</p>
-       )}
-       {practiceMode && selectedQuestions.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#1c2b4a] bg-[#f4f8ff] p-3">
-         <p className="m-0 text-sm">
-          Suggested level: <strong>{recommendedDifficulty}</strong>
-          <span className="text-slate-600"> · Based on completed questions and their saved attempts.</span>
-         </p>
-         <button
-          className="game-button"
-          type="button"
-          onClick={() => filters.setDifficulty(recommendedDifficulty)}
-         >
-          Practice {recommendedDifficulty}
-         </button>
+
+        <div className="flex flex-wrap items-center gap-2">
+         <span className="rounded-full border border-[#1c2b4a] bg-white px-3 py-1 text-xs font-bold" aria-live="polite">
+          {solvedInSelection} / {selectedQuestions.length} solved
+         </span>
+         {practiceMode && selectedQuestions.length > 0 && recommendedDifficulty && (
+          <button
+           className="game-button"
+           type="button"
+           onClick={() => filters.setDifficulty(recommendedDifficulty)}
+          >
+           Suggested: {recommendedDifficulty}
+          </button>
+         )}
         </div>
-       )}
-      <div className="grid gap-5 lg:grid-cols-[minmax(270px,0.8fr)_minmax(0,1.5fr)]">
-       <details className="pixel-disclosure">
-        <summary>Choose another question</summary>
+       </div>
+
+       {selectedQuestions.length === 0 && (
+        <FirstTaskCard title="No questions yet" instruction={practiceMode ? 'No practice questions are linked to this chapter yet.' : 'No questions are available in this language yet.'} /> )}
+
+      <div className="grid gap-4 lg:grid-cols-[minmax(270px,0.8fr)_minmax(0,1.5fr)] lg:gap-5">
+       <details ref={questionChooserRef} className="pixel-disclosure lg:self-start">
+        <summary>
+         Browse questions ({filters.filteredQuestions.length}
+         {filters.hasActiveFilters ? ` of ${selectedQuestions.length}` : ''})
+        </summary>
         <section className="mt-3 grid content-start gap-3" aria-label="Question library">
          <QuestionFilters
           filters={filters}
@@ -198,11 +233,11 @@ function ExaminationHall({
           practiceMode={practiceMode}
           showLanguage={false}
          />
-         <QuestionList questions={filters.filteredQuestions} activeId={question?.id} solvedIds={progress.solvedIds} onSelect={filters.selectQuestion}/>
+         <QuestionList questions={filters.filteredQuestions} activeId={question?.id} solvedIds={progress.solvedIds} onSelect={handleSelectQuestion}/>
         </section>
        </details>
 
-      <section className="grid content-start gap-4">
+      <section className="grid min-w-0 content-start gap-4">
        {question ? (
        <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -216,16 +251,17 @@ function ExaminationHall({
         </motion.div>
        </AnimatePresence>
         ) : (
-         <div className="pixel-info">No question selected. Open the question library to choose one.</div>
+         <div className="pixel-info">No question matches your current filters.</div>
         )}
 
       {question?.kind === 'knowledge'
-       ? <div className="pixel-panel p-4 text-sm leading-6">Write your response above, then reveal the answer key and mark the question done when you are ready.</div>
-       : <CodeRunnerPanel question={question} editor={editor} runner={runner} onRun={handleRun} onReset={handleReset}/>}
+       ? null
+       : question ? <CodeRunnerPanel question={question} editor={editor} runner={runner} onRun={handleRun} onReset={handleReset}/> : null}
       </section>
       </div>
-      </>
+      </motion.div>
       )}
+      </AnimatePresence>
      </div>
     </section>
 

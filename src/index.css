@@ -16,6 +16,33 @@
 
   html {
     @apply scroll-smooth;
+    scroll-padding-top: 4.75rem;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(28, 43, 74, .34) transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(28, 43, 74, .32) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(28, 43, 74, .28);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(28, 43, 74, .48);
   }
 
   body {
@@ -25,43 +52,49 @@
 
 @layer components {
   .game-button {
-    @apply min-h-9 min-w-9 rounded-[3px] border border-[#1c2b4a] bg-white px-2 py-1 text-[0.8125rem] text-[#1c2b4a] cursor-pointer;
-    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-[4px] border border-[#1c2b4a] bg-white px-3.5 py-1.5 text-sm font-medium leading-5 text-[#1c2b4a] cursor-pointer;
+    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
   }
 
   .game-button:hover,
   .game-button:focus-visible {
     @apply bg-[#ffd23f] outline-none;
+    box-shadow: 0 2px 0 #1c2b4a;
   }
 
   .game-button:focus-visible {
     @apply outline-2 outline-[#b68a00] outline-offset-2;
   }
 
-  .game-button:active {
-    @apply bg-[#ffe57a];
+  .game-button:active:not(:disabled) {
+    @apply translate-y-px bg-[#ffe57a];
   }
 
   .game-button-primary {
-    @apply min-h-9 rounded-[3px] border border-[#1c2b4a] bg-[#ffd23f] px-2 py-1 text-[0.8125rem] font-bold text-[#1c2b4a] cursor-pointer;
-    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-[4px] border border-[#1c2b4a] bg-[#ffd23f] px-3.5 py-1.5 text-sm font-bold leading-5 text-[#1c2b4a] cursor-pointer;
+    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
   }
 
   .game-button-primary:hover,
   .game-button-primary:focus-visible {
     @apply bg-[#ffe57a] outline-none;
+    box-shadow: 0 2px 0 #1c2b4a;
   }
 
   .game-button-primary:focus-visible {
     @apply outline-2 outline-[#b68a00] outline-offset-2;
   }
 
-  .game-button-primary:active {
-    @apply bg-[#ffd23f];
+  .game-button-primary:active:not(:disabled) {
+    @apply translate-y-px bg-[#ffd23f];
+  }
+
+  .game-button-icon {
+    @apply size-9 min-w-9 p-0;
   }
 
   .pixel-page {
-    @apply relative z-[1] min-h-screen max-w-full overflow-x-clip bg-transparent p-3 text-[#1c2b4a];
+    @apply relative z-[1] min-h-screen max-w-full overflow-x-clip bg-transparent p-2.5 sm:p-4 text-[#1c2b4a];
   }
 
   .page-transition {
@@ -169,7 +202,7 @@
   }
 
   .app-loader-tip-button {
-    @apply min-h-9 cursor-pointer border border-[#1c2b4a] bg-[#ffd23f] px-[.6rem] py-[.4rem] text-sm text-[#1c2b4a] [font-weight:750];
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 cursor-pointer rounded-[4px] border border-[#1c2b4a] bg-[#ffd23f] px-3.5 py-1.5 text-sm leading-5 text-[#1c2b4a] [font-weight:750];
     font-family: inherit;
   }
 
@@ -184,7 +217,7 @@
   }
 
   .campus-page-header {
-    @apply mx-auto mb-1 flex min-h-10 max-w-[1200px] items-center justify-between gap-3;
+    @apply relative z-30 mx-auto mb-1 flex min-h-11 max-w-[1200px] items-center justify-between gap-3 overflow-hidden rounded-[4px] border border-transparent px-2 py-1.5;
   }
 
   .campus-page-branding {
@@ -205,7 +238,7 @@
   }
 
   .pixel-page-content {
-    @apply mx-auto mt-8 w-full min-w-0 max-w-[1200px];
+    @apply mx-auto mt-6 sm:mt-8 w-full min-w-0 max-w-[1200px];
   }
 
   .pixel-scene {
@@ -213,7 +246,7 @@
   }
 
   .pixel-location-panel {
-    @apply relative z-[1] mx-4 min-w-0 max-w-full pt-6;
+    @apply relative z-[1] mx-0 sm:mx-4 min-w-0 max-w-full pt-6;
     border: 1px solid var(--campus-surface-border);
     background: linear-gradient(135deg, var(--campus-surface-raised), var(--campus-surface) 58%, var(--campus-surface-soft));
     backdrop-filter: blur(16px) saturate(1.2);
@@ -221,7 +254,7 @@
   }
 
   .pixel-location-body {
-    @apply relative z-[1] mx-4 min-w-0 max-w-full p-[clamp(1rem,3vw,1.5rem)];
+    @apply relative z-[1] mx-0 sm:mx-4 min-w-0 max-w-full p-[clamp(1rem,3vw,1.5rem)];
     border: 1px solid var(--campus-surface-border);
     background: linear-gradient(135deg, var(--campus-surface-raised), var(--campus-surface) 58%, var(--campus-surface-soft));
     backdrop-filter: blur(16px) saturate(1.2);
@@ -304,16 +337,21 @@
 
   .pixel-activity-icon {
     @apply grid size-9 flex-none place-items-center border border-[rgba(28,43,74,.35)] bg-[rgba(255,243,196,.9)];
-    transition: transform 180ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease;
   }
 
   .pixel-activity-choice:hover .pixel-activity-icon,
   .pixel-activity-choice:focus-visible .pixel-activity-icon {
-    transform: rotate(-5deg) scale(1.06);
+    @apply border-[#1c2b4a] bg-[#ffd23f];
   }
 
   .pixel-disclosure {
     @apply border border-[var(--campus-surface-border)] bg-[var(--campus-surface)] p-3;
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .pixel-disclosure:hover {
+    @apply border-[#1c2b4a]/70;
   }
 
   .pixel-disclosure > summary {
@@ -420,7 +458,7 @@
   }
 
   .pixel-title {
-    @apply my-2 text-[clamp(2rem,6vw,4rem)] font-extrabold leading-[1.05];
+    @apply my-1 sm:my-2 text-[clamp(1.65rem,5.5vw,3.5rem)] font-extrabold leading-[1.08];
   }
 
   .pixel-info {
@@ -482,6 +520,11 @@
 
   .notes-table-scroll :is(th, td) {
     @apply max-w-72 align-top [overflow-wrap:anywhere];
+  }
+
+  .scroll-fade-list {
+    @apply overscroll-y-contain;
+    mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent 100%);
   }
 }
 

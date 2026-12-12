@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import AppLoader from './components/AppLoader.jsx'
+import ToastProvider from './components/ToastProvider.jsx'
 import './index.css'
 
 const AchievementHall = lazy(() => import('./pages/AchievementHall.jsx'))
@@ -31,7 +32,7 @@ function CampusScreen({ campusFrameRef }) {
   const [loaded, setLoaded] = useState(false)
 
   return (
-   <motion.main key="campus" className="relative min-h-screen p-3" initial={{ opacity: 0, scale: 0.99, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 1.005, filter: 'blur(4px)' }} transition={{ duration: 0.58, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: 'center center' }}>
+   <motion.main key="campus" className="relative min-h-screen p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.36, ease: [0.2, 0.72, 0.2, 1] }}>
     <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html" onLoad={() => setLoaded(true)} className="block w-full min-h-[calc(100vh-24px)] border-0" />
     {!loaded && <div className="app-loader-overlay"><AppLoader label="Opening the academy campus" /></div>}
    </motion.main>
@@ -73,42 +74,44 @@ function App() {
   }, [])
 
   const libraryRoute = path.match(
-    /^\/library\/(html|css|python|sql)(?:\/(chapter\d+)\/([a-z0-9-]+)|\/([a-z0-9-]+))?\/?$/,
+    /^\/library\/(html|css|python|dbms|iot-and-robotics|telecommunication-and-networking|multimedia-components)(?:\/(chapter\d+)\/([a-z0-9-]+)|\/([a-z0-9-]+))?\/?$/,
   )
   const practiceRoute = path === '/practice'
   const Page = routes[path] || (libraryRoute ? Library : practiceRoute ? ExaminationHall : null)
   const practiceParams = practiceRoute ? new URLSearchParams(window.location.search) : null
   return (
    <MotionConfig reducedMotion="user">
-    {Page && <CampusBackdrop />}
-    <AnimatePresence mode="wait">
-     {Page ? (
-      <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, scale: 0.995, filter: 'blur(4px)' }} transition={{ duration: 0.56, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: '50% 12%' }}>
-       <Suspense fallback={<AppLoader />}>
-       <Page
-        onBack={practiceRoute
-          ? () => {
-              const subject = practiceParams?.get('subject')
-              const lesson = practiceParams?.get('lesson')
-              navigate(subject && lesson ? `/library/${subject}/${lesson}` : '/')
-            }
-          : () => navigate('/')}
-        onNavigate={navigate}
-        onOpenAchievements={() => navigate('/achievement-hall')}
-        onOpenExams={() => navigate('/examination-hall')}
-        subject={libraryRoute ? libraryRoute[1] : null}
-        chapterSlug={libraryRoute ? libraryRoute[2] : null}
-        lessonSlug={libraryRoute ? libraryRoute[3] || libraryRoute[4] : practiceParams?.get('lesson') ?? null}
-        practiceMode={practiceRoute}
-        practiceSubject={practiceParams?.get('subject') ?? null}
-        practiceTitle={practiceParams?.get('title') ?? null} />
-        </Suspense>
-       </motion.div>
-       ) : (
-       <CampusScreen campusFrameRef={campusFrameRef} />
-        )}
-     </AnimatePresence>
-    </MotionConfig>
+    <ToastProvider>
+     {Page && <CampusBackdrop />}
+     <AnimatePresence mode="wait">
+      {Page ? (
+       <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.36, ease: [0.2, 0.72, 0.2, 1] }}>
+        <Suspense fallback={<AppLoader />}>
+        <Page
+         onBack={practiceRoute
+           ? () => {
+               const subject = practiceParams?.get('subject')
+               const lesson = practiceParams?.get('lesson')
+               navigate(subject && lesson ? `/library/${subject}/${lesson}` : '/')
+             }
+           : () => navigate('/')}
+         onNavigate={navigate}
+         onOpenAchievements={() => navigate('/achievement-hall')}
+         onOpenExams={() => navigate('/examination-hall')}
+         subject={libraryRoute ? libraryRoute[1] : null}
+         chapterSlug={libraryRoute ? libraryRoute[2] : null}
+         lessonSlug={libraryRoute ? libraryRoute[3] || libraryRoute[4] : practiceParams?.get('lesson') ?? null}
+         practiceMode={practiceRoute}
+         practiceSubject={practiceParams?.get('subject') ?? null}
+         practiceTitle={practiceParams?.get('title') ?? null} />
+         </Suspense>
+        </motion.div>
+        ) : (
+        <CampusScreen campusFrameRef={campusFrameRef} />
+         )}
+      </AnimatePresence>
+    </ToastProvider>
+   </MotionConfig>
   )
 }
 

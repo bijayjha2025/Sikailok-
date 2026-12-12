@@ -1,10 +1,18 @@
+import { AnimatePresence, motion } from 'motion/react'
 import PixelSelect from '../PixelSelect.jsx'
 
 function ChoiceButton({ children, selected, disabled, onClick }) {
   return (
-    <button className={`w-full rounded border-2 px-3 py-3 text-left font-semibold transition-colors ${selected ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-white hover:border-[#1c2b4a]'}`} type="button" aria-pressed={selected} disabled={disabled} onClick={onClick}>
+    <motion.button
+     className={`w-full rounded border-2 px-3 py-3 text-left font-semibold transition-colors ${selected ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-white hover:border-[#1c2b4a]'}`}
+     type="button"
+     aria-pressed={selected}
+     disabled={disabled}
+     whileTap={disabled ? undefined : { scale: 0.985 }}
+     onClick={onClick}
+    >
      {children}
-    </button>
+    </motion.button>
   )
 }
 
@@ -36,10 +44,18 @@ function SpotbugQuestion({ question, answer, onChange, disabled }) {
  return (
  <div className="grid gap-2" role="group" aria-label="Tap the buggy line">
   {question.codeLines.map((line, index) => (
-  <button key={line.id} className={`grid grid-cols-[2rem_1fr] gap-3 rounded border-2 px-3 py-2 text-left font-mono text-sm ${answer === line.id ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-white hover:border-[#1c2b4a]'}`} type="button" aria-pressed={answer === line.id} disabled={disabled} onClick={() => onChange(line.id)}>
+  <motion.button
+   key={line.id}
+   className={`grid grid-cols-[2rem_1fr] gap-3 rounded border-2 px-3 py-2 text-left font-mono text-sm ${answer === line.id ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-white hover:border-[#1c2b4a]'}`}
+   type="button"
+   aria-pressed={answer === line.id}
+   disabled={disabled}
+   whileTap={disabled ? undefined : { scale: 0.985 }}
+   onClick={() => onChange(line.id)}
+  >
    <span className="text-right text-slate-500">{index + 1}</span>
    <span className="whitespace-pre-wrap">{line.text}</span>
-  </button>
+  </motion.button>
   ))}
  </div>
  )
@@ -62,27 +78,53 @@ function SequenceQuestion({ question, answer = [], onChange, disabled }) {
     <div className="grid gap-2">
      <h3 className="m-0 text-sm font-bold">Tap steps in the order you would do them</h3>
      <div className="grid gap-2" role="group" aria-label="Available steps">
+      <AnimatePresence initial={false}>
       {remaining.map((step) => (
-      <ChoiceButton key={step.id} disabled={disabled} onClick={() => onChange([...selectedIds, step.id])}>
-       {step.label}
-      </ChoiceButton>
-     ))}
+       <motion.div
+        key={step.id}
+        layout
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96 }}
+        transition={{ duration: 0.18 }}
+       >
+        <ChoiceButton disabled={disabled} onClick={() => onChange([...selectedIds, step.id])}>
+         {step.label}
+        </ChoiceButton>
+       </motion.div>
+      ))}
+      </AnimatePresence>
      </div>
     </div>
     
     <div className="grid gap-2 rounded border-2 border-dashed border-slate-300 p-3">
      <h3 className="m-0 text-sm font-bold">Your order</h3>
      {selectedIds.length === 0 ? <p className="m-0 text-sm text-slate-500">No steps selected yet.</p> : null}
+     <AnimatePresence initial={false}>
      {selectedIds.map((id, index) => {
       const step = question.steps.find((item) => item.id === id)
       
       if (!step) return null
        return (
-        <button key={id} className="rounded border border-slate-300 bg-white px-3 py-2 text-left" type="button" disabled={disabled} aria-label={`Remove step ${index + 1}: ${step.label}`}onClick={() => onChange(selectedIds.filter((item) => item !== id))}>
+        <motion.button
+         key={id}
+         layout
+         initial={{ opacity: 0, y: -6 }}
+         animate={{ opacity: 1, y: 0 }}
+         exit={{ opacity: 0, scale: 0.96 }}
+         transition={{ duration: 0.18 }}
+         whileTap={disabled ? undefined : { scale: 0.985 }}
+         className="rounded border border-slate-300 bg-white px-3 py-2 text-left"
+         type="button"
+         disabled={disabled}
+         aria-label={`Remove step ${index + 1}: ${step.label}`}
+         onClick={() => onChange(selectedIds.filter((item) => item !== id))}
+        >
          {index + 1}. {step.label}
-        </button>
+        </motion.button>
         )
        })}
+     </AnimatePresence>
      </div>
     </div>
   )
