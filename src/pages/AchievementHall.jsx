@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { practiceQuestions } from '../content/questionBank/index.js'
 import { findFixExercises, dryRunExercises } from '../content/computerLabExercises.js'
 import { projectExercises, dataLabExercises } from '../content/computerLabPracticalExercises.js'
 import { playgroundPacks } from '../content/playgroundQuestions.js'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Bug, CheckCircle2, Code2, CircleDollarSign, Coins, Compass, Cpu, Crown, Crosshair, Database, Flame, FlaskConical, Gamepad2, Gem, Gauge, Globe2, GraduationCap, Lightbulb, Medal, Microscope, Layers3, Network, Percent, Rocket, ShieldCheck, Target, TrendingUp, Star, Trophy, UserRound, Zap } from 'lucide-react'
 import { MEDALS, PAR_TIME_MS } from '../content/achievementCatalog.js'
 import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
@@ -70,7 +71,23 @@ function readStorage(key, fallback) {
 
 const minutes = (ms) => `${ms / 60000} min`
 
+const TABS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'subjects', label: 'Subjects' },
+  { id: 'badges', label: 'Badges' },
+]
+
+const routeLabels = {
+  '/main-school': 'Main School',
+  '/examination-hall': 'Practice',
+  '/computer-lab': 'Computer Lab',
+  '/playground': 'Playground',
+}
+
 function AchievementHall({ onBack, onNavigate, onOpenExams }) {
+  const [activeTab, setActiveTab] = useState('overview')
+  const [badgeGroup, setBadgeGroup] = useState('campus')
+  const [campusFilter, setCampusFilter] = useState('all')
   const practiceProgress = usePracticeProgress()
   const practiceAchievements = useAchievements(practiceQuestions, practiceProgress.entries)
   const profile = readStorage('main-school-profile', {})
@@ -115,7 +132,7 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
       description: 'Save your name and class in the Main School profile.',
       detail: profileComplete ? 'Profile saved' : 'No profile saved yet',
       earned: profileComplete,
-      action: 'Open Main School',
+      action: 'Main School',
       route: '/main-school',
     },
     {
@@ -123,7 +140,7 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
       description: 'Save a learning goal in your student profile.',
       detail: profileGoalSaved ? 'Learning goal saved' : 'Add a goal to your profile',
       earned: profileGoalSaved,
-      action: 'Update Profile',
+      action: 'Edit Profile',
       route: '/main-school',
     },
     {
@@ -344,6 +361,9 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
   const earnedCount = achievements.filter((item) => item.earned).length
   const nextAchievement = achievements.find((item) => !item.earned)
   const completion = Math.round((earnedCount / achievements.length) * 100)
+  const visibleCampusBadges = achievements.filter((item) => (
+    campusFilter === 'all' || (campusFilter === 'earned') === item.earned
+  ))
 
   return (
     <main className="pixel-page">
@@ -351,8 +371,9 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
 
       <section className="pixel-page-content max-w-[1000px]">
 
-        <div className="pixel-panel pixel-location-panel grid gap-5 p-4 sm:p-6">
+        <div className="pixel-panel pixel-location-panel grid gap-4 p-3.5 sm:gap-5 sm:p-6">
           <div className="grid gap-3">
+            <p className="pixel-kicker">Progress</p>
             <h1 className="pixel-title m-0">Achievement Hall</h1>
             <FirstTaskCard
               title={nextAchievement ? `Work toward ${nextAchievement.title}` : 'All badges earned!'}
@@ -363,92 +384,203 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
                 type="button"
                 onClick={() => nextAchievement ? onNavigate(nextAchievement.route) : onOpenExams?.()}
               >
-                {nextAchievement?.action || ''} <ArrowRight size={16} aria-hidden="true" />
+                {nextAchievement ? (nextAchievement.action || routeLabels[nextAchievement.route] || 'Continue') : 'Practice'} <ArrowRight size={16} aria-hidden="true" />
               </button>
             </FirstTaskCard>
           </div>
 
-          <details className="pixel-disclosure">
-           <summary>Explore progress and badges</summary>
-          <PlayerBanner rank={practiceAchievements.rank} totals={practiceAchievements.totals} streak={practiceAchievements.streak} trophies={practiceAchievements.trophies} />
-          <StatsStrip totals={practiceAchievements.totals} streak={practiceAchievements.streak} />
-
-          <section className="grid gap-3" aria-label="Practice subjects">
-            <h2 className="m-0 text-xl font-extrabold">Practice subjects</h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              {practiceAchievements.subjects.map((subject) => <SubjectShelf key={subject.id} subject={subject} />)}
-            </div>
-          </section>
-
-          <BadgeGrid badges={practiceAchievements.badges} unlockedAt={practiceAchievements.unlockedAt} />
-
-          <section className="pixel-info m-0 grid gap-1 text-sm" aria-label="How medals work">
-            <strong>How medals work</strong>
-            <p className="m-0 flex flex-wrap items-center gap-1">
-              {(() => { const Icon = MEDALS.gold.icon; return <Icon size={16} aria-label="Gold medal" /> })()} Gold: solved within the par time ({minutes(PAR_TIME_MS.Easy)} Easy, {minutes(PAR_TIME_MS.Medium)} Medium, {minutes(PAR_TIME_MS.Hard)} Hard) without opening the example solution.
-              {(() => { const Icon = MEDALS.silver.icon; return <Icon size={16} aria-label="Silver medal" /> })()} Silver: within double the par time, also without the solution.
-              {(() => { const Icon = MEDALS.bronze.icon; return <Icon size={16} aria-label="Bronze medal" /> })()} Bronze: any other solve.
-            </p>
-            <p className="m-0">Only active time counts, so a long break will not ruin your record. Questions marked done by hand (HTML and CSS) are not timed.</p>
-          </section>
-
-          <div className="pixel-quest my-0">
-            <strong>Achievement progress</strong>
-            <span>{earnedCount} of {achievements.length} badges earned · {completion}% complete</span>
-            <div className="mt-2 h-3 overflow-hidden border-2 border-[#1c2b4a] bg-white" role="progressbar" aria-label="Achievement progress" aria-valuemin={0} aria-valuemax={achievements.length} aria-valuenow={earnedCount}>
-              <div className="h-full bg-[#ffd23f]" style={{ width: `${completion}%` }} />
-            </div>
+          <div className="flex flex-wrap gap-1.5 border-b-2 border-[#1c2b4a]/20 pb-3" role="tablist" aria-label="Achievement sections">
+            {TABS.map((tab) => {
+              const selected = activeTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={selected}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative inline-flex min-h-9 cursor-pointer items-center justify-center rounded-[4px] border px-3.5 py-1.5 text-sm font-bold leading-5 transition-colors ${
+                    selected
+                      ? 'border-[#1c2b4a] text-[#1c2b4a]'
+                      : 'border-transparent bg-white/60 text-[#52627d] hover:border-[#1c2b4a]/40 hover:text-[#1c2b4a]'
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="achievement-tab-pill"
+                      className="absolute inset-0 -z-0 rounded-[2px] bg-[#ffd23f]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              )
+            })}
           </div>
 
-          <motion.div
-            className="grid gap-4 sm:grid-cols-2"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.035, delayChildren: 0.08 } },
-            }}
-          >
-            {achievements.map((achievement) => (
-              <motion.article
-                key={achievement.title}
-                variants={{
-                  hidden: { opacity: 0, y: 12 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
-                className={`grid gap-3 border-2 border-[#1c2b4a] p-4 ${
-                  achievement.earned
-                    ? 'bg-[#fff8df] shadow-[4px_4px_0_#1c2b4a]'
-                    : 'bg-white opacity-75'
-                }`}
+          <AnimatePresence mode="wait" initial={false}>
+            {activeTab === 'overview' && (
+              <motion.div
+                key="tab-overview"
+                role="tabpanel"
+                aria-label="Overview"
+                className="grid gap-4"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
               >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`grid size-[54px] place-items-center border-2 border-[#1c2b4a] text-xl font-extrabold ${
-                      achievement.earned ? 'bg-[#ffd23f]' : 'bg-[#dce4ee] text-[#52627d]'
-                    }`}
-                    aria-hidden="true"
-                  >
-                      <AchievementIcon title={achievement.title} />
-                  </div>
-                  <div>
-                    <h2 className="m-0 text-lg font-extrabold">{achievement.title}</h2>
-                    <p className="m-0 mt-1 text-sm font-bold text-[#52627d]">{achievement.detail}</p>
+                <PlayerBanner rank={practiceAchievements.rank} totals={practiceAchievements.totals} streak={practiceAchievements.streak} trophies={practiceAchievements.trophies} />
+                <StatsStrip totals={practiceAchievements.totals} streak={practiceAchievements.streak} />
+
+                <div className="pixel-quest my-0">
+                  <strong>Campus milestones</strong>
+                  <span>{earnedCount} of {achievements.length} badges earned · {completion}% complete</span>
+                  <div className="mt-2 h-3 overflow-hidden border-2 border-[#1c2b4a] bg-white" role="progressbar" aria-label="Achievement progress" aria-valuemin={0} aria-valuemax={achievements.length} aria-valuenow={earnedCount}>
+                    <motion.div
+                      className="h-full bg-[#ffd23f]"
+                      initial={false}
+                      animate={{ width: `${completion}%` }}
+                      transition={{ duration: 0.45, ease: [0.2, 0.72, 0.2, 1] }}
+                    />
                   </div>
                 </div>
-                <p className="m-0 text-sm leading-6">{achievement.description}</p>
-                <button
-                  className={achievement.earned ? 'game-button-primary justify-self-start' : 'game-button justify-self-start'}
-                  type="button"
-                  onClick={() => onNavigate(achievement.route)}
-                >
-                  {achievement.action || 'Work toward this badge'}
-                </button>
-              </motion.article>
-            ))}
-          </motion.div>
-          </details>
+              </motion.div>
+            )}
+
+            {activeTab === 'subjects' && (
+              <motion.div
+                key="tab-subjects"
+                role="tabpanel"
+                aria-label="Subjects"
+                className="grid gap-4"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
+              >
+                <div className="grid gap-4 md:grid-cols-2">
+                  {practiceAchievements.subjects.map((subject) => <SubjectShelf key={subject.id} subject={subject} />)}
+                </div>
+
+                <details className="pixel-disclosure">
+                  <summary>How medals work</summary>
+                  <div className="mt-3 grid gap-1.5 text-sm">
+                    <p className="m-0 flex flex-wrap items-center gap-1">
+                      {(() => { const Icon = MEDALS.gold.icon; return <Icon size={16} aria-label="Gold medal" /> })()} Gold: within par time ({minutes(PAR_TIME_MS.Easy)} Easy, {minutes(PAR_TIME_MS.Medium)} Medium, {minutes(PAR_TIME_MS.Hard)} Hard) without opening the solution.
+                    </p>
+                    <p className="m-0 flex flex-wrap items-center gap-1">
+                      {(() => { const Icon = MEDALS.silver.icon; return <Icon size={16} aria-label="Silver medal" /> })()} Silver: within double the par time, without the solution.
+                    </p>
+                    <p className="m-0 flex flex-wrap items-center gap-1">
+                      {(() => { const Icon = MEDALS.bronze.icon; return <Icon size={16} aria-label="Bronze medal" /> })()} Bronze: any other solve.
+                    </p>
+                    <p className="m-0 text-slate-600">Only active time counts. Untimed questions (HTML and CSS) are marked done by hand.</p>
+                  </div>
+                </details>
+              </motion.div>
+            )}
+
+            {activeTab === 'badges' && (
+              <motion.div
+                key="tab-badges"
+                role="tabpanel"
+                aria-label="Badges"
+                className="grid gap-4"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex gap-2" role="group" aria-label="Badge category">
+                    <button
+                      type="button"
+                      className={badgeGroup === 'campus' ? 'game-button-primary' : 'game-button'}
+                      aria-pressed={badgeGroup === 'campus'}
+                      onClick={() => setBadgeGroup('campus')}
+                    >
+                      Campus ({earnedCount}/{achievements.length})
+                    </button>
+                    <button
+                      type="button"
+                      className={badgeGroup === 'practice' ? 'game-button-primary' : 'game-button'}
+                      aria-pressed={badgeGroup === 'practice'}
+                      onClick={() => setBadgeGroup('practice')}
+                    >
+                      Practice ({practiceAchievements.badges.filter((b) => b.earned).length}/{practiceAchievements.badges.length})
+                    </button>
+                  </div>
+
+                  {badgeGroup === 'campus' && (
+                    <div className="flex gap-1.5" role="group" aria-label="Filter campus badges">
+                      {[
+                        { id: 'all', label: 'All' },
+                        { id: 'earned', label: 'Earned' },
+                        { id: 'locked', label: 'Locked' },
+                      ].map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className={campusFilter === item.id ? 'game-button-primary' : 'game-button'}
+                          aria-pressed={campusFilter === item.id}
+                          onClick={() => setCampusFilter(item.id)}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {badgeGroup === 'practice' ? (
+                  <BadgeGrid badges={practiceAchievements.badges} unlockedAt={practiceAchievements.unlockedAt} />
+                ) : visibleCampusBadges.length === 0 ? (
+                  <p className="pixel-info m-0">No campus badges in this filter yet.</p>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {visibleCampusBadges.map((achievement, index) => (
+                      <motion.article
+                        key={achievement.title}
+                        initial={{ opacity: 0, y: 12 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.25, delay: (index % 2) * 0.04, ease: [0.22, 0.61, 0.36, 1] }}
+                        className={`grid gap-2.5 border-2 border-[#1c2b4a] p-3.5 ${
+                          achievement.earned
+                            ? 'bg-[#fff8df] shadow-[3px_3px_0_#1c2b4a]'
+                            : 'bg-white opacity-80'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`grid size-12 shrink-0 place-items-center border-2 border-[#1c2b4a] ${
+                              achievement.earned ? 'bg-[#ffd23f]' : 'bg-[#dce4ee] text-[#52627d]'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            <AchievementIcon title={achievement.title} />
+                          </div>
+                          <div className="min-w-0">
+                            <h2 className="m-0 text-base font-extrabold">{achievement.title}</h2>
+                            <p className="m-0 mt-0.5 text-xs font-bold text-[#52627d]">{achievement.detail}</p>
+                          </div>
+                        </div>
+                        <p className="m-0 text-sm leading-5">{achievement.description}</p>
+                        <button
+                          className={achievement.earned ? 'game-button-primary justify-self-start' : 'game-button justify-self-start'}
+                          type="button"
+                          onClick={() => onNavigate(achievement.route)}
+                        >
+                          {achievement.action || routeLabels[achievement.route] || 'Go'} <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      </motion.article>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
     </main>

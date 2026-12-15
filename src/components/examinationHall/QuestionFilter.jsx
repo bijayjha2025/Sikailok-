@@ -9,7 +9,7 @@ function QuestionFilters({ filters, languages, difficulties, totalCount, practic
     <input id="question-search" className="pixel-field" type="search" value={filters.search} onChange={(event) => filters.setSearch(event.target.value)} placeholder="Search a topic or question" />
    </label>
 
-   <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+   <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
     {!practiceMode && (
      <>
       {showLanguage && (

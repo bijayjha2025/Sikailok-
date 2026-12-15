@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import NotesViewer from '../components/library/NotesViewer'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
@@ -7,7 +8,10 @@ const subjects = [
   { id: 'html', title: 'HTML' },
   { id: 'css', title: 'CSS' },
   { id: 'python', title: 'Python' },
-  { id: 'sql', title: 'SQL' },
+  { id: 'dbms', title: 'DBMS' },
+  { id: 'iot-and-robotics', title: 'IOT & Robotics' },
+  { id: 'telecommunication-and-networking', title: 'Computer Network' },
+  { id: 'multimedia-components', title: 'Multimedia' },
 ]
 
 const markdownNotes = import.meta.glob('../content/**/*.md', {
@@ -24,7 +28,8 @@ const fileNotes = Object.entries(markdownNotes).flatMap(([path, content]) => {
   const match = path.match(/^\.\.\/content\/([^/]+)\/(?:(chapter\d+)\/)?([^/]+)\.md$/i)
   if (!match) return []
 
-  const [, subjectId, chapterSlug = '', fileName] = match
+  const [, rawSubjectId, chapterSlug = '', fileName] = match
+  const subjectId = rawSubjectId === 'sql' ? 'dbms' : rawSubjectId
   if (!subjects.some((subject) => subject.id === subjectId)) return []
 
   const title = content.match(/^#\s*(.+)$/m)?.[1]?.trim()
@@ -78,8 +83,16 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
 
       <section className="pixel-page-content max-w-[1000px]">
         <div className="pixel-panel pixel-location-panel grid gap-5 p-4 sm:p-6">
+          <AnimatePresence mode="wait" initial={false}>
           {!selectedSubject ? (
-            <>
+            <motion.div
+              key="library-subjects"
+              className="grid gap-5"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
+            >
               <div className="grid gap-3">
                 <h1 className="pixel-title m-0">Library</h1>
               </div>
@@ -90,11 +103,18 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                 ))}
                </div>
               </FirstTaskCard>
-            </>
+            </motion.div>
           ) : currentLesson ? (
-            <>
+            <motion.div
+              key={`library-lesson-${currentLesson.id}`}
+              className="grid gap-5"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
+            >
               <button
-                className="game-button justify-self-start"
+                className="game-button game-button-icon justify-self-start"
                 type="button"
                 aria-label={`Back to ${selectedSubject.title} chapters`}
                 onClick={() => onNavigate(`/library/${subject}`)}
@@ -119,7 +139,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
               <nav className="flex flex-wrap justify-between gap-3 border-t border-slate-200 pt-4" aria-label="Lesson navigation">
                 {currentIndex > 0 ? (
                   <button
-                    className="game-button"
+                    className="game-button game-button-icon"
                     type="button"
                     aria-label="Previous lesson"
                     onClick={() => onNavigate(subjectLessons[currentIndex - 1].route)}
@@ -129,7 +149,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                 ) : <span />}
                 {currentIndex < subjectLessons.length - 1 ? (
                   <button
-                    className="game-button"
+                    className="game-button game-button-icon"
                     type="button"
                     aria-label="Next lesson"
                     onClick={() => onNavigate(subjectLessons[currentIndex + 1].route)}
@@ -138,11 +158,18 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                   </button>
                 ) : null}
               </nav>
-            </>
+            </motion.div>
           ) : (
-            <>
+            <motion.div
+              key={`library-chapters-${selectedSubject.id}`}
+              className="grid gap-5"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
+            >
               <button
-                className="game-button justify-self-start"
+                className="game-button game-button-icon justify-self-start"
                 type="button"
                 aria-label="Back to subjects"
                 onClick={() => onNavigate('/library')}
@@ -180,8 +207,9 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
                   </section>
                 )
               })}
-            </>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </section>
     </main>

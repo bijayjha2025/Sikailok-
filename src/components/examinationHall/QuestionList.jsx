@@ -6,7 +6,7 @@ function QuestionList({ questions, activeId, solvedIds, onSelect }) {
   }
 
   return (
-   <ul className="m-0 max-h-[520px] list-none overflow-y-auto border-2 border-[#1c2b4a] bg-slate-50 p-2" aria-label="Filtered practice questions">
+   <ul className="scroll-fade-list m-0 max-h-[520px] list-none overflow-y-auto border-2 border-[#1c2b4a] bg-slate-50 p-2 pb-4" aria-label="Filtered practice questions">
     {questions.map((question) => {
     const isActive = activeId === question.id
     const isSolved = solvedIds.has(question.id)

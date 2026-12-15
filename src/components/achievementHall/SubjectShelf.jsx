@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { LANGUAGE_ICONS, MEDALS} from '../../content/achievementCatalog.js'
 import { formatDuration } from '../../utils/achievements.js'
 import { Medal as MedalIcon, Trophy } from 'lucide-react'
@@ -7,7 +8,13 @@ function SubjectShelf({ subject  }) {
  const { label, solved, total, byDifficulty, fastest, averageMs, medals, topics, earned } = subject
 
  return (
- <article className="pixel-quest my-0 grid content-start gap-3">
+ <motion.article
+  className="pixel-quest my-0 grid content-start gap-3"
+  initial={{ opacity: 0, y: 14 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.12 }}
+  transition={{ duration: 0.3, ease: [0.2, 0.72, 0.2, 1] }}
+ >
   <div className="flex items-start justify-between gap-2">
    <div>
     <p className="pixel-kicker m-0">Subject</p>
@@ -48,19 +55,21 @@ function SubjectShelf({ subject  }) {
     ))}
   </p>
   
-  <div className="grid gap-2 border-t-2 border-dashed border-slate-300 pt-3">
-   <p className="pixel-kicker m-0">Topics</p>
-   {topics.map((topic) => (
-    <div key={topic.topic} className="grid gap-1">
-     <div className="flex items-center justify-between gap-2 text-sm">
-      <span className={topic.earned ? 'flex items-center gap-1 font-extrabold' : 'font-semibold'}>{topic.earned && <MedalIcon size={15} aria-label="Topic trophy earned" />}{topic.topic}</span>
-      <span className="text-xs font-bold text-slate-600">{topic.solved}/{topic.total}</span>
+  <details className="pixel-disclosure bg-white/70">
+   <summary className="text-sm">Topic breakdown ({topics.length})</summary>
+   <div className="mt-3 grid gap-2">
+    {topics.map((topic) => (
+     <div key={topic.topic} className="grid gap-1">
+      <div className="flex items-center justify-between gap-2 text-sm">
+       <span className={topic.earned ? 'flex items-center gap-1 font-extrabold' : 'font-semibold'}>{topic.earned && <MedalIcon size={15} aria-label="Topic trophy earned" />}{topic.topic}</span>
+       <span className="text-xs font-bold text-slate-600">{topic.solved}/{topic.total}</span>
+      </div>
+      <ProgressBar value={topic.solved} max={topic.total} label={`${topic.topic} progress`} />
      </div>
-     <ProgressBar value={topic.solved} max={topic.total} label={`${topic.topic} progress`} />
-    </div>
-   ))}
+    ))}
    </div>
-  </article>
+  </details>
+  </motion.article>
   )
 }
 
