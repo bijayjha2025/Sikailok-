@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sikailok</title>
-<script>if(new URLSearchParams(location.search).has('backdrop'))document.documentElement.dataset.mode='backdrop';</script>
+<script>const params=new URLSearchParams(location.search);if(params.has('backdrop'))document.documentElement.dataset.mode='backdrop';if(params.has('embed'))document.documentElement.dataset.mode='embedded';if(params.get('theme')==='light')document.documentElement.dataset.theme='light';</script>
 
 <style>
 :root{
@@ -107,6 +107,7 @@ canvas{
 }
 @media(prefers-reduced-motion:reduce){.row button{transition:none}}
 html[data-mode="backdrop"],html[data-mode="backdrop"] body{width:100%;height:100%;overflow:hidden;background:transparent}
+html[data-mode="embedded"],html[data-mode="embedded"] body{overflow:hidden}
 html[data-mode="backdrop"] body{background-image:none}
 html[data-mode="backdrop"] main{width:100%;height:100%;max-width:none;margin:0;padding:0}
 html[data-mode="backdrop"] .stage{position:fixed;inset:0;overflow:hidden;border:0;box-shadow:none}

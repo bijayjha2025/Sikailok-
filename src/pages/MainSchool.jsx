@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight, BookOpen, ClipboardList, Code2, Gamepad2, Trophy } from 'lucide-react'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import PixelSelect from '../components/PixelSelect.jsx'
@@ -7,6 +7,13 @@ import { useToast } from '../hooks/useToast.js'
 
 const defaultProfile = {name: '', school:'', className: '', goal: '', }
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024
+const destinations = [
+  { title: 'Library', description: 'Open lessons and notes.', path: '/library', Icon: BookOpen },
+  { title: 'Computer Laboratory', description: 'Try hands-on coding practice.', path: '/computer-lab', Icon: Code2 },
+  { title: 'Examination Hall', description: 'Practice with questions.', path: '/examination-hall', Icon: ClipboardList },
+  { title: 'Playground', description: 'Play a learning game.', path: '/playground', Icon: Gamepad2 },
+  { title: 'Achievement Hall', description: 'See your progress and badges.', path: '/achievement-hall', Icon: Trophy },
+]
 
 function getInitialProfile() {
   try {
@@ -27,9 +34,10 @@ function getInitialProfile() {
   }
 }
 
-function MainSchool({ onBack }) {
-  const [profile, setProfile] = useState(getInitialProfile)
+function MainSchool({ onBack, onNavigate }) {
   const [savedProfile, setSavedProfile] = useState(getInitialProfile)
+  const [profile, setProfile] = useState(savedProfile)
+  const [isEditing, setIsEditing] = useState(() => !(savedProfile.name && savedProfile.className))
   const [photoUrl, setPhotoUrl] = useState('')
   const fileInputRef = useRef(null)
   const { showToast } = useToast()
@@ -96,6 +104,7 @@ function MainSchool({ onBack }) {
     try {
       window.localStorage.setItem('main-school-profile', JSON.stringify(cleanedProfile))
       setSavedProfile(cleanedProfile)
+      setIsEditing(false)
       showToast({ kind: 'success', title: 'Profile saved', message: 'Your learning profile was saved.' })
     } catch {
       showToast({ kind: 'error', title: 'Could not save', message: 'Your profile could not be saved. Please try again.' })
@@ -117,30 +126,53 @@ function MainSchool({ onBack }) {
     <CampusPageHeader onBack={onBack} />
 
     <section className="pixel-page-content max-w-[1000px]">
-     <div className="pixel-location-body grid items-start gap-4 md:grid-cols-[minmax(220px,0.8fr)_minmax(380px,1.2fr)] md:gap-6">
-      <div className="grid gap-3">
-       <div className="grid gap-2">
-        <p className="pixel-kicker">Profile</p>
-        <h1 className="pixel-title m-0">Main School</h1>
-       </div>
-       <FirstTaskCard title={hasSavedProfile ? 'Your profile is ready' : 'Set up your profile'}
-        instruction={hasSavedProfile ? 'Your profile is ready.' : 'Enter your name and class, then save.'} />
-       <AnimatePresence>
-        {hasSavedProfile && (
-         <motion.div
-          key="saved-welcome"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
-          className="pixel-info grid gap-1.5 border-l-5 border-l-[#4f9e56] bg-[#f4faef]"
-         >
-          <strong>Welcome back, {savedProfile.name}{savedProfile.school ? ` from ${savedProfile.school}` : ''}!</strong>
+     <div className={`pixel-location-body grid items-start gap-4 ${isEditing ? 'md:grid-cols-[minmax(220px,0.8fr)_minmax(380px,1.2fr)] md:gap-6' : ''}`}>
+      {!isEditing ? (
+       <div className="grid gap-5">
+        <div className="grid gap-2">
+         <p className="pixel-kicker">Profile</p>
+         <h1 className="pixel-title m-0">Main School</h1>
+         <div className="pixel-info grid gap-1.5 border-l-5 border-l-[#4f9e56] bg-[#f4faef]">
+          <strong>Profile saved for {savedProfile.name}{savedProfile.school ? ` · ${savedProfile.school}` : ''}</strong>
           <span className="text-[0.88rem] leading-[1.45] text-[#52627d]">Class {savedProfile.className}{savedProfile.goal ? ` · Goal: ${savedProfile.goal}` : ''}</span>
-         </motion.div>
-        )}
-       </AnimatePresence>
-      </div>
+          <span className="text-sm text-[#52627d]">This profile is saved on this device.</span>
+         </div>
+        </div>
+
+        <section className="grid gap-3" aria-labelledby="next-destination-heading">
+         <h2 id="next-destination-heading" className="m-0 text-lg font-extrabold">Where would you like to go next?</h2>
+         <div className="pixel-activity-choices" role="group" aria-label="Choose your next destination">
+          {destinations.map(({ title, description, path, Icon }) => (
+           <button key={path} className="pixel-activity-choice" type="button" onClick={() => onNavigate(path)}>
+            <span className="pixel-activity-icon"><Icon aria-hidden="true" size={19} /></span>
+            <span className="grid min-w-0 gap-1">
+             <strong>{title}</strong>
+             <span className="text-sm font-normal text-[#52627d]">{description}</span>
+            </span>
+            <ArrowRight className="ml-auto mt-1 shrink-0" aria-hidden="true" size={16} />
+           </button>
+          ))}
+         </div>
+        </section>
+
+        <button className="game-button justify-self-start" type="button" onClick={() => {
+          setProfile(savedProfile)
+          setIsEditing(true)
+        }}>Edit profile</button>
+       </div>
+      ) : (
+       <>
+        <div className="grid gap-3">
+         <div className="grid gap-2">
+          <p className="pixel-kicker">Profile</p>
+          <h1 className="pixel-title m-0">Main School</h1>
+         </div>
+         <FirstTaskCard title={hasSavedProfile ? 'Update your profile' : 'Set up your profile'}
+          instruction="Enter your name and class, then save." />
+         {hasSavedProfile && (
+          <button className="game-button justify-self-start" type="button" onClick={() => setIsEditing(false)}>Cancel editing</button>
+         )}
+        </div>
 
      <form className="pixel-panel grid gap-4 p-3.5 sm:p-6" onSubmit={saveProfile}>
       <div className="grid gap-[7px]">
@@ -196,6 +228,8 @@ function MainSchool({ onBack }) {
 
       <button className="game-button-primary justify-self-start" type="submit">Save profile</button>
      </form>
+       </>
+      )}
      </div>
     </section>
    </main>
