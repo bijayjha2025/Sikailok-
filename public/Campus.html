@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sikailok</title>
-<script>if(new URLSearchParams(location.search).has('backdrop'))document.documentElement.dataset.mode='backdrop';</script>
+<script>const params=new URLSearchParams(location.search);if(params.has('backdrop'))document.documentElement.dataset.mode='backdrop';if(params.has('embed'))document.documentElement.dataset.mode='embedded';if(params.get('theme')==='light')document.documentElement.dataset.theme='light';</script>
 
 <style>
 :root{
@@ -73,6 +73,19 @@ canvas{
 
 #info b{font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.02em}
 #info br{display:none}
+#travel-status{
+  position:absolute;z-index:3;top:10px;left:50%;display:flex;align-items:center;gap:9px;
+  max-width:calc(100% - 20px);padding:8px 12px;transform:translateX(-50%);
+  border:2px solid #1c2b4a;background:#fff8df;color:#1c2b4a;
+  box-shadow:3px 3px 0 rgba(28,43,74,.28);
+  font:800 12px/1.3 ui-monospace,monospace;letter-spacing:.015em;
+  opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease
+}
+#travel-status[data-visible="true"]{opacity:1;transform:translate(-50%,0)}
+#travel-status:before{
+  content:"";flex:0 0 9px;width:9px;height:9px;border:2px solid #1c2b4a;
+  background:#ffd23f;animation:travel-pulse .8s steps(2,end) infinite
+}
 #info[data-state="travelling"]::before{
   content:"";flex:0 0 8px;width:8px;height:8px;
   background:#c28b1a;border:1px solid var(--line);
@@ -98,6 +111,14 @@ canvas{
 .row button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
 .row button:last-child{margin-left:auto;background:var(--panel-deep)}
 .row button:last-child:hover,.row button:last-child:focus-visible{background:var(--gold)}
+.row button[data-travelling="true"]{
+  background:var(--gold);box-shadow:1px 1px 0 var(--line);transform:translate(2px,2px)
+}
+.row button[data-travelling="true"]::after{
+  content:"";display:inline-block;width:10px;height:10px;margin-left:5px;
+  border:2px solid currentColor;border-right-color:transparent;animation:destination-spin .8s linear infinite
+}
+@keyframes destination-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){
   main{padding:10px}
   .control-panel{padding:9px;margin-top:12px}
@@ -105,8 +126,13 @@ canvas{
   .row button{flex:1 1 calc(50% - 7px);min-height:42px;padding:8px 7px}
   .row button:last-child{margin-left:0}
 }
-@media(prefers-reduced-motion:reduce){.row button{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .row button{transition:none}
+  #travel-status{transition:none}
+  #travel-status:before,.row button[data-travelling="true"]::after{animation:none}
+}
 html[data-mode="backdrop"],html[data-mode="backdrop"] body{width:100%;height:100%;overflow:hidden;background:transparent}
+html[data-mode="embedded"],html[data-mode="embedded"] body{overflow:hidden}
 html[data-mode="backdrop"] body{background-image:none}
 html[data-mode="backdrop"] main{width:100%;height:100%;max-width:none;margin:0;padding:0}
 html[data-mode="backdrop"] .stage{position:fixed;inset:0;overflow:hidden;border:0;box-shadow:none}
@@ -114,7 +140,7 @@ html[data-mode="backdrop"] canvas{position:absolute;top:50%;left:50%;width:max(1
 html[data-mode="backdrop"] .stage:after{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(180deg,#e8f1fb30,#e8f1fb40)}
 html[data-mode="backdrop"] .control-panel{display:none}
 </style></head><body><main>
-<div class="stage"><canvas id="c" width="480" height="270"></canvas><div id="tip"></div></div>
+<div class="stage"><canvas id="c" width="480" height="270"></canvas><div id="tip"></div><div id="travel-status" role="status" aria-live="polite" aria-atomic="true"></div></div>
 <section class="control-panel" aria-label="Campus controls">
   <h2 class="panel-heading">Explore the campus</h2>
   <div id="info" role="status" aria-live="polite" aria-atomic="true">Hover a building to highlight it. Click it to send your explorer (gold marker) there.</div>
@@ -279,7 +305,7 @@ const lane2=lane;function go(k,tx,ty,cb,id){k.hide=false;k.dest=id||null;const l
 function upd(k,dt,ex){if(k.i<k.pts.length){const[tx,ty]=k.pts[k.i],dx=tx-k.x,dy=ty-k.y,d=Math.hypot(dx,dy),sp=(ex?150:20)*dt;if(dx)k.fx=Math.sign(dx);k.ph+=dt*9;if(d<=sp){k.x=tx;k.y=ty;k.i++;if(k.i>=k.pts.length){k.pts=[];if(k.cb){const f=k.cb;k.cb=null;f()}}}else{k.x+=dx/d*sp;k.y+=dy/d*sp}}
  else if(!ex){k.wait-=dt;if(k.wait<0){const h=HS[(Math.random()*HS.length)|0];go(k,h.dx+(Math.random()*16-8|0),h.dy,null,h.id);k.wait=2+Math.random()*5}}}
 // state
-let tok=0;const dopen={};let T=0,dusk=0,duskT=0,hov=null,last=performance.now();
+let tok=0;const dopen={};let T=0,dusk=0,duskT=0,hov=null,activeDestination=null,last=performance.now();
 const cl=[[30,14,1],[190,26,.8],[360,10,1.2]],birds=[[60,40],[110,48],[90,34]];
 function cloud(a,b,z){const w=Math.round(14*z);disc(a,b,Math.round(5*z),'#fff');disc(a+w,b+1,Math.round(6*z),'#fff');disc(a+2*w,b+2,Math.round(4*z),'#fff');R(a-5*z,b+4*z,w*2+10*z,2,'#dfeaf7')}
 function flag(){const a=241,b=172;for(let r=0;r<20;r++){const w=Math.round(r<9?16-r*1.4:12-(r-9)*1.1);for(let q=0;q<w;q++){const o=Math.round(Math.sin(T*4+q*.45)*1.3*(q/16));const edge=q==0&&false||q==w-1||r==0||r==19||r==9&&false;R(a+q,b+r+o,1,1,edge?'#1d3f9e':'#d3123b')}}
@@ -291,6 +317,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)T+=dt
  birds.forEach((q,i)=>{const bx=((q[0]+T*14*(1+i*.2))%(W+40))-20,by=q[1]+Math.sin(T*2+i)*4,f=Math.sin(T*9+i)>0;R(bx,by+(f?0:1),2,1,'#2a2a3a');R(bx+3,by+(f?0:1),2,1,'#2a2a3a');R(bx+2,by+1,1,1,'#2a2a3a')});
  for(let i=0;i<3;i++){const bx=150+i*90+Math.sin(T*.8+i*2)*30,by=240+Math.sin(T*1.3+i)*6,f=Math.sin(T*14+i)>0,wc=['#ff8a3c','#ffd23f','#fff'][i];R(bx,by,1,2,'#3a2a20');R(bx-(f?2:1),by,f?2:1,2,wc);R(bx+1,by,f?2:1,2,wc)}
  if(hov){const p=.5+.5*Math.sin(T*6);x.globalAlpha=.1+.12*p;R(hov.x,hov.y,hov.w,hov.h,'#fff');x.globalAlpha=1;x.strokeStyle='#ffd23f';x.setLineDash([3,2]);x.lineDashOffset=-T*10;x.lineWidth=1;x.strokeRect(hov.x+.5,hov.y+.5,hov.w-1,hov.h-1);x.setLineDash([]);const ay=hov.y-6+Math.round(Math.sin(T*6)*1.5);R(hov.x+hov.w/2-2,ay,5,1,'#ffd23f');R(hov.x+hov.w/2-1,ay+1,3,1,'#ffd23f');R(hov.x+hov.w/2,ay+2,1,1,'#ffd23f')}
+ if(activeDestination){const p=.5+.5*Math.sin(T*5),h=activeDestination;x.globalAlpha=.55+.35*p;x.strokeStyle='#ffd23f';x.lineWidth=2;x.strokeRect(h.x+1,h.y+1,h.w-2,h.h-2);x.globalAlpha=.18+.12*p;R(h.x+2,h.y+2,h.w-4,h.h-4,'#ffd23f');x.globalAlpha=1}
  // playground balls
  R(340+Math.abs(Math.sin(T*3))*0,214,0,0,'#0000');const bx=336+((Math.sin(T*1.3)+1)*17),by=200+Math.sin(T*1.9)*14;disc(Math.round(bx),Math.round(by),1,'#fff');R(Math.round(bx),Math.round(by),1,1,'#222');
  for(let i=0;i<3;i++){x.globalAlpha=.55;R(426+i*4+Math.round(Math.sin(T*2+i)),Math.round(243-((T*6+i*4)%10)),1,2,'#fff')}x.globalAlpha=1;const ba=Math.abs(Math.sin(T*4))*8;R(436,190-ba,3,3,'#e8812a');
@@ -310,7 +337,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)T+=dt
  if(dusk>.01){x.globalAlpha=.42*dusk;R(0,0,W,H,'#1b1648');x.globalAlpha=.28*dusk;lamps.forEach(l=>disc(l[0],l[1]-12,8,'#ffd27a'));x.globalAlpha=dusk;wins.forEach((w,i)=>{if(i%5!=3){R(w.x+1,w.y+1,w.w-2,w.h-2,'#ffd27a');R(w.x+1,w.y+1,2,1,'#fff6c8')}});x.globalAlpha=1}
  requestAnimationFrame(frame)}
 // ui
-const tip=document.getElementById('tip'),info=document.getElementById('info');
+const tip=document.getElementById('tip'),info=document.getElementById('info'),travelStatus=document.getElementById('travel-status');
 const pagePaths={
  main:'/main-school',
  lib:'/library',
@@ -327,6 +354,10 @@ function openLocation(h){
  const path=pagePaths[h.id];
  if(path)window.parent.postMessage({type:'campus-navigation',path},window.location.origin);
 }
+function setTravelStatus(message){
+ travelStatus.textContent=message;
+ travelStatus.dataset.visible='true';
+}
 function setInfo(title,description,state='idle'){
  const heading=document.createElement('b');
  heading.textContent=title;
@@ -335,6 +366,11 @@ function setInfo(title,description,state='idle'){
 }
 function enter(h){
  const k=kids[0],t=++tok;
+ activeDestination=h;
+ bt.querySelectorAll('button[data-travelling="true"]').forEach(button=>{button.removeAttribute('data-travelling');button.removeAttribute('aria-current')});
+ const destinationButton=bt.querySelector(`button[data-destination="${h.id}"]`);
+ if(destinationButton){destinationButton.dataset.travelling='true';destinationButton.setAttribute('aria-current','true')}
+ setTravelStatus(`Walking to ${h.n}`);
  k.in=null;
  setInfo(h.n,`Walking to ${h.n}…`,'travelling');
  const msg=()=>setInfo(h.n,h.d);
@@ -348,11 +384,16 @@ function enter(h){
     if(t!==tok)return;
     k.hide=true;k.in=h.id;msg();
     if(pagePaths[h.id]&&!backdropMode){
+     setTravelStatus(`Opening ${h.n}`);
      setTimeout(()=>{if(t===tok)openLocation(h)},DOOR_EXIT_PAUSE_MS);
      return;
     }
+    setTravelStatus(`Arrived at ${h.n}`);
     setTimeout(()=>{
      if(t!==tok)return;
+     activeDestination=null;
+     travelStatus.dataset.visible='false';
+     if(destinationButton){destinationButton.removeAttribute('data-travelling');destinationButton.removeAttribute('aria-current')}
      k.in=null;k.hide=false;go(k,h.dx,h.dy,null,h.id);
     },3000);
    },h.id);
@@ -364,7 +405,7 @@ c.addEventListener('pointermove',e=>{const[h,mx,my]=hit(e);if(h!==hov)hov=h;c.st
 c.addEventListener('pointerleave',()=>{hov=null;tip.style.display='none'});
 c.addEventListener('click',e=>{const[h]=hit(e);if(h){hov=h;enter(h)}});
 const bt=document.getElementById('btns');
-HS.filter(h=>pagePaths[h.id]).forEach(h=>{const b=document.createElement('button');b.textContent=h.n;b.onclick=()=>enter(h);b.onmouseenter=b.onfocus=()=>{hov=h};b.onmouseleave=b.onblur=()=>{hov=null};bt.appendChild(b)});
+HS.filter(h=>pagePaths[h.id]).forEach(h=>{const b=document.createElement('button');b.textContent=h.n;b.dataset.destination=h.id;b.onclick=()=>enter(h);b.onmouseenter=b.onfocus=()=>{hov=h};b.onmouseleave=b.onblur=()=>{hov=null};bt.appendChild(b)});
 const nb=document.createElement('button');nb.textContent='Switch to evening';nb.onclick=()=>{duskT=duskT?0:1;nb.textContent=duskT?'Switch to daytime':'Switch to evening'};bt.appendChild(nb);
 x=bg.getContext('2d');build();x=mainCtx;
 setInfo('Welcome to Sikailok!','Choose a building to explore its learning space.');

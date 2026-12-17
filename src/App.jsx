@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import AppLoader from './components/AppLoader.jsx'
+import PageSkeleton from './components/PageSkeleton.jsx'
+import DiscoverSikailok from './components/Discover.jsx'
+import SikailokFooter from './components/Footer.jsx'
+import { ContactPage, CopyrightPage, PrivacyPage } from './components/SitePages.jsx'
 import ToastProvider from './components/ToastProvider.jsx'
 import './index.css'
 
@@ -18,24 +21,50 @@ const routes = {
   '/examination-hall': ExaminationHall,
   '/achievement-hall': AchievementHall,
   '/playground': Playground,
+  '/privacy': PrivacyPage,
+  '/copyright': CopyrightPage,
+  '/contact': ContactPage,
 }
 
-function CampusBackdrop() {
- return (
-  <div className="campus-backdrop" aria-hidden="true">
-   <iframe title="Animated academy campus background" src="/Campus.html?backdrop=1" tabIndex={-1} />
-  </div>
- )
-}
-
-function CampusScreen({ campusFrameRef }) {
+function CampusScreen({ campusFrameRef, onNavigate }) {
   const [loaded, setLoaded] = useState(false)
 
+  useEffect(() => {
+    if (!loaded) return
+
+    const frame = campusFrameRef.current
+    const frameDocument = frame?.contentDocument
+    const frameWindow = frameDocument?.defaultView
+    if (!frame || !frameDocument || !frameWindow) return
+
+    const resizeFrame = () => {
+      const height = frameDocument.body.scrollHeight
+      if (height > 0 && Math.ceil(frame.getBoundingClientRect().height) !== height) {
+        frame.style.height = `${height}px`
+      }
+    }
+
+    const observer = new ResizeObserver(resizeFrame)
+    observer.observe(frameDocument.documentElement)
+    observer.observe(frameDocument.body)
+    frameWindow.addEventListener('resize', resizeFrame)
+    resizeFrame()
+
+    return () => {
+      observer.disconnect()
+      frameWindow.removeEventListener('resize', resizeFrame)
+    }
+  }, [campusFrameRef, loaded])
+
   return (
-   <motion.main key="campus" className="relative min-h-screen p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.36, ease: [0.2, 0.72, 0.2, 1] }}>
-    <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html" onLoad={() => setLoaded(true)} className="block w-full min-h-[calc(100vh-24px)] border-0" />
-    {!loaded && <div className="app-loader-overlay"><AppLoader label="Opening the academy campus" /></div>}
-   </motion.main>
+   <div className="campus-home min-h-screen">
+    <motion.main key="campus" className="relative p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.36, ease: [0.2, 0.72, 0.2, 1] }}>
+     <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html?theme=light&embed=1" onLoad={() => setLoaded(true)} style={{ height: '1px' }} className="block w-full border-0" />
+     {!loaded && <div className="campus-loading-overlay"><PageSkeleton path="/" /></div>}
+    </motion.main>
+    <DiscoverSikailok />
+    <SikailokFooter onNavigate={onNavigate} />
+   </div>
   )
 }
 
@@ -82,11 +111,10 @@ function App() {
   return (
    <MotionConfig reducedMotion="user">
     <ToastProvider>
-     {Page && <CampusBackdrop />}
      <AnimatePresence mode="wait">
       {Page ? (
-       <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.36, ease: [0.2, 0.72, 0.2, 1] }}>
-        <Suspense fallback={<AppLoader />}>
+       <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
+        <Suspense fallback={<PageSkeleton path={path} />}>
         <Page
          onBack={practiceRoute
            ? () => {
@@ -107,7 +135,7 @@ function App() {
          </Suspense>
         </motion.div>
         ) : (
-        <CampusScreen campusFrameRef={campusFrameRef} />
+        <CampusScreen campusFrameRef={campusFrameRef} onNavigate={navigate} />
          )}
       </AnimatePresence>
     </ToastProvider>

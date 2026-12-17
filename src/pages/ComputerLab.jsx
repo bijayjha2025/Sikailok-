@@ -432,7 +432,7 @@ function ComputerLab({ onBack }) {
         
         <div className="flex flex-wrap gap-2">
          <button className="game-button-primary" type="button" disabled={projectRunning} onClick={checkProgram}>
-          {projectRunning ? 'Running checks…' : bench === 'exam' ? 'Run exam tests' : 'Run project checks'}
+          {projectRunning ? <><span className="loading-spinner" aria-hidden="true" /> Running checks…</> : bench === 'exam' ? 'Run exam tests' : 'Run project checks'}
          </button>
          
          <button className="game-button inline-flex items-center gap-1.5" type="button" onClick={() => setHintShown((shown) => !shown)}>
@@ -514,6 +514,11 @@ function ComputerLab({ onBack }) {
            >
             {feedback.text}
            </motion.p>
+          ) : null}
+          {projectRunning ? (
+           <p className="m-0 flex items-center gap-2 rounded border border-[#1c2b4a]/25 bg-white/70 p-3 text-sm" role="status" aria-live="polite">
+            <span className="loading-spinner" aria-hidden="true" /> Running your program against the test cases…
+           </p>
           ) : null}
          </AnimatePresence>
         </motion.div>
