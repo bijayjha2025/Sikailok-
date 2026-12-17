@@ -200,7 +200,7 @@ const privacySections = [
 
 export function PrivacyPage({ onNavigate }) {
   return (
-   <LegalPage title="Privacy policy" intro="What we collect, why we collect it, and how you stay in control of it. Written in plain language, because learners and families should be able to read it." sections={privacySections} onNavigate={onNavigate} />
+   <LegalPage title="Privacy policy" intro="What we collect, why we collect it, and how you stay in control of it." sections={privacySections} onNavigate={onNavigate} />
   );
 }
 
@@ -210,7 +210,7 @@ const copyrightSections = [
     id: "ownership",
     title: "Who owns what",
     body: [
-      "The lessons, questions, illustrations, campus map, designs, code and the Sikailok Academy name and marks are owned by Sikailok Academy or used with permission, and are protected by copyright and related laws.",
+      "The lessons, questions, illustrations, campus map, designs, code and the Sikailok Academy name and marks are owned by Sikailok Academy and are protected by copyright and related laws.",
     ],
   },
   {
@@ -244,7 +244,7 @@ const copyrightSections = [
     id: "third-party",
     title: "Third-party material",
     body: [
-      "Some images, fonts or tools on the site belong to other people and are used under their own licenses. Those owners keep their rights.",
+      "Some images, fonts or tools on the site belong to other people and are used. Those owners keep their rights.",
     ],
   },
   {
@@ -367,7 +367,9 @@ export function ContactPage({ onNavigate, onSubmit }) {
              </p>
              )}
 
-             <button type="submit" disabled={status === "sending"} className={buttonClass}>{status === "sending" ? "Sending…" : "Send message"}</button>
+             <button type="submit" disabled={status === "sending"} className={buttonClass}>
+              {status === "sending" ? <><span className="loading-spinner" aria-hidden="true" /> Sending…</> : "Send message"}
+             </button>
             </form>
             )}
           </div>

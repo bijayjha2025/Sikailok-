@@ -83,10 +83,16 @@ function CodeRunnerPanel({ question, editor, runner, onRun, onReset }) {
       </section>
       ) : (
       
-      <section className="grid gap-2" aria-label="Program output">
+      <section className="grid gap-2" aria-label="Program output" aria-busy={running}>
        <h3 className="m-0 text-base font-extrabold">Output</h3>
        <pre className="pixel-code-output m-0 min-h-20 overflow-x-auto whitespace-pre-wrap break-words border-2 p-3 font-mono text-sm" aria-live="polite">
-        {!result ? 'Run your program to see its output.' : result.error ? `Error: ${result.error}` : result.output || '(no output)'}
+        {running ? (
+         <span className="grid gap-2" role="status" aria-label="Running your program">
+          <span>Running your program…</span>
+          <span className="loading-skeleton h-2 w-3/4" />
+          <span className="loading-skeleton h-2 w-1/2" />
+         </span>
+        ) : !result ? 'Run your program to see its output.' : result.error ? `Error: ${result.error}` : result.output || '(no output)'}
        </pre>
        {result?.image && (
         <figure className="m-0 grid gap-2">

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import AppLoader from './components/AppLoader.jsx'
+import PageSkeleton from './components/PageSkeleton.jsx'
 import DiscoverSikailok from './components/Discover.jsx'
 import SikailokFooter from './components/Footer.jsx'
 import { ContactPage, CopyrightPage, PrivacyPage } from './components/SitePages.jsx'
@@ -60,7 +60,7 @@ function CampusScreen({ campusFrameRef, onNavigate }) {
    <div className="campus-home min-h-screen">
     <motion.main key="campus" className="relative p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.36, ease: [0.2, 0.72, 0.2, 1] }}>
      <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html?theme=light&embed=1" onLoad={() => setLoaded(true)} style={{ height: '1px' }} className="block w-full border-0" />
-     {!loaded && <div className="app-loader-overlay"><AppLoader label="Opening the academy campus" /></div>}
+     {!loaded && <div className="campus-loading-overlay"><PageSkeleton path="/" /></div>}
     </motion.main>
     <DiscoverSikailok />
     <SikailokFooter onNavigate={onNavigate} />
@@ -114,7 +114,7 @@ function App() {
      <AnimatePresence mode="wait">
       {Page ? (
        <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
-        <Suspense fallback={<AppLoader />}>
+        <Suspense fallback={<PageSkeleton path={path} />}>
         <Page
          onBack={practiceRoute
            ? () => {

@@ -221,6 +221,65 @@
     @apply bg-[#e8f1fb];
   }
 
+  .campus-loading-overlay {
+    @apply absolute inset-0 z-[2] overflow-y-auto bg-[#dce8f2];
+  }
+
+  .campus-skeleton {
+    @apply mx-auto min-h-screen max-w-[1200px] p-[clamp(10px,2.2vw,24px)];
+  }
+
+  .campus-skeleton-stage {
+    @apply relative aspect-video overflow-hidden border-4 border-[#1c2b4a] bg-[#7ec6f2];
+    box-shadow: 6px 6px 0 rgba(28, 43, 74, .18);
+  }
+
+  .campus-skeleton-building {
+    @apply absolute bottom-[12%] border-2 border-[#1c2b4a] bg-[#f4edda];
+    box-shadow: 3px 3px 0 rgba(28, 43, 74, .24);
+  }
+
+  .campus-skeleton-library {
+    @apply left-[8%] h-[27%] w-[20%];
+  }
+
+  .campus-skeleton-school {
+    @apply left-[36%] h-[40%] w-[29%];
+  }
+
+  .campus-skeleton-lab {
+    @apply right-[7%] h-[27%] w-[20%];
+  }
+
+  .campus-skeleton-small {
+    @apply bottom-[8%] left-[24%] h-[20%] w-[16%] bg-[#e5d8b8];
+  }
+
+  .campus-skeleton-marker {
+    @apply absolute bottom-[16%] left-1/2 size-3 -translate-x-1/2 border-2 border-[#1c2b4a] bg-[#ffd23f];
+  }
+
+  .campus-skeleton-controls {
+    @apply mt-3 grid gap-3 border-4 border-[#1c2b4a] bg-[#f4edda] p-3;
+    box-shadow: 6px 6px 0 rgba(28, 43, 74, .18);
+  }
+
+  .loading-skeleton {
+    @apply block max-w-full border border-[#1c2b4a]/10 bg-[#cbd9e8];
+    background-image: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .58) 45%, transparent 65%);
+    background-size: 220% 100%;
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+
+  .loading-spinner {
+    @apply inline-block size-3.5 align-[-2px] border-2 border-current border-r-transparent;
+    animation: loading-spin .8s linear infinite;
+  }
+
+  .loading-skeleton-card {
+    @apply grid gap-3 border-2 border-[#1c2b4a]/20 bg-white/70 p-3;
+  }
+
   .campus-page-header {
     @apply relative z-30 mx-auto mb-1 flex min-h-11 max-w-[1200px] items-center justify-between gap-3 overflow-hidden rounded-[4px] border border-transparent px-2 py-1.5;
   }
@@ -593,6 +652,18 @@
   to {
     transform: translateY(-5px);
     background: #8bc9f5;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position-x: -220%;
+  }
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
