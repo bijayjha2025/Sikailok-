@@ -11,10 +11,19 @@ function SkeletonCard({ className = '' }) {
   )
 }
 
+function LoadingStatus({ children }) {
+  return (
+   <p className="loading-skeleton-status" role="status">
+    <span aria-hidden="true" className="loading-spinner" />
+    {children}
+   </p>
+  )
+}
+
 function CampusSkeleton() {
   return (
    <div className="campus-skeleton" aria-busy="true">
-    <p className="sr-only" role="status">Opening the academy campus…</p>
+    <LoadingStatus>Preparing the campus map…</LoadingStatus>
     <div className="campus-skeleton-stage" aria-hidden="true">
      <span className="campus-skeleton-building campus-skeleton-library" />
      <span className="campus-skeleton-building campus-skeleton-school" />
@@ -56,7 +65,7 @@ function PageSkeleton({ path = '/' }) {
 
   return (
    <main className="pixel-page" aria-busy="true">
-    <p className="sr-only" role="status">Loading {label}…</p>
+    <LoadingStatus>Preparing {label}…</LoadingStatus>
     <header className="campus-page-header" aria-hidden="true">
      <div className="campus-page-branding">
       <SkeletonBar width="2.25rem" height="2.25rem" />

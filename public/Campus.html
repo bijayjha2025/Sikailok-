@@ -74,16 +74,20 @@ canvas{
 #info b{font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.02em}
 #info br{display:none}
 #travel-status{
-  position:absolute;z-index:3;top:10px;left:50%;display:flex;align-items:center;gap:9px;
-  max-width:calc(100% - 20px);padding:8px 12px;transform:translateX(-50%);
-  border:2px solid #1c2b4a;background:#fff8df;color:#1c2b4a;
-  box-shadow:3px 3px 0 rgba(28,43,74,.28);
-  font:800 12px/1.3 ui-monospace,monospace;letter-spacing:.015em;
-  opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease
+  position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;
+  background:rgba(28,43,74,.42);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .55s ease,visibility .55s ease
 }
-#travel-status[data-visible="true"]{opacity:1;transform:translate(-50%,0)}
-#travel-status:before{
-  content:"";flex:0 0 9px;width:9px;height:9px;border:2px solid #1c2b4a;
+#travel-status[data-visible="true"]{opacity:1;visibility:visible}
+.travel-status-label{
+  display:flex;align-items:center;gap:12px;max-width:100%;padding:16px 22px;
+  border:3px solid #1c2b4a;background:#fff8df;color:#1c2b4a;
+  box-shadow:6px 6px 0 rgba(28,43,74,.42);
+  font:900 clamp(16px,3.8vw,25px)/1.25 ui-monospace,monospace;letter-spacing:.015em;
+  text-align:center
+}
+.travel-status-label:before{
+  content:"";flex:0 0 12px;width:12px;height:12px;border:2px solid #1c2b4a;
   background:#ffd23f;animation:travel-pulse .8s steps(2,end) infinite
 }
 #info[data-state="travelling"]::before{
@@ -129,7 +133,7 @@ canvas{
 @media(prefers-reduced-motion:reduce){
   .row button{transition:none}
   #travel-status{transition:none}
-  #travel-status:before,.row button[data-travelling="true"]::after{animation:none}
+  .travel-status-label:before,.row button[data-travelling="true"]::after{animation:none}
 }
 html[data-mode="backdrop"],html[data-mode="backdrop"] body{width:100%;height:100%;overflow:hidden;background:transparent}
 html[data-mode="embedded"],html[data-mode="embedded"] body{overflow:hidden}
@@ -355,7 +359,10 @@ function openLocation(h){
  if(path)window.parent.postMessage({type:'campus-navigation',path},window.location.origin);
 }
 function setTravelStatus(message){
- travelStatus.textContent=message;
+ const label=document.createElement('span');
+ label.className='travel-status-label';
+ label.textContent=message;
+ travelStatus.replaceChildren(label);
  travelStatus.dataset.visible='true';
 }
 function setInfo(title,description,state='idle'){

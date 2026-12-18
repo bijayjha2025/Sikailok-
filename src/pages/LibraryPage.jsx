@@ -12,6 +12,8 @@ const subjects = [
   { id: 'iot-and-robotics', title: 'IOT & Robotics' },
   { id: 'telecommunication-and-networking', title: 'Computer Network' },
   { id: 'multimedia-components', title: 'Multimedia' },
+  { id: 'artificial-intelligence', title: 'Artificial Intelligence' },
+  { id: 'block-programming', title: 'Block Programming' },
 ]
 
 const markdownNotes = import.meta.glob('../content/**/*.md', {
