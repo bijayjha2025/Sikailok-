@@ -58,7 +58,7 @@ function CampusScreen({ campusFrameRef, onNavigate }) {
 
   return (
    <div className="campus-home min-h-screen">
-    <motion.main key="campus" className="relative p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.36, ease: [0.2, 0.72, 0.2, 1] }}>
+    <motion.main key="campus" className="relative p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55, ease: [0.2, 0.72, 0.2, 1] }}>
      <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html?theme=light&embed=1" onLoad={() => setLoaded(true)} style={{ height: '1px' }} className="block w-full border-0" />
      {!loaded && <div className="campus-loading-overlay"><PageSkeleton path="/" /></div>}
     </motion.main>
@@ -72,6 +72,10 @@ function App() {
   const [path, setPath] = useState(() => window.location.pathname)
   const campusFrameRef = useRef(null)
   const navigate = (nextPath) => {
+    if (window.location.pathname === nextPath) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
     window.history.pushState({}, '', nextPath)
     setPath(window.location.pathname)
   }
@@ -103,7 +107,7 @@ function App() {
   }, [])
 
   const libraryRoute = path.match(
-    /^\/library\/(html|css|python|dbms|iot-and-robotics|telecommunication-and-networking|multimedia-components)(?:\/(chapter\d+)\/([a-z0-9-]+)|\/([a-z0-9-]+))?\/?$/,
+    /^\/library\/(html|css|python|dbms|iot-and-robotics|telecommunication-and-networking|multimedia-components|artificial-intelligence|block-programming)(?:\/(chapter\d+)\/([a-z0-9-]+)|\/([a-z0-9-]+))?\/?$/,
   )
   const practiceRoute = path === '/practice'
   const Page = routes[path] || (libraryRoute ? Library : practiceRoute ? ExaminationHall : null)
@@ -113,7 +117,7 @@ function App() {
     <ToastProvider>
      <AnimatePresence mode="wait">
       {Page ? (
-       <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
+       <motion.div key={path} className="page-transition min-h-screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55, ease: 'easeOut' }}>
         <Suspense fallback={<PageSkeleton path={path} />}>
         <Page
          onBack={practiceRoute

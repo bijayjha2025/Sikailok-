@@ -265,10 +265,15 @@
   }
 
   .loading-skeleton {
-    @apply block max-w-full border border-[#1c2b4a]/10 bg-[#cbd9e8];
-    background-image: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .58) 45%, transparent 65%);
+    @apply block max-w-full border border-[#1c2b4a]/25 bg-[#afc2d8];
+    background-image: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .88) 45%, transparent 65%);
     background-size: 220% 100%;
-    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+    animation: skeleton-shimmer 1.25s ease-in-out infinite;
+  }
+
+  .loading-skeleton-status {
+    @apply mx-auto mb-3 flex w-fit max-w-full items-center gap-2 border-2 border-[#1c2b4a] bg-[#ffd23f] px-4 py-2 text-sm font-extrabold text-[#1c2b4a];
+    box-shadow: 3px 3px 0 rgba(28, 43, 74, .28);
   }
 
   .loading-spinner {
@@ -277,7 +282,8 @@
   }
 
   .loading-skeleton-card {
-    @apply grid gap-3 border-2 border-[#1c2b4a]/20 bg-white/70 p-3;
+    @apply grid gap-3 border-2 border-[#1c2b4a]/35 bg-white/85 p-3;
+    box-shadow: 3px 3px 0 rgba(28, 43, 74, .12);
   }
 
   .campus-page-header {
