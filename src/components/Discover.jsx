@@ -36,10 +36,26 @@ const tilts = [
   "sm:-rotate-[0.5deg]",
 ];
 
-function Pass({ step, index }) {
+function Pass({ step, index, onNavigate }) {
   return (
    <li className={`group relative flex border-2 border-[#1c2b4a] bg-[#f4edda] shadow-[6px_6px_0_#1c2b4a] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:rotate-0 hover:shadow-[10px_10px_0_#1c2b4a] focus-within:-translate-y-1.5 focus-within:rotate-0 focus-within:shadow-[10px_10px_0_#1c2b4a] ${tilts[index]}`}>
-    <a href={step.href} className="flex min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c2b4a]" >
+    <a
+     href={step.href}
+     onClick={(event) => {
+      if (
+        !onNavigate ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return
+      event.preventDefault()
+      onNavigate(step.href)
+     }}
+     className="flex min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c2b4a]"
+    >
      
      <div className={`flex w-[72px] shrink-0 items-center justify-center border-r-2 border-dashed border-[#1c2b4a] sm:w-[84px] ${stubStyles[index]}`}>
       <span className="[writing-mode:vertical-rl] rotate-180 text-[38px] font-black leading-none tracking-tight sm:text-[42px]">{step.title}</span>
@@ -65,7 +81,7 @@ function Pass({ step, index }) {
   );
 }
 
-export default function DiscoverSikailok() {
+export default function DiscoverSikailok({ onNavigate }) {
   return (
    <section id="discover" aria-labelledby="discover-heading" className="px-4 pb-16 pt-5 text-[#1c2b4a] sm:px-6 lg:px-8 lg:pb-24">
     <div className="mx-auto max-w-6xl border-t-2 border-dashed border-[#1c2b4a]/25 pt-10">
@@ -82,7 +98,7 @@ export default function DiscoverSikailok() {
 
      <ol className="m-0 grid list-none gap-8 p-0 pb-2 pr-1.5 md:grid-cols-3 md:gap-7 lg:gap-9">
       {learningSteps.map((step, i) => (
-       <Pass key={step.number} step={step} index={i} />
+      <Pass key={step.number} step={step} index={i} onNavigate={onNavigate} />
        ))}
      </ol>
     </div>
