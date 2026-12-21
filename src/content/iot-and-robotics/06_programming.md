@@ -3,27 +3,24 @@ Robots are machines that perform different tasks by following instructions. But 
 
 They follow instructions given to them through *programming*.
 
-Let's understand how programming works and how it helps robots perform different tasks.
 
-## What Is Programming?
+## Programming
 Have you ever followed instructions to complete a task, such as assembling a toy or playing a game?
 
 A computer or robot also needs instructions to know what to do.
 
-*Programming is the process of writing instructions that tell a computer or electronic device what to do and how to do it.* These instructions are written using special languages called *programming languages*.
+Programming is the process of writing instructions that tell a computer or electronic device what to do and how to do it. These instructions are written using special languages called *programming languages*.
 
-In robotics, programming helps us tell robots how to move, use their sensors, respond to their surroundings, and perform different tasks.
+In robotics, programming helps us tell robots how to move, use their sensors, respond to their surroundings, and perform different tasks. Robots follow instructions written in programming languages or created using visual programming tools.
 
-Robots follow instructions written in programming languages or created using visual programming tools.
-
-## What Is an Algorithm?
+## Algorithm
 Before writing a program, we need to understand what steps are required to complete a task.
 
 For example, imagine you want a robot to move forward. What should it do first? What should happen next?
 
 The steps needed to complete this task are called an algorithm.
 
-*An algorithm is a step-by-step set of instructions used to solve a problem or complete a task.*
+An algorithm is a step-by-step set of instructions used to solve a problem or complete a task.
 
 Let's understand this with an example.
 *Example: Algorithm for Making a Robot Move Forward*
@@ -37,14 +34,14 @@ Let's understand this with an example.
 
 An algorithm helps us plan what a robot should do before writing the actual program.
 
-## What Is a Flowchart?
+## Flowchart
 We have learned that an algorithm explains the steps needed to complete a task.
 
 But what if we want to show those steps using a diagram instead of writing them in sentences?
 
 This is where a flowchart becomes useful.
 
-*A flowchart is a diagram that shows the steps and decisions involved in completing a task or solving a problem.*
+A flowchart is a diagram that shows the steps and decisions involved in completing a task or solving a problem.
 
 It uses different shapes and arrows to show how a process works and in which direction it moves.
 
