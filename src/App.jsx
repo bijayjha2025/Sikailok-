@@ -62,7 +62,7 @@ function CampusScreen({ campusFrameRef, onNavigate }) {
      <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html?theme=light&embed=1" onLoad={() => setLoaded(true)} style={{ height: '1px' }} className="block w-full border-0" />
      {!loaded && <div className="campus-loading-overlay"><PageSkeleton path="/" /></div>}
     </motion.main>
-    <DiscoverSikailok />
+    <DiscoverSikailok onNavigate={onNavigate} />
     <SikailokFooter onNavigate={onNavigate} />
    </div>
   )
