@@ -46,7 +46,7 @@ function QuestionPanel({ question, position, total, solved, onToggleSolved, onSo
      {showSolution && (
       <motion.div
        key="example-solution"
-       className="grid gap-2 overflow-hidden"
+       className="grid min-w-0 gap-2 overflow-hidden"
        initial={{ opacity: 0, height: 0 }}
        animate={{ opacity: 1, height: 'auto' }}
        exit={{ opacity: 0, height: 0 }}

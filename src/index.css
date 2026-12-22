@@ -277,7 +277,7 @@
   }
 
   .loading-spinner {
-    @apply inline-block size-3.5 align-[-2px] border-2 border-current border-r-transparent;
+    @apply inline-block size-3.5 shrink-0 align-[-2px] border-2 border-current border-r-transparent;
     animation: loading-spin .8s linear infinite;
   }
 
@@ -291,7 +291,7 @@
   }
 
   .campus-page-branding {
-    @apply flex items-center gap-2;
+    @apply flex min-w-0 items-center gap-2;
   }
 
   .campus-page-brand {

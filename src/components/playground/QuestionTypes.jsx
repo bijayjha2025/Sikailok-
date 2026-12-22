@@ -54,7 +54,7 @@ function SpotbugQuestion({ question, answer, onChange, disabled }) {
    onClick={() => onChange(line.id)}
   >
    <span className="text-right text-slate-500">{index + 1}</span>
-   <span className="whitespace-pre-wrap">{line.text}</span>
+   <span className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">{line.text}</span>
   </motion.button>
   ))}
  </div>

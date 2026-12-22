@@ -173,7 +173,7 @@ function ExaminationHall({
       ) : (
       <motion.div
        key={`exam-workspace-${selectedLanguage}`}
-       className="grid gap-4"
+       className="grid min-w-0 gap-4"
        initial={{ opacity: 0, y: 10 }}
        animate={{ opacity: 1, y: 0 }}
        exit={{ opacity: 0, y: -8 }}
@@ -218,7 +218,7 @@ function ExaminationHall({
        {selectedQuestions.length === 0 && (
         <FirstTaskCard title="No questions yet" instruction={practiceMode ? 'No practice questions are linked to this chapter yet.' : 'No questions are available in this language yet.'} /> )}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(270px,0.8fr)_minmax(0,1.5fr)] lg:gap-5">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(270px,0.8fr)_minmax(0,1.5fr)] lg:gap-5">
        <details ref={questionChooserRef} className="pixel-disclosure lg:self-start">
         <summary>
          Browse questions ({filters.filteredQuestions.length}
@@ -242,6 +242,7 @@ function ExaminationHall({
        <AnimatePresence mode="wait" initial={false}>
         <motion.div
          key={question.id}
+         className="min-w-0"
          initial={{ opacity: 0, x: 14 }}
          animate={{ opacity: 1, x: 0 }}
          exit={{ opacity: 0, x: -10 }}

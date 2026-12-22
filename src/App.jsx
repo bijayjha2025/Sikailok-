@@ -4,6 +4,7 @@ import PageSkeleton from './components/PageSkeleton.jsx'
 import DiscoverSikailok from './components/Discover.jsx'
 import SikailokFooter from './components/Footer.jsx'
 import { ContactPage, CopyrightPage, PrivacyPage } from './components/SitePages.jsx'
+import { ErrorBoundary, ErrorPage } from './components/ErrorPage.jsx'
 import ToastProvider from './components/ToastProvider.jsx'
 import './index.css'
 
@@ -58,7 +59,7 @@ function CampusScreen({ campusFrameRef, onNavigate }) {
 
   return (
    <div className="campus-home min-h-screen">
-    <motion.main key="campus" className="relative p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55, ease: [0.2, 0.72, 0.2, 1] }}>
+    <motion.main key="campus" className="relative p-0 sm:p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.55, ease: [0.2, 0.72, 0.2, 1] }}>
      <iframe ref={campusFrameRef} title="Sikailok Academy campus" src="/Campus.html?theme=light&embed=1" onLoad={() => setLoaded(true)} style={{ height: '1px' }} className="block w-full border-0" />
      {!loaded && <div className="campus-loading-overlay"><PageSkeleton path="/" /></div>}
     </motion.main>
@@ -106,6 +107,7 @@ function App() {
     }
   }, [])
 
+  const isHomeRoute = path === '/' || path === '/index.html'
   const libraryRoute = path.match(
     /^\/library\/(html|css|python|dbms|iot-and-robotics|telecommunication-and-networking|multimedia-components|artificial-intelligence|block-programming)(?:\/(chapter\d+)\/([a-z0-9-]+)|\/([a-z0-9-]+))?\/?$/,
   )
@@ -114,6 +116,7 @@ function App() {
   const practiceParams = practiceRoute ? new URLSearchParams(window.location.search) : null
   return (
    <MotionConfig reducedMotion="user">
+    <ErrorBoundary>
     <ToastProvider>
      <AnimatePresence mode="wait">
       {Page ? (
@@ -138,11 +141,16 @@ function App() {
          practiceTitle={practiceParams?.get('title') ?? null} />
          </Suspense>
         </motion.div>
-        ) : (
+        ) : isHomeRoute ? (
         <CampusScreen campusFrameRef={campusFrameRef} onNavigate={navigate} />
+        ) : (
+        <motion.div key={`not-found-${path}`} className="page-transition min-h-screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
+          <ErrorPage path={path} onNavigate={navigate} onBack={() => navigate('/')} />
+        </motion.div>
          )}
       </AnimatePresence>
     </ToastProvider>
+    </ErrorBoundary>
    </MotionConfig>
   )
 }

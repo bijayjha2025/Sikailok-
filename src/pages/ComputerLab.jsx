@@ -266,7 +266,7 @@ function ComputerLab({ onBack }) {
      ) : (
       <motion.section
        key={bench}
-       className="grid gap-4"
+       className="grid min-w-0 gap-4"
        role="tabpanel"
        aria-label={benchInfo[bench].title}
        initial={{ opacity: 0, y: 10 }}
@@ -303,7 +303,7 @@ function ComputerLab({ onBack }) {
        <AnimatePresence mode="wait" initial={false}>
        <motion.div
         key={question.id}
-        className="grid gap-3 rounded border-2 border-[#1c2b4a] bg-white p-3.5 sm:p-4"
+        className="grid min-w-0 gap-3 rounded border-2 border-[#1c2b4a] bg-white p-3.5 sm:p-4"
         initial={{ opacity: 0, x: 14 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -10 }}
@@ -321,7 +321,7 @@ function ComputerLab({ onBack }) {
        {bench === 'fix' ? (
 
         <>
-        <div className="grid gap-1 rounded bg-[#1c2b4a] p-2.5 sm:p-3" role="group" aria-label="Select the faulty code line">
+        <div className="grid min-w-0 gap-1 rounded bg-[#1c2b4a] p-2.5 sm:p-3" role="group" aria-label="Select the faulty code line">
          {question.code.map((line, index) => (
          <button key={`${question.id}-line-${index}`} className={`grid grid-cols-[1.75rem_1fr] gap-2.5 rounded px-2 py-1 text-left font-mono text-sm text-white transition-colors ${selectedLine === index ? 'bg-[#52627d] ring-1 ring-[#ffd23f]' : 'hover:bg-[#344563]'}`} type="button" aria-pressed={selectedLine === index}
          
@@ -361,7 +361,7 @@ function ComputerLab({ onBack }) {
          </motion.p>
         ) : null}
         {solutionShown || isCompleted ? (
-         <motion.div key="fix-sol" className="grid gap-2 overflow-hidden rounded border border-emerald-700 bg-emerald-50 p-3" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22 }}>
+         <motion.div key="fix-sol" className="grid min-w-0 gap-2 overflow-hidden rounded border border-emerald-700 bg-emerald-50 p-3" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22 }}>
           <strong>Corrected program</strong>
           <pre className="m-0 overflow-x-auto font-mono text-sm">{solvedCode.join('\n')}</pre>
           <p className="m-0 text-sm">{question.explanation}</p>
@@ -397,7 +397,7 @@ function ComputerLab({ onBack }) {
           </motion.p>
          ) : null}
          {solutionShown ? (
-          <motion.div key="dry-sol" className="grid gap-2 overflow-hidden rounded border border-emerald-700 bg-emerald-50 p-3" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22 }}>
+          <motion.div key="dry-sol" className="grid min-w-0 gap-2 overflow-hidden rounded border border-emerald-700 bg-emerald-50 p-3" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22 }}>
            <strong>Expected output</strong>
            <pre className="m-0 overflow-x-auto font-mono text-sm">{question.expected}</pre>
            <p className="m-0 text-sm">{question.explanation}</p>
@@ -451,7 +451,7 @@ function ComputerLab({ onBack }) {
            </motion.p>
           ) : null}
           {solutionShown ? (
-           <motion.div key="proj-sol" className="grid gap-2 overflow-hidden rounded border border-emerald-700 bg-emerald-50 p-3" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22 }}>
+           <motion.div key="proj-sol" className="grid min-w-0 gap-2 overflow-hidden rounded border border-emerald-700 bg-emerald-50 p-3" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22 }}>
              <strong>{bench === 'exam' ? 'Example answer' : 'One possible solution'}</strong>
             <pre className="m-0 overflow-x-auto font-mono text-sm">{question.solution}</pre>
            </motion.div>

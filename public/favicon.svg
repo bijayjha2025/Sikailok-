@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sikailok Academy">
+  <rect x="8" y="8" width="52" height="52" fill="#1c2b4a" />
+  <rect x="4" y="4" width="52" height="52" fill="#1c2b4a" />
+  <rect x="8" y="8" width="44" height="44" fill="#ffd23f" />
+  <path
+    d="M20 14H40L44 18V22H37V20H23V27H40L44 31V42L40 46H20L16 42V38H23V40H37V33H20L16 29V18Z"
+    fill="#1c2b4a"
+  />
+</svg>

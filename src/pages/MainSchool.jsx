@@ -196,8 +196,8 @@ function MainSchool({ onBack, onNavigate }) {
       <details className="pixel-disclosure">
        <summary>Optional profile details</summary>
        <div className="mt-3 grid gap-4">
-        <div className="flex items-center gap-4 border-b border-[#d7deea] pb-4">
-         <div className="grid size-[72px] flex-none place-items-center overflow-hidden rounded-[3px] border-2 border-[#1c2b4a] bg-[#ffd23f] text-xl font-extrabold" aria-label="Profile photo preview">
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#d7deea] pb-4 sm:gap-4">
+         <div className="grid size-16 flex-none place-items-center overflow-hidden rounded-[3px] border-2 border-[#1c2b4a] bg-[#ffd23f] text-xl font-extrabold sm:size-[72px]" aria-label="Profile photo preview">
           {photoUrl ? (
            <img className="size-full object-cover" src={photoUrl} alt="Selected profile" />
           ) : (

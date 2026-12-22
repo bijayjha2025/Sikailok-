@@ -104,13 +104,13 @@ function LegalPage({ title, intro, sections, onNavigate }) {
           <h2 id={`${s.id}-title`} className="m-0 mb-4 text-2xl font-black leading-tight tracking-tight sm:text-[28px]">{s.title}</h2>
           
           {s.body.map((text) => (
-           <p key={text} className="m-0 mb-4 text-[17px] leading-8 text-[#1c2b4a]/80">{text}</p>
+           <p key={text} className="m-0 mb-4 text-[17px] leading-8 text-[#1c2b4a]/80 [overflow-wrap:anywhere]">{text}</p>
            ))}
           
           {s.list && (
            <ul className="m-0 mb-4 list-none space-y-3 p-0">
             {s.list.map((item) => (
-             <li key={item} className="flex gap-3 text-[17px] leading-8 text-[#1c2b4a]/80">
+             <li key={item} className="flex gap-3 text-[17px] leading-8 text-[#1c2b4a]/80 [overflow-wrap:anywhere]">
               <span aria-hidden="true" className="mt-[13px] size-2.5 shrink-0 border-2 border-[#1c2b4a] bg-[#ffd23f]" />
               <span>{item}</span>
              </li>

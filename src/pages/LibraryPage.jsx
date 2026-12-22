@@ -109,7 +109,7 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
           ) : currentLesson ? (
             <motion.div
               key={`library-lesson-${currentLesson.id}`}
-              className="grid gap-5"
+              className="grid min-w-0 gap-5"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}

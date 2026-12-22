@@ -25,7 +25,7 @@ function AchievementToast({ award, onDismiss }) {
       exit={{ opacity: 0, y: 14, scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 380, damping: 28 }}
      >
-      {(() => { const Icon = award.icon; return <span className="flex text-4xl" aria-hidden="true"><Icon size={40} strokeWidth={2} /></span> })()}
+      {(() => { const Icon = award.icon; return <span className="flex shrink-0 text-4xl" aria-hidden="true"><Icon size={40} strokeWidth={2} /></span> })()}
       <div className="min-w-0 flex-1 grid gap-0.5">
        <p className="pixel-kicker m-0">{award.kind ? 'Trophy unlocked!' : 'Achievement unlocked!'}</p>
        <p className="m-0 font-extrabold">{award.title}</p>
