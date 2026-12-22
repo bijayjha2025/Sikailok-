@@ -241,7 +241,7 @@ function Playground({ onBack }) {
      {showSession ? (
       <motion.section
        key="game-session"
-       className="grid gap-4"
+       className="grid min-w-0 gap-4"
        aria-label="Game session"
        initial={{ opacity: 0, y: 12 }}
        animate={{ opacity: 1, y: 0 }}
@@ -277,7 +277,7 @@ function Playground({ onBack }) {
         <AnimatePresence mode="wait" initial={false}>
         <motion.div
          key={currentQuestion.id}
-         className="grid gap-3"
+         className="grid min-w-0 gap-3"
          initial={{ opacity: 0, x: 14 }}
          animate={{ opacity: 1, x: 0 }}
          exit={{ opacity: 0, x: -10 }}
@@ -351,7 +351,7 @@ function Playground({ onBack }) {
        ) : session?.isComplete ? (
        <motion.section
         key="game-results"
-        className="grid gap-4"
+        className="grid min-w-0 gap-4"
         aria-label="Game results"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -401,7 +401,7 @@ function Playground({ onBack }) {
          ) : (
          <motion.section
           key="game-setup"
-          className="grid gap-4"
+          className="grid min-w-0 gap-4"
           aria-label="Choose a practice game"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

@@ -129,11 +129,17 @@ canvas{
   to{transform:perspective(28px) rotateX(360deg) rotateY(360deg) rotateZ(360deg)}
 }
 @media(max-width:600px){
-  main{padding:10px}
+  main{padding:12px 16px}
   .control-panel{padding:9px;margin-top:12px}
+  #info{flex-direction:column;align-items:flex-start;gap:3px;min-height:0;padding:9px 10px;font-size:13px;line-height:1.4}
+  #info[data-state="travelling"]{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .travel-status-label{padding:10px 14px;gap:9px;font-size:clamp(13px,4vw,18px);box-shadow:4px 4px 0 rgba(28,43,74,.42)}
   .row{gap:7px}
   .row button{flex:1 1 calc(50% - 7px);min-height:42px;padding:8px 7px}
   .row button:last-child{margin-left:0}
+}
+@media(hover:none){
+  #tip{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
   .row button{transition:none}

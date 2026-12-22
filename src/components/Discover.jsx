@@ -57,17 +57,17 @@ function Pass({ step, index, onNavigate }) {
      className="flex min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c2b4a]"
     >
      
-     <div className={`flex w-[72px] shrink-0 items-center justify-center border-r-2 border-dashed border-[#1c2b4a] sm:w-[84px] ${stubStyles[index]}`}>
-      <span className="[writing-mode:vertical-rl] rotate-180 text-[38px] font-black leading-none tracking-tight sm:text-[42px]">{step.title}</span>
+     <div className={`flex w-[60px] shrink-0 items-center justify-center border-r-2 border-dashed border-[#1c2b4a] sm:w-[80px] lg:w-[68px] xl:w-[84px] ${stubStyles[index]}`}>
+      <span className="[writing-mode:vertical-rl] rotate-180 text-[32px] font-black leading-none tracking-tight sm:text-[40px] lg:text-[34px] xl:text-[42px]">{step.title}</span>
      </div>
 
-     <div className="flex min-h-[270px] flex-1 flex-col p-5 sm:min-h-[300px] sm:p-6">
+     <div className="flex min-h-[210px] min-w-0 flex-1 flex-col p-4 sm:min-h-[240px] sm:p-6 lg:min-h-[300px] lg:p-5 xl:p-6">
       <div className="mb-auto flex items-start justify-between gap-4">
        <p className="m-0 text-sm font-bold tabular-nums text-[#52617d]">Step {step.number}</p>
         <span aria-hidden="true" className="size-3 border-2 border-[#1c2b4a] bg-[#ffd23f] transition-transform duration-300 group-hover:rotate-45" />
       </div>
 
-      <h3 className="m-0 mb-3 mt-8 text-[28px] font-black leading-[1.05] tracking-tight">{step.subtitle}</h3>
+      <h3 className="m-0 mb-3 mt-6 text-[22px] font-black leading-[1.08] tracking-tight sm:mt-8 sm:text-[26px] lg:text-[23px] xl:text-[28px]">{step.subtitle}</h3>
       <p className="m-0 mb-6 text-[15px] leading-6 text-[#52617d]">{step.description}</p>
 
       <div role="img" aria-label={`Step ${index + 1} of ${learningSteps.length}`} className="flex gap-1.5" >
@@ -96,7 +96,7 @@ export default function DiscoverSikailok({ onNavigate }) {
       </div>
      </div>
 
-     <ol className="m-0 grid list-none gap-8 p-0 pb-2 pr-1.5 md:grid-cols-3 md:gap-7 lg:gap-9">
+     <ol className="m-0 grid list-none gap-6 p-0 pb-2 pr-1.5 sm:gap-8 lg:grid-cols-3 lg:gap-7 xl:gap-9">
       {learningSteps.map((step, i) => (
       <Pass key={step.number} step={step} index={i} onNavigate={onNavigate} />
        ))}

@@ -493,7 +493,7 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
                 transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex gap-2" role="group" aria-label="Badge category">
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Badge category">
                     <button
                       type="button"
                       className={badgeGroup === 'campus' ? 'game-button-primary' : 'game-button'}
@@ -513,7 +513,7 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
                   </div>
 
                   {badgeGroup === 'campus' && (
-                    <div className="flex gap-1.5" role="group" aria-label="Filter campus badges">
+                    <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter campus badges">
                       {[
                         { id: 'all', label: 'All' },
                         { id: 'earned', label: 'Earned' },

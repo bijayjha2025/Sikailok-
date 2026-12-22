@@ -9,7 +9,7 @@ function PlayerBanner({ rank, totals, streak, trophies }) {
   <section className="pixel-quest my-0 grid gap-3" aria-label="Your rank">
    <div className="flex flex-wrap items-center gap-4">
     {(() => { const Icon = rank.current.icon; return <span className="flex text-5xl" aria-hidden="true"><Icon size={48} strokeWidth={2} /></span> })()}
-    <div className="grid flex-1 gap-1">
+    <div className="grid min-w-0 flex-1 gap-1">
      <p className="pixel-kicker m-0">Current rank</p>
      <h2 className="m-0 text-2xl font-extrabold">{rank.current.title}</h2>
      <p className="m-0 text-sm font-semibold">{totals.solved} of {totals.total} questions solved ({totals.percent}%)</p>
@@ -25,7 +25,7 @@ function PlayerBanner({ rank, totals, streak, trophies }) {
    {rank.next ? (
     <div className="grid gap-1">
      <ProgressBar value={Math.round(rank.progress * 100)} max={100} label={`Progress to ${rank.next.title}`} />
-     <p className="m-0 flex items-center gap-1 text-xs font-semibold text-slate-700">
+     <p className="m-0 flex flex-wrap items-center gap-1 text-xs font-semibold text-slate-700">
       {rank.toNext} more {rank.toNext === 1 ? 'question' : 'questions'} to reach
       {(() => { const Icon = rank.next.icon; return <Icon size={14} aria-hidden="true" /> })()}
       {rank.next.title}

@@ -7,9 +7,7 @@ They follow instructions given to them through *programming*.
 ## Programming
 Have you ever followed instructions to complete a task, such as assembling a toy or playing a game?
 
-A computer or robot also needs instructions to know what to do.
-
-Programming is the process of writing instructions that tell a computer or electronic device what to do and how to do it. These instructions are written using special languages called *programming languages*.
+A computer or robot also needs instructions to know what to do. Programming is the process of writing instructions that tell a computer or electronic device what to do and how to do it. These instructions are written using special languages called *programming languages*.
 
 In robotics, programming helps us tell robots how to move, use their sensors, respond to their surroundings, and perform different tasks. Robots follow instructions written in programming languages or created using visual programming tools.
 
@@ -41,18 +39,16 @@ But what if we want to show those steps using a diagram instead of writing them 
 
 This is where a flowchart becomes useful.
 
-A flowchart is a diagram that shows the steps and decisions involved in completing a task or solving a problem.
-
-It uses different shapes and arrows to show how a process works and in which direction it moves.
+A flowchart is a diagram/pictorial representation that shows the steps and decisions involved in completing a task. It uses different shapes and arrows to show how a process works and in which direction it moves.
 
 *Some common flowchart symbols are:*
 | Symbol | Name | Purpose |
 |---|---|---|
-| Oval | Start/End | Shows where a process begins or ends. |
-| Rectangle | Process | Shows an action or instruction. |
-| Diamond | Decision | Shows a question with different possible answers. |
-| Arrow | Flow Line | Shows the direction of the process. |
-| Parallelogram | Input/Output | Shows information being received or displayed. |
+| Oval | Start/End | It shows where a process begins or ends. |
+| Rectangle | Process | It shows an action or instruction. |
+| Diamond | Decision | This symbol shows a question with different possible answers. |
+| Arrow | Flow Line | It shows the direction of the process. |
+| Parallelogram | Input/Output | It shows information being received or displayed. |
 
 *Example: Algorithm for an Obstacle-Avoiding Robot*
 Imagine a robot that moves forward but stops and turns whenever it detects an obstacle.
@@ -67,38 +63,25 @@ The process can be explained as follows:
 
 This process continues while the robot is operating.
 
-> **Remember:** An algorithm explains the steps using words, while a flowchart represents those steps using shapes and arrows.
 
 ## Programming Languages Used in Robotics
 Just as humans use different languages to communicate, computers and robots use programming languages to receive instructions.
 
 There are different programming languages and tools used in robotics. Some commonly used ones are:
 
-*1. Scratch*
-Scratch is a visual programming tool that allows users to create programs by joining different blocks together instead of writing code.
+*1. Scratch*: Scratch is a visual programming tool that allows users to create programs by joining different blocks together instead of writing code. It is especially useful for beginners who are learning programming for the first time.
 
-It is especially useful for beginners who are learning programming for the first time.
+*2. Arduino C/C++*: Arduino commonly uses C/C++ along with special libraries and functions to write programs for its boards. It is widely used to control components such as sensors, motors, LEDs, and buzzers.
 
-*2. Arduino C/C++*
-Arduino commonly uses C/C++ along with special libraries and functions to write programs for its boards. It is widely used to control components such as sensors, motors, LEDs, and buzzers.
+*3. Python*: Python is a popular programming language known for its simple and easy-to-read syntax. It is used in robotics, automation, artificial intelligence, data processing, and computer vision.
 
-*3. Python*
-Python is a popular programming language known for its simple and easy-to-read syntax.
-
-It is used in robotics, automation, artificial intelligence, data processing, and computer vision.
-
-*4. MicroPython*
-MicroPython is a smaller version of Python designed to run on microcontrollers.
-
-It allows us to write Python programs for small electronic boards such as ESP32 and other supported microcontrollers.
+*4. MicroPython*: MicroPython is a smaller version of Python designed to run on microcontrollers. It allows us to write Python programs for small electronic boards such as ESP32 and other supported microcontrollers.
 
 ## Basic Programming Concepts
-Before programming a robot, we need to understand a few basic programming concepts.
-
-Let's explore some of the most important ones.
+Before programming a robot, we need to understand a few basic programming concepts. Let's explore some of the most important ones.
 
 *A. Variables*
-Imagine you want to store the distance measured by a robot's sensor. Where would you keep that information?
+Imagine we want to store the distance measured by a robot's sensor. Where would we keep that information?
 
 In programming, we use something called a variable.
 
@@ -172,9 +155,7 @@ Functions help us organize programs and avoid repeating the same code.
 ## Open-Loop Control
 Imagine switching on a fan and letting it run for a fixed amount of time without checking whether the room has become cool.
 
-The fan simply follows the instruction given to it.
-
-This is similar to how open-loop control works.
+The fan simply follows the instruction given to it. This is similar to how open-loop control works.
 
 *Open-loop control is a method in which a system performs an action without checking the result or using feedback to adjust its operation.*
 
@@ -186,18 +167,12 @@ A robot is programmed to:
 2. Stop.
 3. Turn right.
 
-The robot follows these instructions without checking how far it has actually travelled.
-
-Even if the robot moves a shorter or longer distance than expected, it does not automatically correct its movement.
+The robot follows these instructions without checking how far it has actually travelled. Even if the robot moves a shorter or longer distance than expected, it does not automatically correct its movement.
 
 ## Closed-Loop Control
 Now imagine filling a water bottle using an automatic system.
 
-The system checks the water level and stops filling when the bottle becomes full.
-
-It does not simply run for a fixed amount of time. It checks the result and adjusts its action.
-
-This is similar to closed-loop control.
+The system checks the water level and stops filling when the bottle becomes full. It does not simply run for a fixed amount of time. It checks the result and adjusts its action. This is similar to closed-loop control.
 
 *Closed-loop control is a method in which a system uses feedback to check its actual result and adjust its operation to achieve the desired result.*
 
@@ -209,19 +184,12 @@ Imagine a robot that needs to travel a distance of 50 centimetres.
 4. The robot adjusts its movement if necessary.
 5. It stops when the target distance is reached.
 
-In this way, the robot uses feedback to control its movement more accurately.
-*Physical Analogy:*
-- *Open-Loop Control:* You turn on a water tap for ten seconds without checking how much water has entered a container.
-- *Closed-Loop Control:* You keep checking the water level and stop filling when the container reaches the required level.
-
-## What Is Feedback?
+## Feedback
 We have learned that closed-loop control uses feedback to adjust a system's operation.
 
 But what exactly is feedback?
 
-*Feedback is information about the result of an action that is sent back to the system so it can check its performance and make adjustments when needed.*
-
-In robotics, feedback helps robots understand whether they are performing a task correctly.
+*Feedback is information about the result of an action that is sent back to the system so it can check its performance and make adjustments when needed.* In robotics, feedback helps robots understand whether they are performing a task correctly.
 
 *Example:*
 Imagine a robot that needs to move at a particular speed.
@@ -230,9 +198,7 @@ Imagine a robot that needs to move at a particular speed.
 - If the robot is moving too slowly, the controller can increase the motor power.
 - If the robot is moving too fast, the controller can reduce the motor power.
 
-This information helps the robot maintain its required speed.
-
-Feedback makes robots more accurate and helps them respond to changes in their surroundings.
+This information helps the robot maintain its required speed. Feedback makes robots more accurate and helps them respond to changes in their surroundings.
 
 ## Autonomous vs Remote-Controlled Robots
 We know that robots can perform tasks automatically or with human control.
@@ -240,16 +206,12 @@ We know that robots can perform tasks automatically or with human control.
 Based on how they are controlled, let's understand two common types of robots.
 
 *A. Autonomous Robots*
-An autonomous robot is a robot that can perform tasks and make certain decisions using its programming and available information without needing continuous human control.
-
-It can use sensors to understand its surroundings and respond accordingly.
+An autonomous robot is a robot that can perform tasks and make certain decisions using its programming and available information without needing continuous human control. It can use sensors to understand its surroundings and respond accordingly.
 
 *Example:* A robotic vacuum cleaner can move around a room, detect obstacles, and clean the floor without someone controlling every movement.
 
 *B. Remote-Controlled Robots*
-A remote-controlled robot is a robot that is operated by a human using a controller or another communication device.
-
-The robot performs actions based on the instructions received from the human operator.
+A remote-controlled robot is a robot that is operated by a human using a controller or another communication device. The robot performs actions based on the instructions received from the human operator.
 
 *Example:* A small robot controlled using a wireless remote can move forward, backward, left, and right when the operator presses the corresponding buttons.
 

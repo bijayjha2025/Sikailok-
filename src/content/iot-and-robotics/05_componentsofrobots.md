@@ -4,9 +4,7 @@ Have you ever wondered what is inside a robot that makes it move, sense things, 
 
 Just like a human body has different parts that work together, a robot also has different components that help it function.
 
-*A robot is made up of several components, and each component has a specific job. Together, they help the robot perform its tasks.*
-
-Let's understand these components one by one.
+*A robot is made up of several components, and each component has a specific job. Together, they help the robot perform its tasks.* Let's understand these components one by one.
 
 ## a. Structure or Frame
 Every robot needs a body that holds all its parts together. This body is called its *frame*. *The frame is the physical structure of a robot that holds and supports its different components.* It gives the robot its shape and provides space to attach components such as motors, sensors, and controllers.
@@ -37,9 +35,7 @@ Just like humans use their eyes, ears, and skin to understand their surroundings
 > *Physical Analogy:* Sensors are like the eyes, ears, and skin of a human body. They help a robot collect information about its surroundings.
 
 ## c. Controller
-A robot needs something to process the information collected by its sensors and decide what to do next. This is the job of the *controller*.
-
-*A controller is the main controlling unit of a robot. It receives information from sensors, processes it, and sends instructions to other components to perform different tasks.* It helps all the components of a robot work together.
+A robot needs something to process the information collected by its sensors and decide what to do next. This is the job of the *controller*. *A controller is the main controlling unit of a robot. It receives information from sensors, processes it, and sends instructions to other components to perform different tasks.* It helps all the components of a robot work together.
 
 *Some examples of controllers are:*
 - Arduino
@@ -56,9 +52,7 @@ But how does a robot actually move or perform a physical task?
 
 This is where actuators come in!
 
-*Actuators are components that convert energy into physical movement or action based on instructions from the controller.*
-
-They help robots move their wheels, rotate their arms, open their grippers, and perform other physical tasks.
+*Actuators are components that convert energy into physical movement or action based on instructions from the controller.* They help robots move their wheels, rotate their arms, open their grippers, and perform other physical tasks.
 
 *Some common examples of actuators are:*
 - *DC Motors:* Produce continuous rotational movement.
@@ -70,9 +64,7 @@ They help robots move their wheels, rotate their arms, open their grippers, and 
 ## e. Power Supply
 Just like humans need food for energy, robots need a source of energy to operate.
 
-*A power supply provides the energy required by a robot to run its controller, sensors, motors, and other components.*
-
-Without a power source, most robots cannot perform their tasks.
+*A power supply provides the energy required by a robot to run its controller, sensors, motors, and other components.* Without a power source, most robots cannot perform their tasks.
 
 *Some common power sources used in robots are:*
 - *Batteries:* Supply electrical energy to small robots.
@@ -130,5 +122,3 @@ Here is how its components work together:
 7. *Mechanical Parts:* The wheels, axles, and other parts help the robot move.
 
 In this way, every component performs its own job, but all of them work together to make the robot function properly.
-
-*A robot becomes useful when all its components work together to perform a task!*

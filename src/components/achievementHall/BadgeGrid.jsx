@@ -21,7 +21,7 @@ function BadgeGrid({ badges, unlockedAt }) {
    <section className="grid gap-3" aria-label="Achievements">
     <div className="flex flex-wrap items-center justify-between gap-3">
      <h2 className="m-0 text-xl font-extrabold">Achievements ({earnedCount} / {badges.length})</h2>
-     <div className="flex gap-2" role="group" aria-label="Filter achievements">
+     <div className="flex flex-wrap gap-2" role="group" aria-label="Filter achievements">
      
      {FILTERS.map((item) => (
      <button  key={item.id} type="button" className={filter === item.id ? 'game-button-primary' : 'game-button'} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>
@@ -46,10 +46,10 @@ function BadgeGrid({ badges, unlockedAt }) {
       className={`grid content-start gap-2 border-2 p-3 ${badge.earned ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-slate-100'}`}
      >
      <div className="flex items-center gap-3">
-     <span className={`text-3xl ${badge.earned ? '' : 'opacity-40 grayscale'}`} aria-hidden="true">
+     <span className={`shrink-0 text-3xl ${badge.earned ? '' : 'opacity-40 grayscale'}`} aria-hidden="true">
       {(() => { const Icon = badge.icon; return <Icon size={32} strokeWidth={2} /> })()}
      </span>
-      <div>
+      <div className="min-w-0">
        <p className={`m-0 font-extrabold ${badge.earned ? '' : 'text-slate-600'}`}>{badge.title}</p>
        <p className="m-0 text-xs text-slate-700">{badge.description}</p>
       </div>

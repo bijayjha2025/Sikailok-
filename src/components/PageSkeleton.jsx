@@ -191,7 +191,7 @@ function PageSkeleton({ path = '/' }) {
      <SkeletonBar width="16rem" height="2rem" />
      <SkeletonCard />
      
-     <div className="flex gap-2 border-b-2 border-[#1c2b4a]/20 pb-3">
+     <div className="flex flex-wrap gap-2 border-b-2 border-[#1c2b4a]/20 pb-3">
       {Array.from({ length: 3 }, (_, index) => <SkeletonBar key={index} width="6rem" height="2rem" />)}
      </div>
      

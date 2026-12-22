@@ -111,7 +111,7 @@ export default function SikailokFooter({ onNavigate }) {
      </div>
 
      <div className="flex flex-col gap-3 border-t-2 border-dashed border-white/20 pt-5 text-sm text-[#aeb9ce] sm:flex-row sm:items-center sm:justify-between">
-      <p className="m-0"><CircleLetterC width={14} height={14} />{CURRENT_YEAR} Sikailok Academy. All rights reserved.</p>
+      <p className="m-0"><CircleLetterC className="mr-1 inline size-3.5 shrink-0 align-[-2px]" aria-hidden="true" />{CURRENT_YEAR} Sikailok Academy. All rights reserved.</p>
 
       <nav aria-label="Legal">
        <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
