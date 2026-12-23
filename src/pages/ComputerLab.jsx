@@ -7,6 +7,7 @@ import { dataLabExercises, projectExercises } from '../content/computerLabPracti
 import { examExercises } from '../content/computerLabExamExercises'
 import { outputsMatch, runWorker, workerFor } from '../utils/codeRunner'
 import { selectRandomExercise } from '../utils/computerLabProgress'
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 
 const PROGRESS_KEY = 'computer-lab.progress.v1'
 const exerciseBanks = {
@@ -49,6 +50,11 @@ function readProgress() {
 }
 
 function ComputerLab({ onBack }) {
+  useDocumentMeta({
+    title: 'Computer Laboratory — Coding Practice | Sikailok Academy',
+    description: 'Practice debugging, dry runs, Python mini-projects, data analysis, and exam-style programming tasks in the interactive Computer Laboratory.',
+  })
+
   const [bench, setBench] = useState(null)
   const [initialState] = useState(() => {
     const progress = readProgress()

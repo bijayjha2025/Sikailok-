@@ -119,7 +119,7 @@ export const htmlQuestions = [
     title: 'Marks table',
     prompt: `Build a table with header cells "Name" and "Score", then one row for each student: ${rows.map(([n, s]) => `${n} (${s})`).join(', ')}.`,
     starter: blank('Add a table'),
-    solution: doc(`    <table border="1">\n      <tr>\n        <th>Name</th>\n        <th>Score</th>\n      </tr>\n${rows.map(([n, s]) => `      <tr>\n        <td>${n}</td>\n        <td>${s}</td>\n      </tr>`).join('\n')}\n    </table>`),
+    solution: doc(`    <table>\n      <tr>\n        <th>Name</th>\n        <th>Score</th>\n      </tr>\n${rows.map(([n, s]) => `      <tr>\n        <td>${n}</td>\n        <td>${s}</td>\n      </tr>`).join('\n')}\n    </table>`),
   })),
   ...html(T.lists, 'Medium', 'nested-list', [
     ['Web technologies', [['HTML', ['Elements', 'Attributes']], ['CSS', ['Selectors', 'Layout']]]],
@@ -137,7 +137,7 @@ export const htmlQuestions = [
     title: 'Full table structure',
     prompt: `Build a table with a <caption> "${caption}". Use <thead> for the headings (Item, Qty, Total), <tbody> for the rows (${rows.map(([i, q, t]) => `${i} ${q} ${t}`).join('; ')}) and a <tfoot> row where the first cell says "Total" and spans two columns (colspan), followed by the sum of the totals.`,
     starter: blank('caption, thead, tbody, tfoot'),
-    solution: doc(`    <table border="1">\n      <caption>${caption}</caption>\n      <thead>\n        <tr><th>Item</th><th>Qty</th><th>Total</th></tr>\n      </thead>\n      <tbody>\n${rows.map(([i, q, t]) => `        <tr><td>${i}</td><td>${q}</td><td>${t}</td></tr>`).join('\n')}\n      </tbody>\n      <tfoot>\n        <tr><td colspan="2">Total</td><td>${rows.reduce((s, r) => s + r[2], 0)}</td></tr>\n      </tfoot>\n    </table>`),
+    solution: doc(`    <table>\n      <caption>${caption}</caption>\n      <thead>\n        <tr><th>Item</th><th>Qty</th><th>Total</th></tr>\n      </thead>\n      <tbody>\n${rows.map(([i, q, t]) => `        <tr><td>${i}</td><td>${q}</td><td>${t}</td></tr>`).join('\n')}\n      </tbody>\n      <tfoot>\n        <tr><td colspan="2">Total</td><td>${rows.reduce((s, r) => s + r[2], 0)}</td></tr>\n      </tfoot>\n    </table>`),
   })),
 
   ...html(T.forms, 'Easy', 'name-email', [

@@ -200,63 +200,71 @@ Here:
 - `width` specifies the width of the line.
 - `border: none` removes the default border.
 
-> **Note:** Older HTML examples may use attributes such as `color`, `size`, `width` and `align` inside the `<hr>` tag. These are outdated in modern HTML. CSS should be used for styling.
+> **Note:** Always use CSS to style `<hr>` elements for consistent appearance across modern browsers.
 
 ---
 
-## The `<marquee>` Element
-The `<marquee>` element was traditionally used to create scrolling text or images on a webpage. It makes the text move horizontally or vertically.
+## Scrolling Text with CSS Animations
+To create smooth scrolling text or banner effects on modern webpages, use CSS `@keyframes` animations together with `transform: translateX(...)`.
 
 Example:
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Marquee Example</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrolling Text with CSS</title>
+    <style>
+        .banner {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .banner p {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 10s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .banner p {
+                animation: none;
+                padding-left: 0;
+            }
+        }
+    </style>
 </head>
 <body>
-    <marquee direction="right">
-        I am scrolling text.
-    </marquee>
+    <div class="banner">
+        <p>Welcome to HTML!</p>
+    </div>
 </body>
 </html>
 ```
 
 Output:
-The text "I am scrolling text." moves from left to right across the webpage.
+The text "Welcome to HTML!" scrolls smoothly from right to left across the webpage.
 
-### Direction Attribute
-The `direction` attribute specifies the direction in which the text moves.
-
-Common values are:
-| Value | Description |
+### Common Animation Properties
+| Property | Description |
 |---|---|
-| `left` | Moves text from right to left. |
-| `right` | Moves text from left to right. |
-| `up` | Moves text from bottom to top. |
-| `down` | Moves text from top to bottom. |
+| `@keyframes` | Defines the start, middle, and end positions of the animation. |
+| `animation-duration` | Controls how fast the text moves (for example, `10s`). |
+| `animation-timing-function` | Controls the speed curve (for example, `linear` for steady movement). |
+| `animation-iteration-count` | Controls how many times it repeats (`infinite` repeats continuously). |
+| `prefers-reduced-motion` | Respects users who prefer less motion on screen. |
 
-Example:
-```html
-<marquee direction="left">
-    Welcome to My Website!
-</marquee>
-
-<marquee direction="right">
-    Welcome to HTML!
-</marquee>
-```
-
-**Other Attributes:**
-
-| Attribute | Description |
-|---|---|
-| `direction` | Specifies the direction of movement. |
-| `scrollamount` | Specifies the movement speed. |
-| `scrolldelay` | Specifies the delay between movements. |
-| `behavior` | Specifies the scrolling behavior, such as scroll, slide or alternate. |
-
-**Note:** The `<marquee>` element is obsolete and should not be used in modern websites. CSS animations are preferred for scrolling effects. However, it may be useful to recognize this tag when studying older HTML examples.
+> **Note:** CSS animations are the practical standard today because they work smoothly across modern browsers, support responsive layouts, and respect accessibility preferences such as `prefers-reduced-motion`.
 ---
 
 ## Complete Example of HTML Text Formatting

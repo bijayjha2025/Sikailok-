@@ -10,6 +10,7 @@ import { QuestionInteraction } from '../components/playground/QuestionTypes'
 import { playgroundDifficulties, playgroundPacks, playgroundQuestions } from '../content/playgroundQuestions'
 import { useGameSession } from '../hooks/useGameSession'
 import { usePlaygroundProgress } from '../hooks/usePlaygroundProgress'
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 import { createGameSeed } from '../utils/playgroundGame'
 import { createChallengeSeed, createPlaygroundLink, MAX_CHALLENGE_RESULTS, readPlaygroundLink } from '../utils/playgroundChallenge'
 
@@ -103,6 +104,11 @@ function ChallengeScoreboard({ results }) {
 }
 
 function Playground({ onBack }) {
+  useDocumentMeta({
+    title: 'Playground — Coding Quizzes & Games | Sikailok Academy',
+    description: 'Play quick quizzes, logic puzzles, bug hunts, and flowchart challenges in Python, web development, databases, networking, and cybersecurity.',
+  })
+
   const [initialLink] = useState(() => readPlaygroundLink(window.location.search, {
     packs: playgroundPacks,
     modes: gameModes,

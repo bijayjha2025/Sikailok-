@@ -4,6 +4,7 @@ import CampusPageHeader from '../components/CampusPageHeader.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import PixelSelect from '../components/PixelSelect.jsx'
 import { useToast } from '../hooks/useToast.js'
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 
 const defaultProfile = {name: '', school:'', className: '', goal: '', }
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024
@@ -41,6 +42,11 @@ function MainSchool({ onBack, onNavigate }) {
   const [photoUrl, setPhotoUrl] = useState('')
   const fileInputRef = useRef(null)
   const { showToast } = useToast()
+
+  useDocumentMeta({
+    title: 'Main School — Student Profile | Sikailok Academy',
+    description: 'Set up your Sikailok Academy student profile, pick your class and learning goal, and jump to lessons, coding labs, exams, and achievements.',
+  })
 
   useEffect(() => {
     return () => {

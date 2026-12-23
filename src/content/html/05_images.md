@@ -16,27 +16,29 @@ The `<img>` tag is used to insert an image into a webpage. It is an empty (void)
 
 ### Syntax
 ```html
-<img src="path-of-image">
+<img src="path-of-image" alt="Description of the image">
 ```
 
 Here:
 - `<img>`: Defines an image element.
 - `src`: Stands for source. It specifies the path or location of the image.
+- `alt`: Provides alternative text describing the image.
 - `path-of-image`: The name or location of the image file.
 
 ### Example
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Adding Images</title>
 </head>
 <body>
 
     <h2>My Favourite Picture</h2>
 
-    <img src="flower.jpg">
+    <img src="flower.jpg" alt="A red flower">
 
 </body>
 </html>
@@ -49,26 +51,22 @@ Here, `flower.jpg` is the image file that we want to display on the webpage. The
 **Important:** The image file must be available at the specified path. Otherwise, the browser will not be able to display it.
 
 ## Attributes of the Image Tag
-The `<img>` tag supports different attributes to control the appearance and information of an image.
+The `<img>` tag supports different attributes to control the source, dimensions, and accessibility of an image.
 | Attribute | Use |
 |---|---|
 | `src` | Specifies the location or path of the image. |
-| `width` | Sets the width of the image. |
-| `height` | Sets the height of the image. |
-| `alt` | Provides alternative text if the image cannot be displayed. |
-| `align` | Historically used to control the alignment of an image. |
-| `border` | Historically used to set a border around an image. |
-| `hspace` | Historically used to add horizontal space around an image. |
-| `vspace` | Historically used to add vertical space around an image. |
+| `alt` | Provides alternative text if the image cannot be displayed and for screen readers. |
+| `width` | Sets the width of the image (helps prevent layout shifts while loading). |
+| `height` | Sets the height of the image (helps prevent layout shifts while loading). |
 
-> **Note:** The attributes `align`, `border`, `hspace`, and `vspace` are outdated in modern HTML. CSS is used for these purposes today.
+> **Note:** Visual styling such as alignment, borders, and spacing around images is handled with CSS in modern HTML.
 
 ## SRC Attribute
 The `src` attribute specifies the location or path of the image that we want to display.
 
 ### Example
 ```html
-<img src="flower.jpg">
+<img src="flower.jpg" alt="A flower">
 ```
 Here, the browser searches for an image named `flower.jpg` in the same folder as the HTML file.
 
@@ -79,80 +77,52 @@ The `width` and `height` attributes are used to set the dimensions of an image.
 
 ### Example
 ```html
-<img src="flower.jpg" width="300" height="200">
+<img src="flower.jpg" alt="A flower" width="300" height="200">
 ```
 Here:
 - The width of the image is set to 300 pixels.
 - The height of the image is set to 200 pixels.
 
-> **Important:** Changing the width and height without maintaining the original proportions may stretch or distort the image.
+> **Important:** Changing the width and height without maintaining the original proportions may stretch or distort the image. Use `height: auto;` in CSS to keep proportions automatically.
 
 ## ALT Attribute
-The `alt` attribute provides alternative text for an image. If an image cannot be displayed, the browser may show the alternative text instead. It also helps people who use screen readers understand the content of an image.
+The `alt` attribute provides alternative text for an image. If an image cannot be displayed, the browser shows the alternative text instead. It also helps people who use screen readers understand the content of an image.
 
 ### Example
 ```html
 <img src="flower.jpg" alt="A beautiful flower">
 ```
 Explanation:
-If the browser cannot find or display `flower.jpg`, the alternative text "A beautiful flower" can provide information about the missing image.
+If the browser cannot find or display `flower.jpg`, the alternative text "A beautiful flower" describes the missing image.
 
-> **Important:** Always write meaningful alternative text for images that provide useful information.
+> **Important:** Always write meaningful alternative text for informative images. For purely decorative images, use an empty `alt=""` attribute so screen readers skip them.
 
-## ALIGN Attribute
-The `align` attribute was historically used to control the alignment of an image in relation to nearby text.
-
-Common values included:
-| Value | Use |
-|---|---|
-| `left` | Places the image towards the left. |
-| `right` | Places the image towards the right. |
-| `top` | Aligns the image with the top of nearby text. |
-| `middle` | Aligns the image with the middle of nearby text. |
-| `bottom` | Aligns the image with the bottom of nearby text. |
+## Aligning Images with CSS
+Modern webpages use CSS properties such as `float`, `text-align`, `vertical-align`, and Flexbox (`display: flex`) to position images relative to text and other elements.
 
 ### Example
 ```html
-<img src="flower.jpg" align="right">
+<img src="flower.jpg" alt="A beautiful flower" style="float: right; margin-left: 16px;">
 ```
-> **Note:** The `align` attribute is outdated. Modern webpages use CSS properties such as `float`, `vertical-align`, and `text-align` to control image positioning.
 
-## BORDER Attribute
-The `border` attribute was historically used to set a border around an image.
+## Adding Borders with CSS
+Use the CSS `border` property to add a border around an image.
 
 ### Example
 ```html
-<img src="flower.jpg" border="3">
-```
-Here, a border of 3 pixels is specified.
-
-**Modern alternative using CSS:**
-```html
-<img src="flower.jpg" style="border: 3px solid black;">
+<img src="flower.jpg" alt="A beautiful flower" style="border: 3px solid black;">
 ```
 
-## HSPACE and VSPACE Attributes
-These attributes were historically used to add space around an image.
-
-### HSPACE
-The `hspace` attribute adds horizontal space on the left and right sides of an image.
-
-### VSPACE
-The `vspace` attribute adds vertical space above and below an image.
+## Adding Spacing with CSS
+Use the CSS `margin` property to add space around an image.
 
 ### Example
 ```html
-<img src="flower.jpg" hspace="20" vspace="10">
+<img src="flower.jpg" alt="A beautiful flower" style="margin: 10px 20px;">
 ```
-
 Here:
-- `hspace="20"` adds horizontal space.
-- `vspace="10"` adds vertical space.
-
-**Modern alternative using CSS:**
-```html
-<img src="flower.jpg" style="margin: 10px 20px;">
-```
+- `10px` adds vertical space above and below the image.
+- `20px` adds horizontal space on the left and right sides of the image.
 
 ## Understanding Image Paths
 An image path tells the browser where an image file is stored.
@@ -161,14 +131,14 @@ There are different ways to specify an image path.
 ### a. Image in the Same Folder
 If the image and HTML file are stored in the same folder, we can simply write the image filename.
 ```html
-<img src="flower.jpg">
+<img src="flower.jpg" alt="A flower">
 ```
 
 ### b. Image in Another Folder
 If the image is stored inside another folder, we must specify the folder name followed by the image filename.
 For example, if the image is inside a folder named `images`:
 ```html
-<img src="images/flower.jpg">
+<img src="images/flower.jpg" alt="A flower">
 ```
 
 ### c. Image from an External Website

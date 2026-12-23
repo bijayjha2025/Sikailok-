@@ -90,7 +90,7 @@ Common bullet styles are:
 </html>
 ```
 
-Note: In modern HTML, CSS is used to change bullet styles. Older HTML examples may use the `type` attribute inside `<ul>`, such as `<ul type="square">`, but this method is outdated.*
+Note: In modern HTML, use the CSS `list-style-type` property to change bullet styles.
 
 ### b. Ordered List `<ol>`
 An ordered list displays items in a particular sequence using numbers, letters, or Roman numerals.
