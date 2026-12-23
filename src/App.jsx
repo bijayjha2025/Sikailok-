@@ -6,6 +6,7 @@ import SikailokFooter from './components/Footer.jsx'
 import { ContactPage, CopyrightPage, PrivacyPage } from './components/SitePages.jsx'
 import { ErrorBoundary, ErrorPage } from './components/ErrorPage.jsx'
 import ToastProvider from './components/ToastProvider.jsx'
+import { useDocumentMeta } from './hooks/useDocumentMeta.js'
 import './index.css'
 
 const AchievementHall = lazy(() => import('./pages/AchievementHall.jsx'))
@@ -29,6 +30,11 @@ const routes = {
 
 function CampusScreen({ campusFrameRef, onNavigate }) {
   const [loaded, setLoaded] = useState(false)
+
+  useDocumentMeta({
+    title: 'Sikailok Academy — Interactive Coding & CS Campus',
+    description: 'Explore Sikailok Academy, a virtual learning campus to master Python, HTML, CSS, SQL, IoT, and computer science through lessons, labs, and games.',
+  })
 
   useEffect(() => {
     if (!loaded) return

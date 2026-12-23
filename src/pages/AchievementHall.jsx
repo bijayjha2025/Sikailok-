@@ -8,6 +8,7 @@ import { ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Bug, CheckC
 import { MEDALS, PAR_TIME_MS } from '../content/achievementCatalog.js'
 import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
 import { useAchievements } from '../hooks/useAchievements.js'
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import PlayerBanner from '../components/achievementHall/PlayerBanner.jsx'
@@ -85,6 +86,11 @@ const routeLabels = {
 }
 
 function AchievementHall({ onBack, onNavigate, onOpenExams }) {
+  useDocumentMeta({
+    title: 'Achievement Hall — Progress & Badges | Sikailok Academy',
+    description: 'Track your coding progress, earned badges, subject medals, streaks, and campus milestones across Sikailok Academy.',
+  })
+
   const [activeTab, setActiveTab] = useState('overview')
   const [badgeGroup, setBadgeGroup] = useState('campus')
   const [campusFilter, setCampusFilter] = useState('all')

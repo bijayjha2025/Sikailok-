@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import CampusPageHeader from "./CampusPageHeader.jsx";
+import { useDocumentMeta } from "../hooks/useDocumentMeta.js";
 
 const CONTACT_EMAIL = "jhabijay2025@gmail.com";
 const LAST_UPDATED = "16 December 2026";
@@ -199,6 +200,10 @@ const privacySections = [
 ];
 
 export function PrivacyPage({ onNavigate }) {
+  useDocumentMeta({
+    title: "Privacy Policy | Sikailok Academy",
+    description: "Read how Sikailok Academy handles learner information, progress data, security, children's privacy, and your data choices.",
+  });
   return (
    <LegalPage title="Privacy policy" intro="What we collect, why we collect it, and how you stay in control of it." sections={privacySections} onNavigate={onNavigate} />
   );
@@ -257,6 +262,10 @@ const copyrightSections = [
 ];
 
 export function CopyrightPage({ onNavigate }) {
+  useDocumentMeta({
+    title: "Copyright Notice | Sikailok Academy",
+    description: "Understand copyright ownership, educational reuse permissions, learner work rights, and how to report concerns on Sikailok Academy.",
+  });
   return (
     <LegalPage title="Copyright" intro={`Everything on Sikailok is made with care. This page explains how you can use it, and what needs permission. © ${new Date().getFullYear()} Sikailok Academy.`}  sections={copyrightSections} onNavigate={onNavigate} />
   );
@@ -284,6 +293,10 @@ function Field({ id, label, children }) {
 }
 
 export function ContactPage({ onNavigate, onSubmit }) {
+  useDocumentMeta({
+    title: "Contact Us | Sikailok Academy",
+    description: "Send questions, feedback, bug reports, or partnership inquiries directly to the Sikailok Academy team.",
+  });
   const [status, setStatus] = useState("idle");
 
   async function handleSubmit(event) {

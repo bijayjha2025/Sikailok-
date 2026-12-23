@@ -3,17 +3,18 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import NotesViewer from '../components/library/NotesViewer'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
+import { extractMetaDescription, useDocumentMeta } from '../hooks/useDocumentMeta.js'
 
 const subjects = [
-  { id: 'html', title: 'HTML' },
-  { id: 'css', title: 'CSS' },
-  { id: 'python', title: 'Python' },
-  { id: 'dbms', title: 'DBMS' },
-  { id: 'iot-and-robotics', title: 'IOT & Robotics' },
-  { id: 'telecommunication-and-networking', title: 'Computer Network' },
-  { id: 'multimedia-components', title: 'Multimedia' },
-  { id: 'artificial-intelligence', title: 'Artificial Intelligence' },
-  { id: 'block-programming', title: 'Block Programming' },
+  { id: 'html', title: 'HTML', description: 'Learn HTML step by step with practical lessons on page structure, text formatting, lists, links, images, tables, layout, and forms.' },
+  { id: 'css', title: 'CSS', description: 'Learn CSS syntax, selectors, text properties, backgrounds, the box model, and units through clear, beginner-friendly lessons.' },
+  { id: 'python', title: 'Python', description: 'Learn Python programming from variables and loops to functions, error handling, Pandas, and data visualization.' },
+  { id: 'dbms', title: 'DBMS', description: 'Understand databases, tables, keys, data types, MySQL, DDL, and DML commands with practical SQL examples and notes.' },
+  { id: 'iot-and-robotics', title: 'IOT & Robotics', description: 'Explore Internet of Things concepts, robotics components, programming, microcontrollers, applications, and Tinkercad simulations.' },
+  { id: 'telecommunication-and-networking', title: 'Computer Network', description: 'Study telecommunication and computer networking fundamentals at Sikailok Academy. Notes and lessons coming soon.' },
+  { id: 'multimedia-components', title: 'Multimedia', description: 'Explore multimedia components and digital media concepts at Sikailok Academy. Notes and lessons coming soon.' },
+  { id: 'artificial-intelligence', title: 'Artificial Intelligence', description: 'Discover artificial intelligence concepts and applications at Sikailok Academy. Notes and lessons coming soon.' },
+  { id: 'block-programming', title: 'Block Programming', description: 'Learn visual logic and block programming fundamentals at Sikailok Academy. Notes and lessons coming soon.' },
 ]
 
 const markdownNotes = import.meta.glob('../content/**/*.md', {
@@ -78,6 +79,22 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
   )) || subjectLessons.find((lesson) => lesson.slug === lessonSlug)
   const currentIndex = subjectLessons.findIndex((lesson) => lesson.id === currentLesson?.id)
   const chapters = [...new Set(subjectLessons.map((lesson) => lesson.chapterSlug))]
+
+  const pageTitle = currentLesson && selectedSubject
+    ? `${currentLesson.title} — ${selectedSubject.title} | Sikailok Academy`
+    : selectedSubject
+      ? `${selectedSubject.title} Lessons — Library | Sikailok Academy`
+      : 'Library — CS & Coding Lessons | Sikailok Academy'
+  const pageDescription = currentLesson && selectedSubject
+    ? extractMetaDescription(
+      currentLesson.content,
+      `Study ${currentLesson.title} in ${selectedSubject.title} with clear notes and examples at Sikailok Academy.`,
+    )
+    : selectedSubject
+      ? selectedSubject.description
+      : 'Browse structured notes and tutorials covering HTML, CSS, Python, DBMS, SQL, IoT, robotics, and computer science at Sikailok Academy.'
+
+  useDocumentMeta({ title: pageTitle, description: pageDescription })
 
   return (
     <main className="pixel-page">

@@ -9,6 +9,7 @@ import { useEditorState } from '../hooks/useEditorState.js'
 import { useCodeRunner } from '../hooks/useCodeRunner.js'
 import { useSolveTimer } from '../hooks/useSolveTimer.js'
 import { useAchievements } from '../hooks/useAchievements.js'
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 
 import QuestionFilters from '../components/examinationHall/QuestionFilter.jsx'
 import QuestionList from '../components/examinationHall/QuestionList.jsx'
@@ -88,6 +89,17 @@ function ExaminationHall({
   const isSolved = question ? progress.solvedIds.has(question.id) : false
   const selectedLanguageLabel = languages.find((item) => item.id === selectedLanguage)?.label
   const solvedInSelection = selectedQuestions.filter((item) => progress.solvedIds.has(item.id)).length
+
+  const practiceSubjectLabel = languages.find((item) => item.id === practiceSubject)?.label || 'coding'
+  useDocumentMeta(practiceMode
+    ? {
+      title: `${practiceTitle ? `${practiceTitle} Practice` : 'Chapter Practice'} | Sikailok Academy`,
+      description: `Solve targeted ${practiceSubjectLabel} practice questions for ${practiceTitle || 'this lesson'} with instant feedback and progress tracking at Sikailok Academy.`,
+    }
+    : {
+      title: 'Examination Hall — Coding Questions | Sikailok Academy',
+      description: 'Test your Python, HTML, CSS, and SQL skills with interactive coding questions, live previews, instant feedback, and difficulty filters.',
+    })
 
   const { touch } = timer
   useEffect(() => {

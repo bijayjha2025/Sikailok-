@@ -27,15 +27,25 @@ Explanation
 ## Basic HTML Table Example
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>My First Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px 12px;
+        }
+    </style>
 </head>
 <body>
 
     <h2>Student Information</h2>
 
-    <table border="1">
+    <table>
         <tr>
             <th>Name</th>
             <th>Class</th>
@@ -72,30 +82,28 @@ Explanation:
 - The following `<tr>` tags create additional rows.
 - The `<td>` tags contain the actual information.
 
-## Common Table Attributes
-Attributes provide additional information or control the appearance of HTML elements.
-The following table attributes are commonly found in older HTML examples and textbooks:
-| Attribute | Use |
+## Common Table Styling with CSS
+In modern HTML, structure is written with HTML tags and appearance is controlled with CSS properties:
+| CSS Property | Use |
 |---|---|
-| `border` | Sets the table border thickness. |
-| `bgcolor` | Sets the background colour. |
-| `width` | Sets the table width. |
-| `height` | Sets the table height. |
-| `align` | Aligns the table or cell content horizontally. |
-| `cellpadding` | Sets the space between cell content and its border. |
-| `cellspacing` | Sets the space between table cells. |
-| `colspan` | Makes a cell cover multiple columns. |
-| `rowspan` | Makes a cell cover multiple rows. |
-| `background` | Historically used to specify a background image in some older HTML examples; it is not a standard modern table attribute. |
+| `border` | Sets the border thickness, style, and colour. |
+| `border-collapse` | Merges adjacent cell borders (`collapse`) or keeps them separate (`separate`). |
+| `border-spacing` | Sets the space between table cells when borders are separate. |
+| `padding` | Sets the space between cell content and its border. |
+| `background-color` | Sets the background colour of the table, rows, or cells. |
+| `width` / `height` | Sets the table or cell dimensions. |
+| `text-align` | Aligns cell content horizontally (`left`, `center`, `right`). |
+| `vertical-align` | Aligns cell content vertically (`top`, `middle`, `bottom`). |
+| `caption-side` | Positions the table caption (`top` or `bottom`). |
 
-> **Note:** Most of these presentation attributes are outdated in modern HTML. CSS is now used to control table borders, colours, sizes, spacing, and alignment.
+For merging cells across rows or columns, HTML still uses the `colspan` and `rowspan` attributes.
 
 ## Caption Tag
 The `<caption>` tag is used to give a title or heading to a table. It is placed immediately after the opening `<table>` tag.
 
 ### Example
 ```html
-<table border="1">
+<table>
     <caption>Student Information</caption>
 
     <tr>
@@ -116,99 +124,60 @@ Student Information
 |---|---:|
 | Krish | 13 |
 
-The caption is displayed above the table by default.
-In older HTML examples, the `align` attribute was used to position the caption:
+The caption is displayed above the table by default. Use the CSS `caption-side` property to place it below the table:
 
 ```html
-<caption align="bottom">Student Information</caption>
+<caption style="caption-side: bottom;">Student Information</caption>
 ```
 - `top`: Places the caption above the table.
 - `bottom`: Places the caption below the table.
 
-> **Note:** The modern way to position a caption is by using CSS.
-
-## ALIGN Attribute
-The `align` attribute controls the horizontal alignment of content inside a table cell in older HTML.
-It can have the following values:
-| Value | Meaning |
-|---|---|
-| `left` | Places the content on the left side of the cell. |
-| `center` | Places the content in the center of the cell. |
-| `right` | Places the content on the right side of the cell. |
+## Horizontal and Vertical Alignment with CSS
+Use `text-align` to align content horizontally inside table cells (`left`, `center`, or `right`), and `vertical-align` to align content vertically (`top`, `middle`, or `bottom`).
 
 ### Example
 ```html
-<table border="1">
+<table>
     <tr>
-        <th align="center">Name</th>
-        <th align="center">Country</th>
+        <th style="text-align: center;">Name</th>
+        <th style="text-align: center;">Country</th>
     </tr>
 
     <tr>
-        <td align="left">Krish</td>
-        <td align="right">Nepal</td>
+        <td style="text-align: left; vertical-align: middle;">Krish</td>
+        <td style="text-align: right; vertical-align: middle;">Nepal</td>
     </tr>
 </table>
 ```
 
-> **Note:** In modern HTML, CSS `text-align` is used instead.
+## Cell Padding and Cell Spacing with CSS
+Modern CSS uses `padding` for inner cell spacing and `border-spacing` for space between separate cells.
 
-## VALIGN Attribute
-The `valign` attribute controls the vertical alignment of content inside a table cell in older HTML.
-It can have the following values:
-| Value | Meaning |
-|---|---|
-| `top` | Places the content at the top of the cell. |
-| `middle` | Places the content in the middle of the cell. |
-| `bottom` | Places the content at the bottom of the cell. |
-
-> **Note:** In modern HTML, CSS `vertical-align` is used instead.
-
-## Cellpadding and Cellspacing
-These two attributes are used to control the spacing inside and between table cells in older HTML.
-
-### Cellpadding
-`cellpadding` sets the space between the content of a cell and its border.
-
-### Cellspacing
-`cellspacing` sets the space between two table cells.
-
-### Example: Table Without and With Cellspacing
+### Example: Table With Padding and Border Spacing
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Table Spacing</title>
+    <style>
+        table {
+            width: 30%;
+            border-collapse: separate;
+            border-spacing: 10px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+    </style>
 </head>
 <body>
 
-    <h3>Table Without Cellspacing</h3>
+    <h3>Table With Cell Spacing</h3>
 
-    <table border="1" width="30%">
-        <caption>Without Cellspacing</caption>
-
-        <tr>
-            <th>Name</th>
-            <th>Language</th>
-        </tr>
-
-        <tr>
-            <td>Krish</td>
-            <td>Hindi</td>
-        </tr>
-
-        <tr>
-            <td>Thor</td>
-            <td>English</td>
-        </tr>
-    </table>
-
-    <br>
-
-    <h3>Table With Cellspacing</h3>
-
-    <table border="1" width="30%" cellspacing="10">
-        <caption>With Cellspacing</caption>
+    <table>
+        <caption>With Border Spacing</caption>
 
         <tr>
             <th>Name</th>
@@ -231,8 +200,8 @@ These two attributes are used to control the spacing inside and between table ce
 ```
 
 **What to observe:**
-- In the first table, the cells are close to each other.
-- In the second table, there is more space between the cells because `cellspacing="10"` is used.
+- `padding: 8px` adds breathing room inside each cell.
+- `border-spacing: 10px` adds space between separate cells.
 
 ## COLSPAN and ROWSPAN Attributes
 The `colspan` and `rowspan` attributes are used to merge table cells.
@@ -243,7 +212,7 @@ The `colspan` attribute allows a single cell to cover two or more columns.
 
 Example:
 ```html
-<table border="1">
+<table>
     <tr>
         <th colspan="2">Student Details</th>
     </tr>
@@ -266,7 +235,7 @@ The heading "Student Details" covers two columns.
 The `rowspan` attribute allows a single cell to cover two or more rows.
 Example:
 ```html
-<table border="1">
+<table>
     <tr>
         <th rowspan="2">Name</th>
         <th>Subject</th>
@@ -288,16 +257,29 @@ The heading "Name" covers two rows.
 ## Example Using Both ROWSPAN and COLSPAN
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Rowspan and Colspan</title>
+    <style>
+        table {
+            width: 70%;
+            height: 200px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 2px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
 
-    <table border="2" width="70%" height="200">
+    <table>
         <caption>Student Marks</caption>
 
-        <tr align="center">
+        <tr>
             <th rowspan="2">Name</th>
             <th colspan="3">Marks</th>
         </tr>
@@ -340,8 +322,8 @@ Explanation:
 - `colspan="3"` makes the Marks heading cover three columns.
 - These attributes help create organized tables with merged cells.
 
-## Modern Way of Styling HTML Tables Using CSS
-Although older HTML attributes are useful to learn, modern websites use CSS to style tables.
+## Complete Styled Table Example
+Modern websites keep HTML for table structure and use CSS to style borders, spacing, colours, and alignment.
 
 ### Example
 ```html

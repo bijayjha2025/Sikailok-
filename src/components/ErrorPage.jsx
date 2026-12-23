@@ -2,6 +2,7 @@ import { Component } from 'react'
 import { motion } from 'motion/react'
 import { ArrowLeft, BookOpen, ClipboardList, Code2, Compass, Gamepad2, RotateCcw } from 'lucide-react'
 import CampusPageHeader from './CampusPageHeader.jsx'
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 
 const quickDestinations = [
   { label: 'Library', path: '/library', Icon: BookOpen },
@@ -107,6 +108,15 @@ function LostExplorerScene({ isRuntime }) {
 
 export function ErrorPage({ variant = 'not-found', path, error, onNavigate, onBack, onRetry }) {
   const isRuntime = variant === 'runtime'
+
+  useDocumentMeta({
+    title: isRuntime ? 'Unexpected Error | Sikailok Academy' : 'Page Not Found | Sikailok Academy',
+    description: isRuntime
+      ? 'An unexpected error interrupted this page on Sikailok Academy. Try again or return to the campus map.'
+      : 'This page could not be found on Sikailok Academy. Return to the campus map to explore lessons, coding labs, exams, and games.',
+    robots: 'noindex, follow',
+  })
+
   const badgeText = isRuntime ? 'WAIT A SECOND' : 'OFF THE MAP'
   const displayCode = isRuntime ? 'ERR' : '404'
   const heading = isRuntime ? 'Something tripped up this page.' : 'Looks like you wandered off the map.'
