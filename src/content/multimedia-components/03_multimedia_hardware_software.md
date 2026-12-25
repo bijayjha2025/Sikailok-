@@ -1,13 +1,10 @@
-## Chapter 3: Multimedia Hardware and Software
-
+# Multimedia Hardware & Software
 Multimedia requires suitable hardware and software to create, edit, store and present content.
 
-### 3.1 Multimedia Hardware
-
+## Multimedia Hardware
 Hardware refers to the physical components of a computer or electronic device.
 
 Some important multimedia hardware components are:
-
 | Hardware | Function |
 |---|---|
 | Monitor | Displays text, images, videos and animations. |
@@ -22,10 +19,8 @@ Some important multimedia hardware components are:
 | Graphics Processing Unit (GPU) | Processes graphics and visual information. |
 | Storage devices | Store multimedia files. |
 
-### 3.2 Input and Output Devices in Multimedia
-
-**Input devices** are used to enter data into a computer.
-
+## Input and Output Devices in Multimedia
+*Input devices* are used to enter data into a computer.
 Examples:
 - Microphone
 - Camera
@@ -33,8 +28,7 @@ Examples:
 - Keyboard
 - Mouse
 
-**Output devices** present processed information to users.
-
+*Output devices* present processed information to users.
 Examples:
 - Monitor
 - Speakers
@@ -46,12 +40,10 @@ Some devices can perform both input and output functions.
 
 For example, a touchscreen displays information and also accepts touch input.
 
-### 3.3 Multimedia Software
-
+## Multimedia Software
 Software refers to the programs and applications used to create, edit, manage and play multimedia content.
 
 Different software is used for different multimedia tasks.
-
 | Type of Software | Purpose | Examples |
 |---|---|---|
 | Image editing | Creating and editing images. | GIMP, Adobe Photoshop |
@@ -62,25 +54,13 @@ Different software is used for different multimedia tasks.
 | Presentation | Creating slide-based presentations. | Microsoft PowerPoint, LibreOffice Impress |
 | Media playback | Playing audio and video. | VLC Media Player |
 
-### 3.4 Hardware vs Software
 
-| Hardware | Software |
-|---|---|
-| Physical parts of a computer. | Programs and instructions. |
-| Can be touched. | Cannot be physically touched. |
-| Example: Microphone. | Example: Audacity. |
-| Used to capture or present media. | Used to create, edit or play media. |
-
-### 3.5 How Hardware and Software Work Together
-
+## How Hardware and Software Work Together
 Hardware and software work together to perform multimedia tasks.
 
-**Example: Recording a voice:**
-
+*Example: Recording a voice:*
 1. A microphone captures the user's voice.
 2. Audio software records the sound.
 3. The computer processes the audio data.
 4. The recording is saved as an audio file.
 5. Speakers or headphones play the recorded sound.
-
----
