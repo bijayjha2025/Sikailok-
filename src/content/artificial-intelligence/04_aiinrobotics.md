@@ -108,14 +108,6 @@ However, before building a real robot, we can test its design and behavior using
 5. Students can observe how different components work together.
 6. We can change programs and test different robotic behaviors easily.
 
-## Simulation vs Real Robotics
-| Robotic Simulation | Real Robotics |
-|---|---|
-| Uses a virtual robot on a computer. | Uses a physical robot. |
-| Components are represented digitally. | Uses actual sensors, motors, and controllers. |
-| Usually requires no physical hardware. | Requires physical components. |
-| Safer and easier for testing many situations. | Must consider physical safety and hardware limitations. |
-| Example: Simulating a robotic car on a computer. | Example: Building an actual robotic car using motors and sensors. |
 
 ## Common Tools for Robotic Simulation
 Several software tools are available for designing, programming, and testing robotic activities.

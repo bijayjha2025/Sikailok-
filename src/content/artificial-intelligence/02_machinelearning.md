@@ -16,7 +16,6 @@ In simple words, Machine Learning helps computers learn from examples and use wh
 - Shopping applications suggesting products based on previous purchases.
 - Weather systems predicting future weather conditions.
 
-
 ## Relationship Between Artificial Intelligence and Machine Learning
 Artificial Intelligence and Machine Learning are closely related, but they are not exactly the same.
 
@@ -34,11 +33,10 @@ Consider a voice assistant that can understand our questions and respond to them
 ### Difference Between Artificial Intelligence and Machine Learning
 | Artificial Intelligence (AI) | Machine Learning (ML) |
 |---|---|
-| AI is a broad field of computer science. | ML is a part of AI. |
-| It focuses on making machines perform tasks that require human-like intelligence. | It focuses on helping computers learn from data. |
+| AI is a broad field/branch of computer science that focuses on making machines perform tasks that require human-like intelligence. | ML is a part or subset of AI which focuses on helping computers learn from data.|
 | It includes learning, reasoning, problem-solving, and decision-making. | It uses data and algorithms to identify patterns and make predictions. |
 | AI systems can be developed using different techniques, including rule-based methods. | ML systems learn patterns from data during training. |
-| Example: An AI-powered voice assistant. | Example: A model that learns to recognize spoken words. |
+| Example: An AI-powered voice assistant, a robot serving in hotel | Example: A recommendation system in e-commerce |
 
 ## Why Do We Need Machine Learning?
 1. ML helps solve problems that are difficult to handle using fixed rules. For example, it helps computers understand human speech and recognize objects in images.
@@ -96,9 +94,6 @@ Training is the process of providing data to a Machine Learning algorithm so tha
 ### F. Prediction
 A prediction is the result produced by a trained Machine Learning model when it receives new information. *Example:* A model examines an animal picture and predicts that it is a dog.
 
-### G. Accuracy
-Accuracy tells us how often a Machine Learning model gives correct predictions. *Example:* If a model correctly identifies 90 out of 100 animal pictures, its accuracy is 90%.
-
 ## Applications of Machine Learning
 ### Healthcare
 Machine Learning helps doctors examine medical information and identify possible health problems. *Example:* It can help detect unusual patterns in X-ray images.
@@ -149,28 +144,3 @@ ML helps identify unusual activities and detect possible security threats. *Exam
 6. ML systems need people to check their performance and correct problems when necessary.
 7. If the training data contains unfair or unbalanced information, the model may produce unfair results.
 8. ML systems identify patterns in data, but they do not understand the world exactly as humans do.
-
-## Difference Between Traditional Programming and Machine Learning
-| Traditional Programming | Machine Learning |
-|---|---|
-| Humans write fixed instructions. | Computers learn patterns from data. |
-| Works mainly according to predefined rules. | Uses learned patterns to make predictions. |
-| Changes usually require modifying the program's instructions. | A model can be retrained using new or updated data. |
-| Best suited for problems with clear rules. | Useful for problems where patterns are difficult to describe using fixed rules. |
-| Example: A calculator. | Example: An email spam detection system. |
-
-*Example:*
-In traditional programming, a programmer can write specific rules to identify spam emails, such as checking for certain words.
-
-However, spam messages can be written in many different ways. It is difficult to create rules for every possible message.
-
-With Machine Learning, a computer can examine many examples of spam and normal emails and learn patterns that help it identify unwanted messages.
-
-## Responsible Use of Machine Learning
-Machine Learning should be developed and used carefully because its predictions and decisions can affect people. Some important things to remember are:
-1. Always use suitable and reliable data to train ML models.
-2. Personal data should be collected and used carefully.
-3. Do not blindly trust the results produced by an ML system.
-4. Training data should be checked to reduce unfair results.
-5. Important decisions should be reviewed by responsible people.
-6. ML should be used to solve problems and improve people's lives.

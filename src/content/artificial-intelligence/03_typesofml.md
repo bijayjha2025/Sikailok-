@@ -39,6 +39,7 @@ Classification is a task in which a Machine Learning model predicts which catego
 - Recognizing whether an image contains a cat or a dog.
 - Identifying whether a student has passed or failed.
 - Identifying whether a transaction is normal or suspicious.
+
 In simple words, classification is used when the answer belongs to a particular category.
 
 #### B. Regression
@@ -120,12 +121,9 @@ The supermarket can use this information to understand customer buying habits an
 ## Reinforcement Learning
 Reinforcement Learning is a type of Machine Learning in which a computer learns by performing actions and receiving rewards or penalties based on the results.
 
-In this type of learning, the computer is not directly given the correct answer for every situation. Instead, it tries different actions and learns from the results.
-
-Over time, it learns which actions are more useful for achieving its goal.
+In this type of learning, the computer is not directly given the correct answer for every situation. Instead, it tries different actions and learns from the results. Over time, it learns which actions are more useful for achieving its goal.
 
 ### How Does Reinforcement Learning Work?
-
 Reinforcement Learning generally follows these steps:
 1. *Observing the Environment:* The computer or system observes its surroundings and understands the current situation.
 2. *Taking an Action:* It chooses and performs an action based on the available information.
