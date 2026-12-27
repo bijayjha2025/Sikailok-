@@ -7,7 +7,7 @@ Machine Learning can be divided into three main types based on how computers lea
 ## Supervised Learning
 Supervised Learning is a type of Machine Learning in which a computer learns using labelled data.
 
-*Labelled data:* means information that already contains the correct answer or category.
+*Labelled data* means information that already contains the correct answer or category.
 
 In this type of learning, the computer is provided with examples along with their correct answers. It studies these examples and learns the relationship between the information and the answers. After training, the computer can use what it has learned to make predictions about new information.
 

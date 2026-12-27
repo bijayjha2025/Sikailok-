@@ -1,10 +1,10 @@
 # Artificial Intelligence (AI)
 ## Introduction to Artificial Intelligence
-Traditionally, computers are used to store information, perform calculations, and follow instructions given by humans. However, modern computers can do much more with the help of Artificial Intelligence.
+Traditionally, computers are used to store information, perform calculations and follow instructions given by humans. However, modern computers can do much more with the help of Artificial Intelligence.
 
-*Artificial Intelligence (AI)* is a branch/field of computer science that allows machines and computers to perform tasks that normally require human intelligence.
+*Artificial Intelligence (AI)* is a branch or field of computer science that allows machines and computers to perform tasks that normally require human intelligence.
 
-These tasks include learning, recognizing patterns, understanding languages, solving problems, and making decisions.
+These tasks include learning, recognizing patterns, understanding languages, solving problems and making decisions.
 
 In simple words, Artificial Intelligence is the ability of a computer or machine to perform tasks that usually require human thinking and intelligence.
 

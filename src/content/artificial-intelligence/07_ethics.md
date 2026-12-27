@@ -1,16 +1,12 @@
 # Ethics in AI
 
 ## Introduction to AI Ethics
-Artificial Intelligence is becoming an important part of our daily lives. It is used in education, healthcare, banking, transportation, entertainment, and many other fields.
+Although AI provides many benefits, it can also create problems if it is developed or used carelessly. For example, AI can generate false information, misuse personal data, make unfair decisions, or create fake images and videos.
 
-Although AI provides many benefits, it can also create problems if it is developed or used carelessly.
-
-For example, AI can generate false information, misuse personal data, make unfair decisions, or create fake images and videos.
-
-*AI Ethics* refers to the principles and rules that guide the responsible, fair, safe, and proper development and use of Artificial Intelligence. In simple words, AI Ethics teaches us how to use Artificial Intelligence in a way that does not harm people or society.
+*AI Ethics* refers to the principles and rules that guide the responsible, fair, safe and proper development and use of Artificial Intelligence. In simple words, AI Ethics teaches us how to use Artificial Intelligence in a way that does not harm people or society.
 
 ## Why Is AI Ethics Important?
-AI systems can affect people's privacy, safety, education, employment, and everyday decisions. Therefore, it is important to make sure that AI is used responsibly.
+AI systems can affect people's privacy, safety, education, employment and everyday decisions. Therefore, it is important to make sure that AI is used responsibly.
 
 AI ethics is important because it helps:
 1. Protect people's personal information.
