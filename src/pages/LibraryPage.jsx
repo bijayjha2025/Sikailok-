@@ -11,7 +11,7 @@ const subjects = [
   { id: 'python', title: 'Python', description: 'Learn Python programming from variables and loops to functions, error handling, Pandas, and data visualization.' },
   { id: 'dbms', title: 'DBMS', description: 'Understand databases, tables, keys, data types, MySQL, DDL, and DML commands with practical SQL examples and notes.' },
   { id: 'iot-and-robotics', title: 'IOT & Robotics', description: 'Explore Internet of Things concepts, robotics components, programming, microcontrollers, applications, and Tinkercad simulations.' },
-  { id: 'telecommunication-and-networking', title: 'Computer Network', description: 'Study telecommunication and computer networking fundamentals at Sikailok Academy. Notes and lessons coming soon.' },
+  { id: 'telecommunication-and-networking', title: 'Telecommunication & Networking', description: 'Study telecommunication and computer networking fundamentals at Sikailok Academy. Notes and lessons coming soon.' },
   { id: 'multimedia-components', title: 'Multimedia', description: 'Explore multimedia components and digital media concepts at Sikailok Academy. Notes and lessons coming soon.' },
   { id: 'artificial-intelligence', title: 'AI & Contemporary Technologies', description: 'Discover artificial intelligence concepts, machine learning,the growing technology, and applications at Sikailok Academy. Notes and lessons coming soon.' },
   { id: 'block-programming', title: 'Block Programming', description: 'Learn visual logic and block programming fundamentals at Sikailok Academy. Notes and lessons coming soon.' },

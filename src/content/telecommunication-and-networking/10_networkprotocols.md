@@ -1,29 +1,12 @@
 # Network Protocols
-What Are Network Protocols?
+
+## Network Protocols
 A network protocol is a set of rules that determines how devices communicate and exchange information over a network.
 
-When two people communicate, they need a common language to understand each other.
-
-Similarly, computers need common rules to exchange information correctly.
-
-These rules are called network protocols.
-
-Examples:
-- TCP.
-- IP.
-- UDP.
-- HTTP.
-- HTTPS.
-- FTP.
-- SMTP.
+NCP (Network Control Protocol) was the first protocol
+> Examples: TCP, IP, UDP, HTTP, HTTPS, FTP, SMTP
 
 ## Why Are Network Protocols Needed?
-Imagine two people speaking completely different languages without understanding each other.
-
-Communication would become difficult.
-
-Similarly, computers need common communication rules to exchange information.
-
 Network protocols help by:
 1. Defining how information is transmitted.
 2. Identifying the source and destination.
@@ -31,48 +14,6 @@ Network protocols help by:
 4. Managing communication between devices.
 5. Helping detect transmission problems.
 6. Supporting secure communication where appropriate.
-
-## What Is Data Transmission?
-Data transmission is the process of transferring digital information from one device to another through a communication medium.
-
-For example, when you send a photograph to a friend, the information travels through a communication network and reaches the receiving device.
-
-Data can be transmitted through:
-- Copper cables.
-- Optical fibre cables.
-- Wi-Fi.
-- Mobile networks.
-- Satellite communication.
-
-## What Are Data Packets?
-A data packet is a small unit of information transmitted across a computer network. Large information is often divided into smaller packets before transmission. Each packet contains information needed for communication.
-
-A simplified packet may contain:
-- Source information: Identifies where the data comes from.
-- Destination information: Identifies where the data should go.
-- Control information: Helps manage communication.
-- Payload: Contains the actual data being transmitted.
-
-## Why Is Data Divided Into Packets?
-Dividing information into packets helps networks transmit information efficiently.
-
-For example:
-- Large files can be transferred in smaller units.
-- Different packets can travel through available network paths.
-- Lost packets can sometimes be retransmitted.
-- The receiving system can reassemble the information.
-
-Physical analogy:
-
-Imagine sending a large book to someone through a delivery service.
-
-Instead of sending the entire book as one huge package, you divide it into several smaller parcels.
-
-Each parcel carries part of the book and information about its destination.
-
-The receiver collects the parcels and arranges them to obtain the complete book.
-
-Data packets work in a similar way.
 
 ## What Is Internet Protocol (IP)?
 IP stands for Internet Protocol. It is a network protocol responsible for addressing and routing data packets so that they can travel from a source to a destination.

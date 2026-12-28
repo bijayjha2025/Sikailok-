@@ -1,20 +1,9 @@
 # Network Devices
 
 ## What Are Network Devices?
-Network devices are hardware components used to connect computers and other digital devices and help them communicate with each other.
+Network devices are hardware components used to connect computers and other digital devices and help them communicate with each other. They perform different tasks, such as connecting devices, forwarding data, extending network coverage and providing the internet connectivity.
 
-They perform different tasks, such as connecting devices, forwarding data, extending network coverage and providing Internet connectivity.
-
-Examples:
-- Modem.
-- Router.
-- Switch.
-- Hub.
-- Repeater.
-- Bridge.
-- Gateway.
-- Network Interface Card (NIC).
-- Wireless Access Point (WAP).
+> Some popular examples are Modem, Router, Switch, Hub, Repeater, Bridge, Gateway, Network Interface Card (NIC), Wireless Access Point (WAP).
 
 ## Network Interface Card (NIC)
 A Network Interface Card (NIC) is a hardware component that allows a computer or another device to connect to a network. It provides a connection through which a device can send and receive information.
@@ -114,14 +103,13 @@ Main functions:
 - Connects wireless users to network resources.
 Example: A school may install multiple access points to provide Wi-Fi throughout its buildings.
 
-#### How Network Devices Work Together
-Consider a home where several devices need Internet access.
+Comparison of various networking devices: 
+| Devices | OSI Layer | Data Handling | Traffic Control | Intelligent Device | Example Use | Address Used | Form of Transmission |
+|-----|------- |--------|---------|---------|---------|-------------|-----------|
+|Repeater|Physical Layer|Only forwards signals (Half duplex)|No| No|Extending cable distance|No|Signal/bits|
+|Hub|Physical Layer|Broadcasts data to all ports (Half)|No|No|Small basic LAN|No|Bits/electrical signals|
+|Switch|Data Link Layer|Sends data to correct device only (full)|Yes|Yes|Modern LAN networks|MAC Address|Frame|
+|Bridge|Data Link Layer|Filters traffic using MAC address (Half/full)|Limited|Partially|Connecting two LAN segments|MAC Address|Frame|
+|Router|Network Layer|Routes packets using IP address (full)|High|Yes|Internet Connection| IP Address|Packet|
 
-The communication process may work as follows:
-1. The Internet service provider supplies an Internet connection.
-2. A modem or integrated access device provides the connection to the service.
-3. A router connects the home network to the Internet.
-4. A switch can connect several wired devices.
-5. A wireless access point provides Wi-Fi connectivity.
-6. Computers and smartphones use their NICs to communicate through the network.
-In many modern homes, the modem, router and wireless access point functions are combined in one device.
+PS: Traffic control explains whether they control/manage traffic or not while Address specifies whether these devices uses any kind of address to transmit data or not.  
