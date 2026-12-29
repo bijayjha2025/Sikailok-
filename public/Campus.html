@@ -39,9 +39,7 @@ html,body{
   font-family:system-ui,sans-serif
 }
 body{
-  background-image:linear-gradient(rgba(28,43,74,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(28,43,74,.035) 1px,transparent 1px);
-  background-size:8px 8px
+  background:var(--bg)
 }
 
 main{max-width:1200px;margin:0 auto;padding:clamp(12px,2.2vw,24px);position:relative}
@@ -64,8 +62,7 @@ canvas{
   letter-spacing:.12em;text-transform:uppercase
 }
 .panel-heading:before{
-  content:"";width:9px;height:9px;background:var(--gold);
-  border:2px solid var(--line);box-shadow:2px 2px 0 var(--gold-shadow)
+  content:none
 }
 
 #info{
@@ -77,7 +74,7 @@ canvas{
 #travel-status{
   position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;
   background:rgba(28,43,74,.42);opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .55s ease,visibility .55s ease
+  transition:opacity .24s ease,visibility .24s ease
 }
 #travel-status[data-visible="true"]{opacity:1;visibility:visible}
 .travel-status-label{
@@ -88,46 +85,53 @@ canvas{
   text-align:center
 }
 .travel-status-label:before{
-  content:"";flex:0 0 12px;width:12px;height:12px;border:2px solid #1c2b4a;
-  background:#ffd23f;animation:travel-pulse .8s steps(2,end) infinite
+  content:none
 }
 #info[data-state="travelling"]::before{
-  content:"";flex:0 0 8px;width:8px;height:8px;
-  background:#c28b1a;border:1px solid var(--line);
-  animation:travel-pulse 1.1s steps(2,end) infinite
+  content:none
 }
 
-@keyframes travel-pulse{50%{opacity:.35;transform:scale(.8)}}
-@media(prefers-reduced-motion:reduce){#info[data-state="travelling"]::before{animation:none}}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .row button{
-  position:relative;min-height:40px;padding:8px 12px;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;
   font:800 12px/1.2 ui-monospace,monospace;letter-spacing:.015em;
   cursor:pointer;background:var(--panel);color:var(--ink);
   border:2px solid var(--line);border-radius:0;
   box-shadow:3px 3px 0 var(--line);
-  transition:transform .12s steps(2,end),box-shadow .12s steps(2,end),background .12s linear
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease
 }
 .row button:hover,.row button:focus-visible{
   background:var(--gold);color:#1c2b4a;
   outline:2px solid var(--gold-shadow);outline-offset:3px;
-  transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)
+  transform:translateY(-1px);box-shadow:4px 4px 0 var(--line)
 }
-.row button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.row button:active{transform:translateY(0);box-shadow:2px 2px 0 var(--line)}
 .row button:last-child{margin-left:auto;background:var(--panel-deep)}
 .row button:last-child:hover,.row button:last-child:focus-visible{background:var(--gold)}
 .row button[data-travelling="true"]{
-  background:var(--gold);box-shadow:1px 1px 0 var(--line);transform:translate(2px,2px)
+  background:var(--gold);box-shadow:4px 4px 0 var(--line);transform:translateY(-1px)
 }
-.row button[data-travelling="true"]::after{
-  content:"";display:inline-block;width:12px;height:12px;margin-left:7px;
-  border:1px solid currentColor;
-  background:linear-gradient(30deg,transparent 46%,currentColor 47% 53%,transparent 54%),
-    linear-gradient(150deg,transparent 46%,currentColor 47% 53%,transparent 54%),#ffd23f;
-  animation:destination-cube-spin 1s linear infinite
+.destination-marker{
+  display:none;flex:0 0 12px;width:12px;height:12px;margin-left:6px;
+  place-items:center;border:1px solid var(--ink);background:var(--gold);
+  transform-origin:center;
 }
-@keyframes destination-cube-spin{
-  to{transform:perspective(28px) rotateX(360deg) rotateY(360deg) rotateZ(360deg)}
+.destination-marker-plane{
+  display:block;color:var(--ink);font:11px/1 Arial,sans-serif;
+  transform-origin:center;
+}
+.row button[data-travelling="true"] .destination-marker{
+  display:grid;animation:destination-marker-revolve 10s linear infinite;
+}
+.row button[data-travelling="true"] .destination-marker-plane{
+  animation:destination-plane-flight 1.1s ease-in-out infinite alternate;
+}
+@keyframes destination-marker-revolve{
+  to{transform:rotate(360deg)}
+}
+@keyframes destination-plane-flight{
+  from{transform:translate(0,1px) rotate(8deg)}
+  to{transform:translate(1px,-1px) rotate(-8deg)}
 }
 @media(max-width:600px){
   main{padding:12px 16px}
@@ -145,10 +149,11 @@ canvas{
 @media(prefers-reduced-motion:reduce){
   .row button{transition:none}
   #travel-status{transition:none}
-  .travel-status-label:before,.row button[data-travelling="true"]::after{animation:none}
+  .row button[data-travelling="true"] .destination-marker{animation:none}
+  .row button[data-travelling="true"] .destination-marker-plane{animation:none}
 }
 html[data-mode="backdrop"],html[data-mode="backdrop"] body{width:100%;height:100%;overflow:hidden;background:transparent}
-html[data-mode="embedded"],html[data-mode="embedded"] body{overflow:hidden}
+html[data-mode="embedded"],html[data-mode="embedded"] body{overflow:hidden;background:transparent}
 html[data-mode="backdrop"] body{background-image:none}
 html[data-mode="backdrop"] main{width:100%;height:100%;max-width:none;margin:0;padding:0}
 html[data-mode="backdrop"] .stage{position:fixed;inset:0;overflow:hidden;border:0;box-shadow:none}
@@ -174,7 +179,7 @@ const F={C:'111100100100111',O:'111101101101111',D:'110101101101110',E:'11110011
 const txt=(t,a,b,col)=>{[...t].forEach((ch,i)=>{[...F[ch]].forEach((v,k)=>{if(v=='1')R(a+i*4+k%3,b+((k/3)|0),1,1,col)})})};
 const bg=document.createElement('canvas');bg.width=W;bg.height=H;
 const wins=[],lamps=[[60,254],[132,254],[212,254],[272,254],[346,254],[444,254]];
-function brick(a,b,w,h,base,mort){R(a,b,w,h,base);for(let r=0;r<h;r+=3){R(a,b+r+2,w,1,mort);for(let q=(r/3%2)*3;q<w;q+=6)R(a+q,b+r,1,2,mort)}for(let i=0;i<w*h/22;i++)R(a+rnd()*w,b+rnd()*h,2,1,'#ffffff12')}
+function brick(a,b,w,h,base,mort){R(a,b,w,h,base);for(let r=0;r<h;r+=3){R(a,b+r+2,w,1,mort);for(let q=(r/3%2)*3;q<w;q+=6)R(a+q,b+r,1,2,mort)}}
 function win(a,b,w,h,kind,lit){R(a-1,b-1,w+2,h+2,'#f2efe4');
  if(kind=='books'){R(a,b,w,h,'#2a3350');for(let r=1;r<h-1;r+=3){for(let q=0;q<w;q++)R(a+q,b+r,1,2,['#c0392b','#e0a030','#3b7dd8','#3f9a5a','#8e5bb5'][(q+r)%5])}}
  else if(kind=='pc'){R(a,b,w,h,'#18202e');R(a+1,b+h-5,w-2,3,'#5be0ff');R(a+1,b+h-6,w-2,1,'#2a9ac0');R(a+2,b+1,2,2,'#ffffff30')}
@@ -205,19 +210,16 @@ const HS=[
 {id:'gate',n:'Main Gate',x:222,y:240,w:34,h:24,dx:240,dy:250,d:'The school gate. Quest: arrive before the first bell.'}];
 function build(){const g=x;x.clearRect(0,0,W,H);
  const sky=['#7ec6f2','#8fd0f5','#a1daf7','#b6e4f9','#cbedfb'];sky.forEach((cl,i)=>R(0,i*14,W,14,cl));
- for(let i=0;i<70;i++)R(rnd()*W,rnd()*60,1,1,'#ffffff55');
  let py=0;for(let X=0;X<W;X++){const sn=Math.sin(X/41+1),y=Math.round(66-(Math.abs(sn)*26+Math.abs(Math.sin(X/17+2))*7+Math.abs(Math.sin(X/95))*14)),sh=y>py;py=y;
   R(X,y,1,72-y,sh?'#6c86b0':'#8fa8cc');if(y<46)R(X,y,1,Math.min(46-y+(X%3),15),sh?'#cddcf1':'#f6f9ff')}
  for(let X=0;X<W;X++){const y=Math.round(72-(Math.sin(X/30)*5+Math.sin(X/13)*2+6));R(X,y,1,20,'#5c9c6e');R(X,y,1,1,'#7cbe8a')}
  [[6,64],[44,62],[98,64],[196,62],[283,63],[330,64],[420,62],[466,64]].forEach(([a,b])=>{R(a,b,7,4,'#f0e8d8');R(a-1,b-2,9,2,'#b4513a');R(a+2,b+1,2,3,'#6a4426');R(a+5,b+1,1,1,'#2d4a73')});
  R(0,70,W,H-70,'#6dbb58');
- for(let i=0;i<1400;i++){const X=rnd()*W,Y=72+rnd()*198,k=rnd();R(X,Y,1,1,k<.4?'#5aa94a':k<.8?'#7ccb66':'#4f9b45');if(k>.97)R(X,Y-1,1,2,'#fff59a')}
- for(let i=0;i<150;i++){const X=rnd()*W,Y=76+rnd()*190,cc=['#fff','#ff8fb8','#c58cf0','#ffd23f','#ff7a4a'][i%5];R(X,Y,2,1,cc);R(X,Y-1,1,1,cc)}
  // roads
- const road=(a,b,w,h)=>{R(a,b,w,h,'#dcc796');R(a,b,w,1,'#b99a62');R(a,b+h-1,w,1,'#b99a62');for(let i=0;i<w*h/30;i++)R(a+rnd()*w,b+rnd()*h,1,1,rnd()<.5?'#c9b17c':'#ebd9ae')};
+ const road=(a,b,w,h)=>{R(a,b,w,h,'#dcc796');R(a,b,w,1,'#b99a62');R(a,b+h-1,w,1,'#b99a62')};
  road(0,153,W,11);road(0,233,W,10);road(234,153,12,110);
  // assembly ground
- R(190,166,100,66,'#cfc3a8');R(192,168,96,62,'#d9cfb6');for(let i=0;i<260;i++)R(192+rnd()*96,168+rnd()*62,1,1,'#bfb396');
+ R(190,166,100,66,'#cfc3a8');R(192,168,96,62,'#d9cfb6');
  for(let r=0;r<3;r++)R(198,176+r*18,84,1,'#fff7');
  // buildings
  B({x:170,y:68,w:140,h:84,fl:3,brick:1,wall:'#b4513a',mort:'#8f3d2e',win:'g',roof:'flat',door:'#4a2f1a',sp:14});
@@ -269,7 +271,7 @@ function build(){const g=x;x.clearRect(0,0,W,H);
  // street lamps
  lamps.forEach(([a,b])=>{R(a,b-12,1,12,'#3a3a44');R(a-2,b-14,5,2,'#3a3a44');R(a-1,b-12,3,1,'#ffe9a8');R(a-1,b-1,3,1,'#2a2a30')});
  // trees
- const tree=(tx,ty)=>{R(tx-6,ty+9,16,4,'#00000028');R(tx,ty+4,3,9,'#5e3d22');R(tx,ty+4,1,9,'#7a5232');disc(tx+1,ty-1,7,'#2c7a38');disc(tx-2,ty+2,5,'#2c7a38');disc(tx+4,ty+2,5,'#2c7a38');disc(tx,ty-3,5,'#3c9647');disc(tx-1,ty-4,3,'#58b85f');for(let i=0;i<14;i++)R(tx-6+rnd()*14,ty-6+rnd()*12,1,1,'#1f5f2b')};
+ const tree=(tx,ty)=>{R(tx-6,ty+9,16,4,'#00000028');R(tx,ty+4,3,9,'#5e3d22');R(tx,ty+4,1,9,'#7a5232');disc(tx+1,ty-1,7,'#2c7a38');disc(tx-2,ty+2,5,'#2c7a38');disc(tx+4,ty+2,5,'#2c7a38');disc(tx,ty-3,5,'#3c9647');disc(tx-1,ty-4,3,'#58b85f')};
  [[8,74],[160,84],[322,92],[338,124],[468,92],[8,126],[470,126],[300,184],[192,248],[286,250],[10,250],[100,250],[340,252],[470,250],[168,200],[304,212]].sort((a,b)=>a[1]-b[1]).forEach(t=>tree(...t));
  // boundary wall + gate
  brick(0,258,480,12,'#b4513a','#8f3d2e');R(0,256,480,3,'#efe8d6');R(0,259,480,1,'#0003');R(232,256,16,14,'#dcc796');
@@ -424,7 +426,7 @@ c.addEventListener('pointermove',e=>{const[h,mx,my]=hit(e);if(h!==hov)hov=h;c.st
 c.addEventListener('pointerleave',()=>{hov=null;tip.style.display='none'});
 c.addEventListener('click',e=>{const[h]=hit(e);if(h){hov=h;enter(h)}});
 const bt=document.getElementById('btns');
-HS.filter(h=>pagePaths[h.id]).forEach(h=>{const b=document.createElement('button');b.textContent=h.n;b.dataset.destination=h.id;b.onclick=()=>enter(h);b.onmouseenter=b.onfocus=()=>{hov=h};b.onmouseleave=b.onblur=()=>{hov=null};bt.appendChild(b)});
+HS.filter(h=>pagePaths[h.id]).forEach(h=>{const b=document.createElement('button');b.textContent=h.n;b.dataset.destination=h.id;const marker=document.createElement('span');marker.className='destination-marker';marker.setAttribute('aria-hidden','true');const plane=document.createElement('span');plane.className='destination-marker-plane';plane.textContent='✈';marker.appendChild(plane);b.appendChild(marker);b.onclick=()=>enter(h);b.onmouseenter=b.onfocus=()=>{hov=h};b.onmouseleave=b.onblur=()=>{hov=null};bt.appendChild(b)});
 const nb=document.createElement('button');nb.textContent='Switch to evening';nb.onclick=()=>{duskT=duskT?0:1;nb.textContent=duskT?'Switch to daytime':'Switch to evening'};bt.appendChild(nb);
 x=bg.getContext('2d');build();x=mainCtx;
 setInfo('Welcome to Sikailok!','Choose a building to explore its learning space.');

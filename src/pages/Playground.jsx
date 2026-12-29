@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import gsap from 'gsap'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import { CampusEmblem } from '../components/CampusScenes.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import PixelSelect from '../components/PixelSelect.jsx'
 import { Database, Globe2, Monitor, Network, ShieldCheck } from 'lucide-react'
@@ -263,14 +264,14 @@ function Playground({ onBack }) {
        </div>
 
        <div className="grid gap-1.5">
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-[#1c2b4a] bg-white px-3 py-2 text-xs font-bold sm:text-sm" aria-label="Round stats">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-y-2 border-[#1c2b4a]/20 px-2 py-2 text-xs font-bold sm:text-sm" aria-label="Round stats">
          <span>Round {session.questionIndex + 1}/{session.rounds.length}</span>
          <span>{session.score} pts</span>
          <span>Streak {session.streak} ({1 + Math.floor(session.streak / 3)}×)</span>
          <span className="font-mono">{formatTime(session.elapsedSeconds)}</span>
         </div>
 
-        <div className="h-2 overflow-hidden rounded bg-slate-200" role="progressbar" aria-label="Round progress" aria-valuemin={0} aria-valuemax={session.rounds.length} aria-valuenow={session.questionIndex}>
+        <div className="h-3 overflow-hidden border-2 border-[#1c2b4a] bg-[#fbf7e7]" role="progressbar" aria-label="Round progress" aria-valuemin={0} aria-valuemax={session.rounds.length} aria-valuenow={session.questionIndex}>
          <motion.div
           className="h-full bg-[#ffd23f]"
           initial={false}
@@ -290,7 +291,7 @@ function Playground({ onBack }) {
          transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
         >
          <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-[#e8f1fb] px-2.5 py-0.5 text-xs font-bold">{typeNames[currentQuestion.type]}</span>
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#9c7600]">{typeNames[currentQuestion.type]}</span>
           <span className="pixel-kicker">{currentQuestion.topic}</span>
          </div>
          
@@ -369,7 +370,7 @@ function Playground({ onBack }) {
          <p className="pixel-info m-0">You scored <strong><AnimatedScore target={session.result.score} /> points</strong> and answered{' '}<strong>{session.result.correctAnswers} of {session.result.questionsAnswered}</strong>{' '}correct in {formatTime(session.result.elapsedSeconds)}.</p>
 
         {session.challengeId ? (
-         <div className="grid gap-3 rounded border-2 border-slate-300 p-4">
+         <div className="grid gap-3 border-y-2 border-[#1c2b4a]/20 py-4">
           <h2 className="m-0 text-lg font-extrabold">Share your result</h2>
           <label className="grid gap-2 font-bold">Your name
            <input className="pixel-field font-normal" type="text" maxLength={40} value={playerName} onChange={(event) => setPlayerName(event.target.value)} placeholder={challengeSubmission?.player || 'Add a name'} autoComplete="nickname" />
@@ -414,9 +415,12 @@ function Playground({ onBack }) {
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.28, ease: [0.2, 0.72, 0.2, 1] }}
          >
-          <div className="grid gap-1">
-           <p className="pixel-kicker">Games</p>
-           <h1 className="pixel-title m-0">Playground</h1>
+          <div className="flex items-center gap-4">
+           <CampusEmblem variant="playground" />
+           <div className="min-w-0">
+            <p className="pixel-kicker">Games</p>
+            <h1 className="pixel-title m-0">Playground</h1>
+           </div>
           </div>
 
           <FirstTaskCard title={challenge ? 'Start your challenge' : `Start ${selectedMode.title}`}

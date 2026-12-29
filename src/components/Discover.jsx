@@ -56,7 +56,6 @@ function Pass({ step, index, onNavigate }) {
      }}
      className="flex min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c2b4a]"
     >
-     
      <div className={`flex w-[60px] shrink-0 items-center justify-center border-r-2 border-dashed border-[#1c2b4a] sm:w-[80px] lg:w-[68px] xl:w-[84px] ${stubStyles[index]}`}>
       <span className="[writing-mode:vertical-rl] rotate-180 text-[32px] font-black leading-none tracking-tight sm:text-[40px] lg:text-[34px] xl:text-[42px]">{step.title}</span>
      </div>
@@ -70,9 +69,9 @@ function Pass({ step, index, onNavigate }) {
       <h3 className="m-0 mb-3 mt-6 text-[22px] font-black leading-[1.08] tracking-tight sm:mt-8 sm:text-[26px] lg:text-[23px] xl:text-[28px]">{step.subtitle}</h3>
       <p className="m-0 mb-6 text-[15px] leading-6 text-[#52617d]">{step.description}</p>
 
-      <div role="img" aria-label={`Step ${index + 1} of ${learningSteps.length}`} className="flex gap-1.5" >
+      <div role="img" aria-label={`Step ${index + 1} of ${learningSteps.length}`} className="flex gap-1.5">
        {learningSteps.map((s, i) => (
-        <span key={s.number} className={`h-2 flex-1 border-2 border-[#1c2b4a] ${ i <= index ? "bg-[#1c2b4a]" : "bg-transparent" }`} />
+        <span key={s.number} className={`h-2 flex-1 border-2 border-[#1c2b4a] ${i <= index ? "bg-[#1c2b4a]" : "bg-transparent"}`} />
         ))}
       </div>
      </div>
@@ -89,10 +88,8 @@ export default function DiscoverSikailok({ onNavigate }) {
      <div className="mb-12 max-w-3xl">
       <h2 id="discover-heading" className="mb-4 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">One platform. Many minds to guide.</h2>
 
-      <div className="max-w-2xl space-y-3 leading-7 text-[#52617d] sm:text-lg">
-        <p className="font-semibold text-[#263653]">Sikailok turns learning into exploration.</p>
-        <p>Choose a building on the map to unlock lessons, coding practice, challenges, and achievements.</p>
-        <p>Every building holds something new to discover. Your curiosity sparks the journey, and your dedication keeps you moving forward.</p>
+      <div className="max-w-2xl leading-7 text-[#52617d] sm:text-lg">
+        <p className="m-0">Choose a building to find lessons, coding practice, challenges, and achievements.</p>
       </div>
      </div>
 

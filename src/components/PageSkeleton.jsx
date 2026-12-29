@@ -61,7 +61,10 @@ function PageSkeleton({ path = '/' }) {
         ? 'Main School' : path === '/computer-lab'
         ? 'Computer Laboratory' : path === '/examination-hall' || isPractice
         ? 'Examination Hall' : path === '/achievement-hall'
-        ? 'Achievement Hall' : 'Playground'
+        ? 'Achievement Hall' : path === '/privacy'
+        ? 'Privacy' : path === '/copyright'
+        ? 'Copyright' : path === '/contact'
+        ? 'Contact' : 'Playground'
 
   return (
    <main className="pixel-page" aria-busy="true">
@@ -175,7 +178,7 @@ function PageSkeleton({ path = '/' }) {
         {Array.from({ length: 5 }, (_, index) => <SkeletonCard key={index} />)}
        </div>
        
-       <div className="grid content-start gap-3 border-2 border-[#1c2b4a]/20 p-4">
+       <div className="grid content-start gap-3 border-y-2 border-[#1c2b4a]/20 py-4 md:border-y-0 md:py-0">
         <SkeletonBar width="8rem" height=".7rem" />
         <SkeletonBar width="68%" height="1.4rem" />
         <SkeletonBar height="3rem" />

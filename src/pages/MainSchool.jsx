@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, BookOpen, ClipboardList, Code2, Gamepad2, Trophy } from 'lucide-react'
+import { ArrowRight, BookOpen, ClipboardList, Code2, Gamepad2, Trash2, Trophy } from 'lucide-react'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import { CampusEmblem } from '../components/CampusScenes.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import PixelSelect from '../components/PixelSelect.jsx'
 import { useToast } from '../hooks/useToast.js'
@@ -135,10 +136,15 @@ function MainSchool({ onBack, onNavigate }) {
      <div className={`pixel-location-body grid items-start gap-4 ${isEditing ? 'md:grid-cols-[minmax(220px,0.8fr)_minmax(380px,1.2fr)] md:gap-6' : ''}`}>
       {!isEditing ? (
        <div className="grid gap-5">
-        <div className="grid gap-2">
-         <p className="pixel-kicker">Profile</p>
-         <h1 className="pixel-title m-0">Main School</h1>
-         <div className="pixel-info grid gap-1.5 border-l-5 border-l-[#4f9e56] bg-[#f4faef]">
+        <div className="grid gap-3">
+         <div className="flex items-center gap-4">
+          <CampusEmblem variant="main-school" />
+          <div className="min-w-0">
+           <p className="pixel-kicker">Profile</p>
+           <h1 className="pixel-title m-0">Main School</h1>
+          </div>
+         </div>
+         <div className="pixel-info grid gap-1.5">
           <strong>Profile saved for {savedProfile.name}{savedProfile.school ? ` · ${savedProfile.school}` : ''}</strong>
           <span className="text-[0.88rem] leading-[1.45] text-[#52627d]">Class {savedProfile.className}{savedProfile.goal ? ` · Goal: ${savedProfile.goal}` : ''}</span>
           <span className="text-sm text-[#52627d]">This profile is saved on this device.</span>
@@ -169,9 +175,12 @@ function MainSchool({ onBack, onNavigate }) {
       ) : (
        <>
         <div className="grid gap-3">
-         <div className="grid gap-2">
-          <p className="pixel-kicker">Profile</p>
-          <h1 className="pixel-title m-0">Main School</h1>
+         <div className="flex items-center gap-3.5">
+          <CampusEmblem variant="main-school" size="sm" />
+          <div className="min-w-0">
+           <p className="pixel-kicker">Profile</p>
+           <h1 className="pixel-title m-0">Main School</h1>
+          </div>
          </div>
          <FirstTaskCard title={hasSavedProfile ? 'Update your profile' : 'Set up your profile'}
           instruction="Enter your name and class, then save." />
@@ -180,7 +189,7 @@ function MainSchool({ onBack, onNavigate }) {
          )}
         </div>
 
-     <form className="pixel-panel grid gap-4 p-3.5 sm:p-6" onSubmit={saveProfile}>
+     <form className="grid min-w-0 content-start gap-4" onSubmit={saveProfile}>
       <div className="grid gap-[7px]">
        <label className="font-extrabold" htmlFor="student-name">Full name</label>
        <input className="pixel-field" id="student-name" name="name" type="text" value={profile.name} onChange={updateProfile} placeholder="Enter your name" autoComplete="name" required />
@@ -214,7 +223,11 @@ function MainSchool({ onBack, onNavigate }) {
           <strong>Profile photo</strong>
           <div className="mt-1 flex flex-wrap gap-2">
            <label className="game-button cursor-pointer font-bold" htmlFor="profile-photo">{photoUrl ? 'Change photo' : 'Upload photo'}</label>
-           {photoUrl && <button className="game-button font-bold" type="button" onClick={removePhoto}>Remove</button>}
+           {photoUrl && (
+            <button className="game-button game-button-icon" type="button" onClick={removePhoto} aria-label="Remove profile photo" title="Remove profile photo">
+             <Trash2 size={16} aria-hidden="true" />
+            </button>
+           )}
           </div>
           <input ref={fileInputRef} id="profile-photo" className="sr-only" type="file" accept="image/*" onChange={handlePhotoChange} />
          </div>

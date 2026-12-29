@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, BarChart3, Bug, CheckCircle2, Circle, ClipboardCheck, FolderKanban, Lightbulb, RotateCcw, Search, Shuffle, Terminal } from 'lucide-react'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import { CampusEmblem } from '../components/CampusScenes.jsx'
 import { dryRunExercises, findFixExercises } from '../content/computerLabExercises'
 import { dataLabExercises, projectExercises } from '../content/computerLabPracticalExercises'
 import { examExercises } from '../content/computerLabExamExercises'
@@ -234,9 +235,12 @@ function ComputerLab({ onBack }) {
        exit={{ opacity: 0, y: -8 }}
        transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
       >
-       <div className="grid gap-2">
-        <p className="pixel-kicker">Practice</p>
-        <h1 className="pixel-title m-0">Computer Laboratory</h1>
+       <div className="flex items-center gap-4">
+        <CampusEmblem variant="computer-lab" />
+        <div className="min-w-0">
+         <p className="pixel-kicker">Practice</p>
+         <h1 className="pixel-title m-0">Computer Laboratory</h1>
+        </div>
        </div>
        <section className="grid gap-3" aria-labelledby="lab-activity-heading">
         <h2 id="lab-activity-heading" className="m-0 text-lg font-extrabold">Choose an activity</h2>
@@ -297,7 +301,7 @@ function ComputerLab({ onBack }) {
 
       {progress.error ? <p className="m-0 rounded border border-amber-700 bg-amber-50 p-3 text-amber-950" role="status">{progress.error}</p> : null}
 
-       <div className="h-2 overflow-hidden rounded bg-slate-200" role="progressbar" aria-label={`${benchInfo[bench].title} progress`} aria-valuemin={0} aria-valuemax={allQuestions.length} aria-valuenow={completedInBench}>
+       <div className="h-3 overflow-hidden border-2 border-[#1c2b4a] bg-[#fbf7e7]" role="progressbar" aria-label={`${benchInfo[bench].title} progress`} aria-valuemin={0} aria-valuemax={allQuestions.length} aria-valuenow={completedInBench}>
         <motion.div
          className="h-full bg-[#ffd23f]"
          initial={false}
@@ -309,7 +313,7 @@ function ComputerLab({ onBack }) {
        <AnimatePresence mode="wait" initial={false}>
        <motion.div
         key={question.id}
-        className="grid min-w-0 gap-3 rounded border-2 border-[#1c2b4a] bg-white p-3.5 sm:p-4"
+        className="grid min-w-0 gap-3 border-y-2 border-[#1c2b4a]/20 py-4 sm:py-5"
         initial={{ opacity: 0, x: 14 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -10 }}

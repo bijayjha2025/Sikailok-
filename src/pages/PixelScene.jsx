@@ -65,8 +65,8 @@ function PixelScene({ title, scene }) {
   return (
    <motion.div className="pixel-scene" whileHover={{ boxShadow: '7px 7px 0 rgba(28, 43, 74, .24)' }} transition={{ duration: 0.24, ease: 'easeOut' }}>
     <motion.svg  viewBox="0 0 480 270"  role="img" aria-label={`${title} pixel-art scene`} shapeRendering="crispEdges"
-     initial={{ opacity: 0, scale: 0.965, y: 10, filter: 'blur(4px)' }} animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
-     transition={{ duration: 0.72, delay: 0.08, ease: [0.2, 0.72, 0.2, 1] }} style={{ transformOrigin: 'center center' }}>
+     initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+     transition={{ duration: 0.48, delay: 0.04, ease: [0.2, 0.72, 0.2, 1] }}>
      <rect width="480" height="270" fill="#7ec6f2" />
      <rect y="30" width="480" height="30" fill="#8fd0f5" />
      <rect y="60" width="480" height="30" fill="#a1daf7" />
@@ -266,11 +266,7 @@ function PixelScene({ title, scene }) {
          <rect x="449" y="230" width="3" height="7" fill="#ffd23f" />
         </motion.g>
 
-        <rect x="18" y="18" width="5" height="5" fill="#ffd23f" />
-        <text x="30" y="24" fill="#1c2b4a" fontFamily="monospace" fontSize="8" fontWeight="bold">{title.toUpperCase()}</text>
-        <rect x="408" y="18" width="6" height="6" fill="#ffd23f" />
-        <rect x="418" y="18" width="6" height="6" fill="#ff8fb8" />
-        <rect x="428" y="18" width="6" height="6" fill="#fff" />
+        <text x="18" y="24" fill="#1c2b4a" fontFamily="monospace" fontSize="8" fontWeight="bold">{title.toUpperCase()}</text>
       </motion.svg>
     </motion.div>
   )

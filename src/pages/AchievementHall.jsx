@@ -10,6 +10,7 @@ import { usePracticeProgress } from '../hooks/usePracticeProgress.js'
 import { useAchievements } from '../hooks/useAchievements.js'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import { CampusEmblem } from '../components/CampusScenes.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import PlayerBanner from '../components/achievementHall/PlayerBanner.jsx'
 import StatsStrip from '../components/achievementHall/StatsStrip.jsx'
@@ -379,8 +380,13 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
 
         <div className="pixel-panel pixel-location-panel grid gap-4 p-3.5 sm:gap-5 sm:p-6">
           <div className="grid gap-3">
-            <p className="pixel-kicker">Progress</p>
-            <h1 className="pixel-title m-0">Achievement Hall</h1>
+            <div className="flex items-center gap-4">
+              <CampusEmblem variant="achievement-hall" />
+              <div className="min-w-0">
+                <p className="pixel-kicker">Progress</p>
+                <h1 className="pixel-title m-0">Achievement Hall</h1>
+              </div>
+            </div>
             <FirstTaskCard
               title={nextAchievement ? `Work toward ${nextAchievement.title}` : 'All badges earned!'}
               instruction={nextAchievement?.description || 'Keep learning with another practice question.'}
@@ -544,7 +550,7 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
                 ) : visibleCampusBadges.length === 0 ? (
                   <p className="pixel-info m-0">No campus badges in this filter yet.</p>
                 ) : (
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-x-8 sm:grid-cols-2">
                     {visibleCampusBadges.map((achievement, index) => (
                       <motion.article
                         key={achievement.title}
@@ -552,29 +558,23 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.1 }}
                         transition={{ duration: 0.25, delay: (index % 2) * 0.04, ease: [0.22, 0.61, 0.36, 1] }}
-                        className={`grid gap-2.5 border-2 border-[#1c2b4a] p-3.5 ${
-                          achievement.earned
-                            ? 'bg-[#fff8df] shadow-[3px_3px_0_#1c2b4a]'
-                            : 'bg-white opacity-80'
-                        }`}
+                        className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 border-b border-[#1c2b4a]/20 py-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto]"
                       >
-                        <div className="flex items-center gap-3">
-                          <div
-                            className={`grid size-12 shrink-0 place-items-center border-2 border-[#1c2b4a] ${
-                              achievement.earned ? 'bg-[#ffd23f]' : 'bg-[#dce4ee] text-[#52627d]'
-                            }`}
-                            aria-hidden="true"
-                          >
-                            <AchievementIcon title={achievement.title} />
-                          </div>
-                          <div className="min-w-0">
-                            <h2 className="m-0 text-base font-extrabold">{achievement.title}</h2>
-                            <p className="m-0 mt-0.5 text-xs font-bold text-[#52627d]">{achievement.detail}</p>
-                          </div>
+                        <div
+                          className={`grid size-12 shrink-0 place-items-center ${
+                            achievement.earned ? 'text-[#9c7600]' : 'text-[#52627d] opacity-50'
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <AchievementIcon title={achievement.title} />
                         </div>
-                        <p className="m-0 text-sm leading-5">{achievement.description}</p>
+                        <div className="min-w-0">
+                          <h2 className="m-0 text-base font-extrabold">{achievement.title}</h2>
+                          <p className="m-0 mt-0.5 text-xs font-bold text-[#52627d]">{achievement.detail}</p>
+                          <p className="m-0 mt-1 text-sm leading-5">{achievement.description}</p>
+                        </div>
                         <button
-                          className={achievement.earned ? 'game-button-primary justify-self-start' : 'game-button justify-self-start'}
+                          className={`col-span-2 justify-self-start sm:col-span-1 ${achievement.earned ? 'game-button-primary' : 'game-button'}`}
                           type="button"
                           onClick={() => onNavigate(achievement.route)}
                         >

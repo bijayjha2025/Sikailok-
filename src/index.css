@@ -5,11 +5,11 @@
     font-family: system-ui, sans-serif;
     color: #1c2b4a;
     background: #e8f1fb;
-    --campus-surface: #f5f0dc;
+    --campus-surface: #f4edda;
     --campus-surface-raised: #fbf7e7;
-    --campus-surface-soft: #edeedb;
-    --campus-surface-border: rgba(48, 69, 55, .52);
-    --campus-surface-shadow: rgba(28, 43, 36, .18);
+    --campus-surface-soft: #ebe3cc;
+    --campus-surface-border: rgba(28, 43, 74, .82);
+    --campus-surface-shadow: rgba(28, 43, 74, .2);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
@@ -54,20 +54,25 @@
   .campus-home {
     background-color: #dce8f2;
     background-image:
-      linear-gradient(rgba(28, 43, 74, .035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(28, 43, 74, .035) 1px, transparent 1px);
-    background-size: 8px 8px;
+      url('/campus-circuit.svg'),
+      linear-gradient(rgba(28, 43, 74, .04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 43, 74, .04) 1px, transparent 1px),
+      linear-gradient(rgba(28, 43, 74, .018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 43, 74, .018) 1px, transparent 1px);
+    background-size: 480px 480px, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   }
 
   .game-button {
-    @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-[4px] border border-[#1c2b4a] bg-white px-3.5 py-1.5 text-sm font-medium leading-5 text-[#1c2b4a] cursor-pointer;
-    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+    @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-[2px] border-2 border-[#1c2b4a] bg-[#fbf7e7] px-3.5 py-1.5 text-sm font-semibold leading-5 text-[#1c2b4a] cursor-pointer;
+    box-shadow: 2px 2px 0 rgba(28, 43, 74, .22);
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
 
-  .game-button:hover,
-  .game-button:focus-visible {
+  .game-button:hover:not(:disabled),
+  .game-button:focus-visible:not(:disabled) {
     @apply bg-[#ffd23f] outline-none;
-    box-shadow: 0 2px 0 #1c2b4a;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #1c2b4a;
   }
 
   .game-button:focus-visible {
@@ -75,18 +80,22 @@
   }
 
   .game-button:active:not(:disabled) {
-    @apply translate-y-px bg-[#ffe57a];
+    @apply bg-[#ffe57a];
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 #1c2b4a;
   }
 
   .game-button-primary {
-    @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-[4px] border border-[#1c2b4a] bg-[#ffd23f] px-3.5 py-1.5 text-sm font-bold leading-5 text-[#1c2b4a] cursor-pointer;
-    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+    @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-[2px] border-2 border-[#1c2b4a] bg-[#ffd23f] px-3.5 py-1.5 text-sm font-extrabold leading-5 text-[#1c2b4a] cursor-pointer;
+    box-shadow: 2px 2px 0 #1c2b4a;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
 
-  .game-button-primary:hover,
-  .game-button-primary:focus-visible {
+  .game-button-primary:hover:not(:disabled),
+  .game-button-primary:focus-visible:not(:disabled) {
     @apply bg-[#ffe57a] outline-none;
-    box-shadow: 0 2px 0 #1c2b4a;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #1c2b4a;
   }
 
   .game-button-primary:focus-visible {
@@ -94,7 +103,9 @@
   }
 
   .game-button-primary:active:not(:disabled) {
-    @apply translate-y-px bg-[#ffd23f];
+    @apply bg-[#ffd23f];
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 #1c2b4a;
   }
 
   .game-button-icon {
@@ -105,9 +116,12 @@
     @apply relative z-[1] min-h-screen max-w-full overflow-x-clip p-2.5 text-[#1c2b4a] sm:p-4;
     background-color: #dce8f2;
     background-image:
-      linear-gradient(rgba(28, 43, 74, .035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(28, 43, 74, .035) 1px, transparent 1px);
-    background-size: 8px 8px;
+      url('/campus-circuit.svg'),
+      linear-gradient(rgba(28, 43, 74, .04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 43, 74, .04) 1px, transparent 1px),
+      linear-gradient(rgba(28, 43, 74, .018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 43, 74, .018) 1px, transparent 1px);
+    background-size: 480px 480px, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   }
 
   .page-transition {
@@ -299,7 +313,7 @@
   }
 
   .campus-page-brand-mark {
-    @apply grid size-7 place-items-center border border-[#1c2b4a] bg-[#ffd23f] font-mono font-black;
+    @apply grid size-7 place-items-center border-2 border-[#1c2b4a] bg-[#ffd23f] font-mono text-xs font-black;
     box-shadow: 2px 2px 0 #1c2b4a;
   }
 
@@ -317,33 +331,33 @@
 
   .pixel-location-panel {
     @apply relative z-[1] mx-0 sm:mx-4 min-w-0 max-w-full pt-6;
-    border: 1px solid var(--campus-surface-border);
+    border: 2px solid #1c2b4a;
     background: var(--campus-surface);
-    box-shadow: 4px 4px 0 var(--campus-surface-shadow);
+    box-shadow: 5px 5px 0 var(--campus-surface-shadow), inset 0 2px 0 rgba(255, 255, 255, .55);
   }
 
   .pixel-location-body {
     @apply relative z-[1] mx-0 sm:mx-4 min-w-0 max-w-full p-[clamp(1rem,3vw,1.5rem)];
-    border: 1px solid var(--campus-surface-border);
+    border: 2px solid #1c2b4a;
     background: var(--campus-surface);
-    box-shadow: 4px 4px 0 var(--campus-surface-shadow);
+    box-shadow: 5px 5px 0 var(--campus-surface-shadow), inset 0 2px 0 rgba(255, 255, 255, .55);
   }
 
   .pixel-location-panel::before,
   .pixel-location-body::before {
     position: absolute;
-    top: -.9rem;
+    top: -.95rem;
     left: 1rem;
-    border: 1px solid rgba(28, 43, 74, .7);
+    border: 2px solid #1c2b4a;
     background: #ffd23f;
-    box-shadow: 0 4px 12px rgba(28, 43, 74, .22), inset 0 1px rgba(255, 255, 255, .55);
-    padding: .2rem .55rem;
+    box-shadow: 2px 2px 0 #1c2b4a;
+    padding: .2rem .6rem;
     color: #1c2b4a;
     content: "YOU ARE HERE";
     font-family: ui-monospace, monospace;
     font-size: .65rem;
     font-weight: 900;
-    letter-spacing: .08em;
+    letter-spacing: .09em;
   }
 
   .site-page-panel::before {
@@ -351,9 +365,8 @@
   }
 
   .pixel-first-task {
-    @apply grid gap-[.65rem] border border-l-[5px] border-[var(--campus-surface-border)] border-l-[#ffd23f] p-[.85rem_1rem];
-    background: #fff6d8;
-    box-shadow: 3px 3px 0 rgba(28, 43, 36, .12);
+    @apply grid gap-[.65rem] border-y-2 border-[#1c2b4a] p-[.85rem_1rem];
+    background: #fff8df;
     animation: campus-card-arrive 360ms cubic-bezier(.2, .72, .2, 1) both;
   }
 
@@ -362,12 +375,14 @@
   }
 
   .pixel-activity-choices {
-    @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-[.65rem];
+    @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-x-6;
   }
 
   .pixel-activity-choice {
-    @apply flex min-h-20 w-full items-start gap-3 border border-[rgba(28,43,74,.44)] bg-[var(--campus-surface)] p-[.8rem] text-left text-[#1c2b4a] cursor-pointer;
-    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    @apply flex min-h-20 w-full items-center gap-3 bg-transparent px-2 py-4 text-left text-[#1c2b4a] cursor-pointer;
+    border: 0;
+    border-bottom: 1px solid rgba(28, 43, 74, .2);
+    transition: background-color 160ms ease, color 160ms ease, transform 140ms ease;
     animation: campus-choice-arrive 420ms cubic-bezier(.2, .72, .2, 1) both;
   }
 
@@ -389,17 +404,16 @@
 
   .pixel-activity-choice:hover,
   .pixel-activity-choice:focus-visible {
-    @apply border-[#9c7600] bg-[rgba(255,246,216,.97)];
-    box-shadow: 0 6px 18px var(--campus-surface-shadow);
+    @apply bg-[#fff8df];
   }
 
   .pixel-page .pixel-activity-choice:hover:not(:disabled),
   .pixel-page .pixel-activity-choice:focus-visible:not(:disabled) {
-    @apply -translate-y-0.5;
+    transform: translateY(-1px);
   }
 
   .pixel-activity-choice:active {
-    @apply translate-y-0 scale-[.99];
+    transform: translateY(1px);
   }
 
   .pixel-activity-choice:focus-visible {
@@ -407,22 +421,22 @@
   }
 
   .pixel-activity-icon {
-    @apply grid size-9 flex-none place-items-center border border-[rgba(28,43,74,.35)] bg-[rgba(255,243,196,.9)];
-    transition: background-color 180ms ease, border-color 180ms ease;
+    @apply grid size-9 flex-none place-items-center text-[#52627d];
+    transition: color 160ms ease;
   }
 
   .pixel-activity-choice:hover .pixel-activity-icon,
   .pixel-activity-choice:focus-visible .pixel-activity-icon {
-    @apply border-[#1c2b4a] bg-[#ffd23f];
+    @apply text-[#1c2b4a];
   }
 
   .pixel-disclosure {
-    @apply border border-[var(--campus-surface-border)] bg-[var(--campus-surface)] p-3;
+    @apply border-2 border-[#1c2b4a]/35 bg-[var(--campus-surface-raised)] p-3;
     transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
   }
 
   .pixel-disclosure:hover {
-    @apply border-[#1c2b4a]/70;
+    @apply border-[#1c2b4a]/80;
   }
 
   .pixel-disclosure > summary {
@@ -501,18 +515,13 @@
   }
 
   .pixel-panel {
-    @apply min-w-0 max-w-full border border-[var(--campus-surface-border)];
-    background: var(--campus-surface);
+    @apply min-w-0 max-w-full border-2 border-[#1c2b4a];
+    background: var(--campus-surface-raised);
     box-shadow: 4px 4px 0 var(--campus-surface-shadow);
   }
 
   .pixel-page button {
-    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
-  }
-
-  .pixel-page button:hover:not(:disabled),
-  .pixel-page button:focus-visible:not(:disabled) {
-    @apply transform-none;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
 
   .pixel-page button:focus-visible:not(:disabled) {
@@ -532,10 +541,7 @@
   }
 
   .pixel-info {
-    @apply border border-[var(--campus-surface-border)] px-[10px] py-2 leading-6;
-    background: linear-gradient(120deg, var(--campus-surface-raised), var(--campus-surface));
-    box-shadow: inset 0 1px rgba(255, 255, 255, .9);
-    backdrop-filter: blur(10px) saturate(1.1);
+    @apply border-b border-[#1c2b4a]/20 px-[10px] py-2 leading-6;
   }
 
   .pixel-page [role="alert"],
@@ -548,10 +554,14 @@
   }
 
   .pixel-quest {
-    @apply my-6 grid gap-1.5 p-3.5;
-    @apply min-w-0 border border-l-[5px] border-[var(--campus-surface-border)] border-l-[#ffd23f];
-    background: #fff6d8;
-    box-shadow: 3px 3px 0 rgba(28, 43, 36, .12);
+    @apply my-6 grid min-w-0 gap-1.5 border-y-2 border-[#1c2b4a]/20 px-3.5 py-4;
+  }
+
+  .pixel-quest[role="note"] {
+    border: 2px solid #1c2b4a;
+    border-left: 6px solid #ffd23f;
+    background: #fff8df;
+    box-shadow: 3px 3px 0 rgba(28, 43, 74, .14), inset 0 1px 0 rgba(255, 255, 255, .65);
   }
 
   .pixel-field {
