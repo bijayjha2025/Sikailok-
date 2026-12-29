@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <!-- Subtle PCB & network traces (aligned to 24px grid, seamlessly tiling at 480x480) -->
+  <g stroke="#1c2b4a" stroke-width="0.95" stroke-opacity="0.075" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top horizontal paired bus (left x=0 <-> right x=480 at y=72 and y=96) -->
+    <path d="M0 72H48L72 96H168" />
+    <path d="M0 96H36L48 108H72L84 120" />
+    <path d="M120 72H216L240 48H432L456 72H480" />
+    <path d="M168 96H216L240 72H254" />
+    <path d="M240 84H254" />
+    <path d="M300 78H318L336 96H480" />
+
+    <!-- Top-left to top-right secondary bus (from U1 right pins) -->
+    <path d="M150 128H192L216 152H240L264 128H312L332 108" />
+    <path d="M150 152H180L204 176H288L312 152H384" />
+
+    <!-- Vertical primary bus (top y=0 <-> bottom y=480 at x=120) -->
+    <path d="M120 0V114" />
+    <path d="M120 174V264L144 288V300" />
+    <path d="M120 336V480" />
+
+    <!-- Vertical paired signal bus (top y=0 <-> bottom y=480 at x=336 and x=360) -->
+    <path d="M336 0V45" />
+    <path d="M360 0V192L336 216V330" />
+    <path d="M360 192L384 216V264H480" />
+    <path d="M336 374V480" />
+    <path d="M360 374V480" />
+
+    <!-- Mid-lower horizontal trace (left x=0 <-> right x=480 at y=264) -->
+    <path d="M0 264H66" />
+    <path d="M222 288H264L288 264H360" />
+
+    <!-- Lower horizontal trace (left x=0 <-> right x=480 at y=384) -->
+    <path d="M0 384H90" />
+    <path d="M198 384H252" />
+    <path d="M280 384H312L336 408H456L480 384" />
+
+    <!-- Branch traces around IC U1 -->
+    <path d="M90 144H60L36 168V216L60 240H105" />
+    <path d="M128 174V204L152 228H237" />
+
+    <!-- Branch from REG to ground & test pads -->
+    <path d="M384 352H420L432 364V408" />
+    <path d="M408 168L432 144V120H453" />
+    <path d="M408 168V216L432 237" />
+  </g>
+
+  <!-- Network topology links (subtle dashed packet paths in bottom-left) -->
+  <g stroke="#1c2b4a" stroke-width="1" stroke-opacity="0.11" stroke-dasharray="3 4" stroke-linecap="round">
+    <path d="M77 268L132 305" />
+    <path d="M156 308L210 290" />
+    <path d="M138 324L100 379" />
+    <path d="M151 324L188 379" />
+    <path d="M74 270L94 378" />
+  </g>
+
+  <!-- Medium-weight CS/IT components: ICs, logic gates, network nodes, brackets -->
+  <g stroke="#1c2b4a" stroke-width="1.25" stroke-opacity="0.13" stroke-linecap="round" stroke-linejoin="round">
+    <!-- IC Chip U1 (CPU / Logic) -->
+    <rect x="96" y="120" width="48" height="48" rx="3" />
+    <rect x="103" y="127" width="34" height="34" rx="1" stroke-opacity="0.08" />
+    <!-- U1 symmetric pins (5 per side, aligned to x=120 and y=144) -->
+    <path d="M104 114v6M112 114v6M120 114v6M128 114v6M136 114v6" />
+    <path d="M104 168v6M112 168v6M120 168v6M128 168v6M136 168v6" />
+    <path d="M90 128h6M90 136h6M90 144h6M90 152h6M90 160h6" />
+    <path d="M144 128h6M144 136h6M144 144h6M144 152h6M144 160h6" />
+
+    <!-- AND Logic Gate (top-right) -->
+    <path d="M264 64H282A14 14 0 0 1 282 92H264Z" />
+    <path d="M254 72H264M254 84H264M296 78H302" />
+
+    <!-- NOT Logic Gate (bottom-right bypass) -->
+    <path d="M252 374L272 384L252 394Z" />
+    <circle cx="276" cy="384" r="4" />
+
+    <!-- RAM / Register IC (bottom-right) -->
+    <rect x="312" y="336" width="72" height="32" rx="2" />
+    <path d="M330 336v32M348 336v32M366 336v32" stroke-opacity="0.08" />
+    <path d="M324 330v6M336 330v6M348 330v6M360 330v6M372 330v6" />
+    <path d="M324 368v6M336 368v6M348 368v6M360 368v6M372 368v6" />
+
+    <!-- Central Network Router / Switch Node -->
+    <rect x="132" y="300" width="24" height="24" rx="4" />
+    <path d="M138 312h12M144 306v12" stroke-opacity="0.1" />
+    <!-- Outer network terminal nodes -->
+    <circle cx="72" cy="264" r="6" />
+    <circle cx="216" cy="288" r="6" />
+    <circle cx="96" cy="384" r="6" />
+    <circle cx="192" cy="384" r="6" />
+
+    <!-- Ground (GND) symbol -->
+    <path d="M432 408v8M422 416h20M426 421h12M429.5 426h5" />
+
+    <!-- Subtle code brackets motif (bottom-left) -->
+    <path d="M42 424H37V434L33 438L37 442V452H42" stroke-opacity="0.11" />
+    <path d="M56 424H61V434L65 438L61 442V452H56" stroke-opacity="0.11" />
+    <path d="M52 426L46 450" stroke-opacity="0.09" />
+  </g>
+
+  <!-- Via pads & solder rings -->
+  <g stroke="#1c2b4a" stroke-width="1.2" stroke-opacity="0.14" fill="#dce8f2">
+    <circle cx="96" cy="96" r="3" />
+    <circle cx="120" cy="72" r="2.5" />
+    <circle cx="168" cy="96" r="2.5" />
+    <circle cx="216" cy="72" r="3" />
+    <circle cx="240" cy="84" r="2.2" />
+    <circle cx="336" cy="48" r="3" />
+    <circle cx="336" cy="108" r="3" />
+    <circle cx="192" cy="152" r="2.5" />
+    <circle cx="240" cy="228" r="3" />
+    <circle cx="108" cy="240" r="2.5" />
+    <circle cx="288" cy="264" r="2.5" />
+    <circle cx="384" cy="152" r="3" />
+    <circle cx="456" cy="120" r="2.5" />
+    <circle cx="432" cy="240" r="3" />
+    <circle cx="444" cy="240" r="2.5" />
+    <circle cx="420" cy="240" r="2.5" />
+    <circle cx="384" cy="352" r="2.5" />
+    <circle cx="312" cy="408" r="2.5" />
+  </g>
+
+  <!-- Subtle pin-1 & node accent markers (Sikailok gold #ffd23f) -->
+  <g>
+    <circle cx="106" cy="130" r="2.2" fill="#ffd23f" fill-opacity="0.55" stroke="#1c2b4a" stroke-opacity="0.24" stroke-width="0.9" />
+    <rect x="405" y="165" width="6" height="6" fill="#ffd23f" fill-opacity="0.5" stroke="#1c2b4a" stroke-opacity="0.24" stroke-width="1" transform="rotate(45 408 168)" />
+    <circle cx="320" cy="344" r="2.2" fill="#ffd23f" fill-opacity="0.5" stroke="#1c2b4a" stroke-opacity="0.22" stroke-width="0.9" />
+    <circle cx="144" cy="312" r="2.2" fill="#ffd23f" fill-opacity="0.45" stroke="#1c2b4a" stroke-opacity="0.2" stroke-width="0.8" />
+  </g>
+
+  <!-- Quiet monospace CS/IT blueprint annotations -->
+  <g fill="#1c2b4a" fill-opacity="0.19" font-family="ui-monospace, monospace" font-size="8" font-weight="700" letter-spacing="0.06em">
+    <text x="16" y="42">1010</text>
+    <text x="128" y="34">CLK</text>
+    <text x="120" y="147" text-anchor="middle">U1</text>
+    <text x="394" y="62">BUS0</text>
+    <text x="256" y="148">0xFF</text>
+    <text x="20" y="254">TX/RX</text>
+    <text x="162" y="315">HUB</text>
+    <text x="316" y="324">REG 08</text>
+    <text x="418" y="438">GND</text>
+    <text x="252" y="458">0110</text>
+  </g>
+</svg>

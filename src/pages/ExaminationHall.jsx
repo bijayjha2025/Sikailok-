@@ -17,6 +17,7 @@ import QuestionPanel from '../components/examinationHall/QuestionPanels.jsx'
 import CodeRunnerPanel from '../components/examinationHall/CodeRunnerPanel.jsx'
 import AchievementToast from '../components/achievementHall/AchievementToast.jsx'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import { CampusEmblem } from '../components/CampusScenes.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 
 const languageDescriptions = {
@@ -157,9 +158,12 @@ function ExaminationHall({
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.24, ease: [0.2, 0.72, 0.2, 1] }}
        >
-        <div className="grid gap-2">
-         <p className="pixel-kicker">Practice</p>
-         <h1 className="pixel-title m-0">Examination Hall</h1>
+        <div className="flex items-center gap-4">
+         <CampusEmblem variant="examination-hall" />
+         <div className="min-w-0">
+          <p className="pixel-kicker">Practice</p>
+          <h1 className="pixel-title m-0">Examination Hall</h1>
+         </div>
         </div>
         <section className="grid gap-3" aria-labelledby="exam-language-heading">
          <h2 id="exam-language-heading" className="m-0 text-lg font-extrabold">Choose a language</h2>

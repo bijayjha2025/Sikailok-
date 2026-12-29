@@ -23,14 +23,10 @@ Its main functions include:
 - Helping identify source and destination devices.
 - Supporting packet forwarding across networks.
 
-IP does not guarantee that every packet will reach its destination.
-
-It works with other protocols to support communication.
+IP does not guarantee that every packet will reach its destination. It works with other protocols to support communication.
 
 ## What Is Transmission Control Protocol (TCP)?
-TCP stands for Transmission Control Protocol. It is a transport-layer protocol that helps applications exchange data reliably.
-
-TCP establishes a connection between communicating endpoints before transferring data.
+TCP stands for Transmission Control Protocol. It is a transport-layer protocol that helps applications exchange data reliably. TCP establishes a connection between communicating endpoints before transferring data.
 
 Its major functions include:
 - Establishing connections.
@@ -43,9 +39,7 @@ Its major functions include:
 Example: TCP is commonly used for web communication and file transfers where reliable delivery is important.
 
 ## What Is User Datagram Protocol (UDP)?
-UDP stands for User Datagram Protocol. It is a transport-layer protocol that allows data to be sent without establishing a connection first.
-
-It has less communication overhead than TCP. UDP does not provide built-in guarantees of delivery, ordering or retransmission. It is useful when low delay is important.
+UDP stands for User Datagram Protocol. It is a transport-layer protocol that allows data to be sent without establishing a connection first. It has less communication overhead than TCP. UDP does not provide built-in guarantees of delivery, ordering or retransmission. It is useful when low delay is important.
 
 Examples of applications include:
 - Real-time voice communication.
@@ -58,22 +52,18 @@ Example: During a live voice call, receiving the latest audio quickly may be mor
 ## Difference Between TCP and UDP
 |TCP|	UDP|
 |---|------|
-|Connection-oriented.|	Connectionless.|
-|Provides reliable data delivery mechanisms.|	Does not guarantee delivery.|
-|Supports retransmission of missing data.|	Does not provide built-in retransmission.|
-|Maintains data order.|	Does not guarantee data order.|
-|Has more communication overhead.|	Has less communication overhead.|
-|Used when reliability is important.|	Useful when low delay and simplicity are important.|
+|It is connection-oriented protcol, meaning a connection is first established between the sender and receive.|	It is Connectionless protocol as there is no any connection. |
+|It provides reliable data delivery mechanisms.| It does not guarantee delivery.|
+|It supports retransmission of missing data.|	It does not provide built-in retransmission.|
+|It also maintains data order.|	It does not guarantee data order.|
+|It has comparably more communication overhead.| It has less communication overhead.|
+|It is used when reliability is important.|	It is useful when low delay and simplicity are considered.|
 
 ## What Is HTTP?
-HTTP stands for Hypertext Transfer Protocol. It is a communication protocol used to transfer information between web browsers and web servers.
-
-When you open a website, the browser sends an HTTP request to the server.The server processes the request and sends a response. HTTP helps browsers and servers communicate.
+HTTP stands for Hypertext Transfer Protocol. It is a communication protocol used to transfer information between web browsers and web servers. When we open a website, the browser sends an HTTP request to the server.The server processes the request and sends a response. HTTP helps browsers and servers communicate.
 
 ## What Is HTTPS?
-HTTPS stands for Hypertext Transfer Protocol Secure. It is the secure version of HTTP.
-
-HTTPS uses encryption through TLS (Transport Layer Security) to protect communication between a browser and a web server.
+HTTPS stands for Hypertext Transfer Protocol Secure. It is the secure version of HTTP. HTTPS uses encryption through TLS (Transport Layer Security) to protect communication between a browser and a web server.
 
 It helps protect information from being easily read or changed during transmission.
 
@@ -84,12 +74,14 @@ Examples:
 - Government websites.
 
 ## Difference Between HTTP and HTTPS
-HTTP	HTTPS
-Does not provide encryption by itself.	Uses TLS to protect communication.
-Data may be transmitted without transport encryption.	Data is encrypted during transmission.
-Provides basic web communication.	Provides protected web communication.
-Does not use TLS security.	Uses TLS security.
-Important: HTTPS helps protect communication, but it does not guarantee that a website itself is honest or trustworthy.
+|HTTP|	HTTPS|
+|---|------|
+|Does not provide encryption by itself. | Uses TLS to protect communication.|
+|Data may be transmitted without transport encryption. | Data is encrypted during transmission.|
+|Provides basic web communication. | Provides protected web communication.|
+|Does not use TLS security. | Uses TLS security.|
+
+> Important: HTTPS helps protect communication, but it does not guarantee that a website itself is honest or trustworthy.
 
 ## What Is FTP?
 FTP stands for File Transfer Protocol. It is a network protocol used to transfer files between computers over a network.
@@ -106,51 +98,13 @@ SMTP stands for Simple Mail Transfer Protocol. It is a protocol used to send e-m
 Other e-mail protocols, such as IMAP and POP3, are commonly used to retrieve or synchronize received messages.
 
 ## What Is TCP/IP?
-TCP/IP stands for Transmission Control Protocol/Internet Protocol.
-
-It is a collection of communication protocols that allows different devices and networks to communicate over the Internet.
-
-TCP/IP provides a common foundation for Internet communication.
+TCP/IP stands for Transmission Control Protocol/Internet Protocol. It is a collection of communication protocols that allows different devices and networks to communicate over the Internet. TCP/IP provides a common foundation for Internet communication.
 
 Basic Working of TCP/IP
 The TCP/IP model is commonly explained using four layers.
-
-1. Application Layer
-Provides network services used by applications.
-
-Examples:
-- HTTP.
-- HTTPS.
-- FTP.
-- SMTP.
-- DNS.
-
-2. Transport Layer
-Manages communication between applications.
-
-Examples:
-- TCP.
-- UDP.
-
-3. Internet Layer
-Handles logical addressing and packet routing.
-
-Example:
-- IP.
-
-4. Network Access Layer
-Handles communication over the physical or local network connection.
-
-Examples:
-- Ethernet.
-- Wi-Fi.
-
-## How Network Protocols Work Together
-Consider opening a secure website.
-1. The browser uses DNS to find the website's IP address.
-2. IP helps route packets towards the server.
-3. TCP may provide reliable transport for the communication.
-4. TLS helps secure the connection.
-5. HTTP communicates the browser's request and server's response.
-6. The browser displays the received website content.
-The exact protocol combination depends on the technologies being used. For example, HTTP/3 uses QUIC over UDP rather than TCP.
+|Layers|	Roles|
+|---|------|
+|Application Layer | Provides network services used by applications. Examples: HTTP, HTTPS, FTP, SMTP, DNS.|
+|Transport Layer | Manages communication between applications. Examples: TCP, UDP. |
+|Internet Layer| Handles logical addressing and packet routing. Example: IP |
+|Network Access Layer | Handles communication over the physical or local network connection. Examples: Ethernet., Wi-Fi. |

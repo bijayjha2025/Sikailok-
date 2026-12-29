@@ -35,7 +35,7 @@ function BadgeGrid({ badges, unlockedAt }) {
      <p className="pixel-info m-0">Nothing here yet. Keep practising!</p>
     ) : (
     
-    <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
      {visible.map((badge, index) => (
      <motion.li
       key={badge.id}
@@ -43,10 +43,10 @@ function BadgeGrid({ badges, unlockedAt }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.24, delay: Math.min(index % 3, 2) * 0.04, ease: [0.2, 0.72, 0.2, 1] }}
-      className={`grid content-start gap-2 border-2 p-3 ${badge.earned ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-slate-100'}`}
+      className="grid content-start gap-2 border-b border-[#1c2b4a]/20 py-4"
      >
      <div className="flex items-center gap-3">
-     <span className={`shrink-0 text-3xl ${badge.earned ? '' : 'opacity-40 grayscale'}`} aria-hidden="true">
+     <span className={`shrink-0 text-3xl ${badge.earned ? 'text-[#9c7600]' : 'opacity-40 grayscale'}`} aria-hidden="true">
       {(() => { const Icon = badge.icon; return <Icon size={32} strokeWidth={2} /> })()}
      </span>
       <div className="min-w-0">

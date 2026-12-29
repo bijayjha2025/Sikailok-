@@ -22,7 +22,7 @@ function SubjectShelf({ subject  }) {
     {(() => { const Icon = LANGUAGE_ICONS[subject.id]; return <Icon className="inline" size={20} aria-hidden="true" /> })()} {label}</h3>
    </div>
    
-   <span className={`flex shrink-0 items-center gap-1 border-2 border-[#1c2b4a] px-2 py-1 text-sm font-bold ${earned ? 'bg-[#ffd23f]' : 'bg-slate-200 text-slate-500'}`} title={earned ? `${label} Champion trophy earned` : `Solve every ${label} question to win this trophy`}><Trophy size={16} aria-hidden="true" /> {earned ? 'Champion' : 'Locked'}</span>
+   <span className={`flex shrink-0 items-center gap-1 text-sm font-bold ${earned ? 'text-[#9c7600]' : 'text-slate-500'}`} title={earned ? `${label} Champion trophy earned` : `Solve every ${label} question to win this trophy`}><Trophy size={16} aria-hidden="true" /> {earned ? 'Champion' : 'Locked'}</span>
   </div>
 
  <div className="grid gap-1">
@@ -30,8 +30,8 @@ function SubjectShelf({ subject  }) {
   <p className="m-0 text-sm font-semibold">{solved} of {total} solved</p>
  </div>
  
- <ul className="m-0 flex list-none flex-wrap gap-2 p-0 text-xs font-bold">{Object.entries(byDifficulty).map(([level, count]) => (
-  <li key={level} className="border border-[#1c2b4a] bg-white px-2 py-1">{level}: {count.solved}/{count.total}</li>))}
+ <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs font-bold">{Object.entries(byDifficulty).map(([level, count]) => (
+  <li key={level}><span className="text-slate-600">{level}:</span> {count.solved}/{count.total}</li>))}
  </ul>
  
  <dl className="m-0 grid grid-cols-2 gap-2 text-sm">
@@ -55,7 +55,7 @@ function SubjectShelf({ subject  }) {
     ))}
   </p>
   
-  <details className="pixel-disclosure bg-white/70">
+  <details className="pixel-disclosure">
    <summary className="text-sm">Topic breakdown ({topics.length})</summary>
    <div className="mt-3 grid gap-2">
     {topics.map((topic) => (

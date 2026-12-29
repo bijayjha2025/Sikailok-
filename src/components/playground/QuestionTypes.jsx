@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { Trash2 } from 'lucide-react'
 import PixelSelect from '../PixelSelect.jsx'
 
 function ChoiceButton({ children, selected, disabled, onClick }) {
   return (
     <motion.button
-     className={`w-full rounded border-2 px-3 py-3 text-left font-semibold transition-colors ${selected ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-white hover:border-[#1c2b4a]'}`}
+     className={`w-full border-b border-[#1c2b4a]/20 px-3 py-3 text-left font-semibold transition-colors ${selected ? 'bg-[#fff3c4]' : 'bg-transparent hover:bg-[#fff8df]'}`}
      type="button"
      aria-pressed={selected}
      disabled={disabled}
@@ -46,7 +47,7 @@ function SpotbugQuestion({ question, answer, onChange, disabled }) {
   {question.codeLines.map((line, index) => (
   <motion.button
    key={line.id}
-   className={`grid grid-cols-[2rem_1fr] gap-3 rounded border-2 px-3 py-2 text-left font-mono text-sm ${answer === line.id ? 'border-[#1c2b4a] bg-[#fff3c4]' : 'border-slate-300 bg-white hover:border-[#1c2b4a]'}`}
+   className={`grid grid-cols-[2rem_1fr] gap-3 border-b border-[#1c2b4a]/20 px-3 py-2 text-left font-mono text-sm ${answer === line.id ? 'bg-[#fff3c4]' : 'bg-transparent hover:bg-[#fff8df]'}`}
    type="button"
    aria-pressed={answer === line.id}
    disabled={disabled}
@@ -97,7 +98,7 @@ function SequenceQuestion({ question, answer = [], onChange, disabled }) {
      </div>
     </div>
     
-    <div className="grid gap-2 rounded border-2 border-dashed border-slate-300 p-3">
+    <div className="grid gap-2 border-y-2 border-[#1c2b4a]/20 py-3">
      <h3 className="m-0 text-sm font-bold">Your order</h3>
      {selectedIds.length === 0 ? <p className="m-0 text-sm text-slate-500">No steps selected yet.</p> : null}
      <AnimatePresence initial={false}>
@@ -114,13 +115,14 @@ function SequenceQuestion({ question, answer = [], onChange, disabled }) {
          exit={{ opacity: 0, scale: 0.96 }}
          transition={{ duration: 0.18 }}
          whileTap={disabled ? undefined : { scale: 0.985 }}
-         className="rounded border border-slate-300 bg-white px-3 py-2 text-left"
+         className="flex items-center justify-between gap-3 border-b border-[#1c2b4a]/20 px-3 py-2 text-left transition-colors hover:bg-[#fff8df]"
          type="button"
          disabled={disabled}
          aria-label={`Remove step ${index + 1}: ${step.label}`}
          onClick={() => onChange(selectedIds.filter((item) => item !== id))}
         >
-         {index + 1}. {step.label}
+         <span>{index + 1}. {step.label}</span>
+         <Trash2 size={16} aria-hidden="true" className="shrink-0 text-[#52627d]" />
         </motion.button>
         )
        })}
@@ -137,7 +139,7 @@ function MatchQuestion({ question, answer = {}, onChange, disabled }) {
    <div className="grid gap-3">
     {question.leftItems.map((item) => (
     
-    <div key={item.id} className="grid gap-2 rounded border border-slate-200 p-3 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:items-center">
+    <div key={item.id} className="grid gap-2 border-b border-[#1c2b4a]/20 py-3 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:items-center">
      <span className="font-bold">{item.label}</span>
      <PixelSelect
       label={`Choose a definition for ${item.label}`}
@@ -161,7 +163,7 @@ function FlowchartQuestion({ question, answer = {}, onChange, disabled }) {
   return (
    <ol className="grid gap-2 pl-6">
     {question.flowSteps.map((step) => (
-    <li key={step.id} className="rounded border border-slate-200 bg-white p-3">
+    <li key={step.id} className="border-b border-[#1c2b4a]/20 py-3 last:border-b-0">
     {step.blank ? (
      <PixelSelect
       label="Choose the missing flowchart step"

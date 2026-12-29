@@ -37,16 +37,14 @@ CAT6 is a type of twisted-pair network cable used to connect computers, routers,
 | Separator | It is an internal plastic separator that reduce signal interference. |
 
 ### b. Optical Fiber Cable:
-It is a high-speed communication cable made of thin strands of plastic or glass. It uses light waves to transmit data signals from one end to the other, allowing data to travel at very high speeds with minimal loss. Compared to twisted pair, optical fiber is more powerful, reliable, and efficient. Because of its speed and quality, it is widely used by Internet Service Providers (ISPs) for providing fast internet services. Common connectors used with optical fiber cables include Straight Tip (ST), Screw-Mounted Adaptors (SMA), and Subscriber Connector (SC). An optical fibre cable is a communication cable that carries information in the form of light signals.It contains very thin strands of glass or plastic called optical fibres. When information is transmitted, it is converted into light signals that travel through the fibre. Optical fibre uses a principle called total internal reflection, which helps light remain inside the fibre as it travels.
+It is a high-speed communication cable made of thin strands of plastic or glass. It uses light waves to transmit data signals from one end to the other, allowing data to travel at very high speeds with minimal loss. When information is transmitted, it is converted into light signals that travel through the fibre. Optical fibre uses a principle called total internal reflection, which helps light remain inside the fibre as it travels. Compared to twisted pair, optical fiber is more powerful, reliable, and efficient. Because of its speed and quality, it is widely used by Internet Service Providers (ISPs) for providing fast internet services. Common connectors used with optical fiber cables include Straight Tip (ST), Screw-Mounted Adaptors (SMA), and Subscriber Connector (SC).
 
 Fun Facts 
-- Speed of Light: Optical fiber sends data using light pulses, traveling at near light speed (over 
-200,000 km/s) 
-- Hair-Thin Power: These cables are thinner than a human hair but can carry terabytes of data 
-over long distances 
+- Speed of Light: Optical fiber sends data using light pulses, traveling at near light speed (over 200,000 km/s) 
+- Hair-Thin Power: These cables are thinner than a human hair but can carry terabytes of data over long distances 
 - Bendable Glass: Made up of glass or plastic but they can be bent without breaking. 
 
-Structure of Optical Fiber:
+### Structure of Optical Fiber:
 | Parts | Descriptions |
 |-------|--------------|
 | Outer Jacket | Covers the fiber against damage caused. |
@@ -56,39 +54,59 @@ Structure of Optical Fiber:
 | Core | The thin, central part made of glass or plastic where light signals travel to carry data. |  
 
 Advantages:
-- Supports very high data transmission speeds.
-- Can carry information over long distances.
-- Less affected by electromagnetic interference.
-- Suitable for high-capacity communication.
+- It supports very high data transmission speeds.
+- It can carry information over long distances.
+- It is less affected by electromagnetic interference.
+- It is very suitable for high-capacity communication.
 
 Limitations:
 - Installation can be expensive.
-- Requires special equipment.
 - Fibres need careful handling because they can be damaged.
 
-Example: Many modern high-speed Internet connections use optical fibre cables.
+### c. Coaxial Cable
+Coaxial Cable is a type of guided media made of plastics, and copper wires which transmit the signal in electrical form rather than light form. Coaxial cable is also known as coax. The core copper conductor is used for the transmission of signals and the insulator is used to provide insulation to the copper conductor the insulator is surrounded by a braided metal conductor which helps to prevent the interference of electrical signals and prevent cross talk. This entire setup is again covered with a protective plastic layer to provide extra safety to the cable. It is commonly used in cable television and internet connections.
 
-#### 2. Coaxial Cable
-A coaxial cable is a communication cable that contains a central copper conductor surrounded by insulating and protective layers. It is designed to carry electrical signals.
-
-It is commonly used in:
-- Cable television.
-- Internet connections.
-- Some communication systems.
+### Structure of Coaxial Cable:
+| Parts | Descriptions |
+|-------|--------------|
+| Copper conductor | A central conductor, which consists of copper. The conductor is the point at which data is transmitted. |
+| Insulator | Dielectric plastic insulation around the copper conductor. it is used to maintain the spacing between the center conductor and shield. |
+| Braided mesh | A braided mesh of copper helps to shield from electromagnetic interference, The braid provides a barrier against EMI moving into and out of the coaxial cable. |
+| Protective plastic layer | An external polymer layer, which has a plastic coating. It is used to protect internal layers from damage. |
 
 Advantages:
 - Better shielding than basic twisted-pair cables.
 - Can carry signals over relatively longer distances.
-- Durable construction.
+- It supports high bandwidth.
+- They are less affected by noise or cross-talk or electromagnetic inference.
+- It supports multiple channels.
 
 Limitations:
-- Thicker than twisted-pair cables.
+- It is thicker than twisted-pair cables as it has multiple layers.
 - Less flexible in some installations.
-- Installation can be more difficult.
+- Coaxial cables are expensive.
 
 ## Unguided Media
-Unguided communication media is also known as wireless communication. It transfers data and information without using wires or cables instead it uses radio waves or signals. 
+Unguided communication media is also known as wireless communication. It transfers data and information without using wires or cables instead it uses radio waves or signals. The signals travel through air or space using electromagnetic waves.
 
+The major types include:
+### a. Radio Waves
+Radio waves are electromagnetic signals used for various wireless communication technologies, such as Wi-Fi, Bluetooth and radio broadcasting. Electromagnetic waves ranging in frequencies between 3 kHz and 1 GHz are normally called radio waves. Radio waves are omnidirectional. When an antenna transmits radio waves, they are propagated in all directions. This means that the sending and receiving antennas do not have to be aligned. A sending antenna sends waves that can be received by any receiving antenna. The omnidirectional property has a disadvantage, too. The radio waves transmitted by one antenna are susceptible to interference by another antenna that may send signals using the same frequency or band. It is used in WAN (Wide Area Network) as well as in mobile cellular phones. Radio wave spread in large area so they can penetrate the wall.
+
+### b. Microwaves
+Electromagnetic waves having frequencies between 1 and 300 GHz are called microwaves. Microwaves are unidirectional. The sending and receiving antennas need to be aligned. The unidirectional property has an obvious advantage. A pair of antennas can be aligned without interfering with another pair of aligned antennas.
+
+There are two types of microwaves:
+### Terrestrial Microwave
+Terrestrial Microwave are microwaves that transmits the beam of a radio signal from one ground based antenna to another ground based antenna. Its frequency range is from 4 GHz to 23 GHz and it supports the bandwidth range from 1 to 10 Mbps. It is inexpensive for short distance but is expensive for long distance because it requires a higher tower length for a longer distance. Regarding the disadvantages, the signals need a clear path between antennas so obstructions like buildings, trees, or mountains can block the signal. Bad weather, especially rain can also disrupt the signal, leading to poor performance. Setting up the infrastructure, including towers and antennas, can be expensive. Also the regular maintenance is necessary to keep the system running smoothly, which can be costly and time-consuming.
+
+### Satellite Microwave Communication
+> Discussed in another section
+
+### c. Infrared Waves
+Infrared waves, with frequencies from 300 GHz to 400 THz can be used for short-range communication. Infrared waves with high frequencies cannot penetrate walls. This prevents interference between one system and another, for example, a short range communication system in one room cannot be affected by another system in the next room. When we use our infrared remote control, we do not interfere with the use of the remote by our neighbours. In addition, we cannot use infrared waves outside a building because the sun's rays contain infrared waves that can interfere with the communication. It is used in TV remotes, wireless mouse, keyboard, printer, etc. Infrared signal supports high bandwidth, so the data rate will be very high.
+
+## Technologies that uses electromagnetic waves
 ### a. Wi-Fi (Wireless Fidelity)
 Wi-Fi is a wireless technology that allows devices to connect to the Internet without using cables. It uses radio signals to send and receive data and works on 2.4 GHz and 5 GHz frequency bands. Wi-Fi uses devices access points like routers to connect phones, computers, tablets to the Internet. The router is connected to the internet by a wired connection and then it transmits wireless signals to surrounding devices. It can provide services to multiple devices at a time.
 
@@ -99,55 +117,7 @@ Bluetooth is a wireless technology that allows devices to share data over short 
 Radio Frequency Identification is a wireless technology that identifies and track objects, animals or people using small electronic tags based on the radio waves. It works with two parts: an RFID reader and an RFID tag. The tag contains a tiny electronic chip and an antenna. The reader sends out radio waves, and when a tag comes close, it responds by sending back the stored data. It is a fast and reliable way to collect data and is used in stores, offices, schools, and transportation systems. 
  
 ### d. Satellite communication
-It is a method of sending information wirelessly across the world using artificial satellites placed in outer space. Using satellite communication, we can transfer text, photos, videos, and more to any part of the world. Satellites work like microwave relay stations in the sky, receiving signals from one place and sending them to another. Today, many countries use satellites for different purposes, such as TV broadcasting, weather forecasting, military communication, GPS navigation, and Internet services.
-
-
-Signals travel through air or space using electromagnetic waves.
-
-The major types include:
-#### 1. Radio Waves
-Radio waves are electromagnetic waves used to transmit information wirelessly.
-
-They are commonly used in:
-- Radio broadcasting.
-- Television broadcasting.
-- Mobile communication.
-- Wi-Fi.
-- Bluetooth.
-
-Example: A radio station broadcasts signals that can be received by radios in different locations.
-
-#### 2. Microwaves
-Microwaves are electromagnetic waves used in wireless communication. They are commonly used for point-to-point communication and satellite links.
-
-Applications include:
-- Satellite communication.
-- Mobile communication infrastructure.
-- Wireless communication links.
-
-Microwave communication often requires a relatively clear path between transmitting and receiving antennas.
-
-#### 3. Infrared Waves
-Infrared waves are electromagnetic waves commonly used for short-distance communication.
-
-They are used in:
-- Television remote controls.
-- Some sensors.
-- Certain short-range communication systems.
-Infrared communication generally requires a clear path or suitable positioning between devices.
-
-#### 4. Satellite Communication
-Satellite communication uses artificial satellites to receive and transmit information between distant locations.
-
-A communication satellite receives signals from one ground station and sends them to another location.
-
-It is used in:
-- Satellite television.
-- Satellite Internet.
-- Weather communication.
-- Navigation systems.
-- Communication in remote areas.
-
+It is a method of sending information wirelessly across the world using artificial satellites placed in outer space. Satellites work like microwave relay stations in the sky, receiving signals from one place and sending them to another. A satellite get signal from ground based station, enhance that signal and transfer back to another ground based station that is situated at different location on the earth. They orbit high above the planet, allowing them to cover large areas, resulting in better long-distance communication, GPS navigation, and weather monitoring. It can reach remote and rural locations where other communication methods might not be available. They allow for communication over very long distances, including intercontinental connections, without the need for physical infrastructure on the ground. Satellites are less affected by geographical obstacles like mountains or buildings, providing a more consistent and reliable signal.Satellites can efficiently broadcast information to a large number of receivers simultaneously. Thus, they can be used for various applications, including internet, phone services, TV broadcasting, emergency communication, weather forecasting, military communication, and GPS navigation. However, launching and maintaining satellites is very expensive.
 
 ## Guided vs Unguided media 
 | Guided Media| Unguided Media |
@@ -158,22 +128,3 @@ It is used in:
 | Provides a fixed path or direction for data. | No fixed path; data travels freely through the air. |
 | Also called wired media. | Also called wireless media. |
 | Examples: CAT6 cable, Coaxial cable, Optical fiber. | Examples: Wi-Fi, Bluetooth, Microwave, Satellite, Infrared | 
-
-
-
-### Data Transmission
-Data transmission is the process of sending information from one device to another through a communication medium. For example, when you send a photograph to your friend, the information travels through a communication network until it reaches your friend's device.
-
-What Is a Signal?
-A signal is a physical form of information used to carry data from one place to another. Communication systems use signals to transmit information.
-
-There are two basic types:
-#### Analog Signal
-An analog signal changes continuously over time.
-Examples:
-- Traditional radio signals.
-- Natural sound waves.
-- Traditional analog telephone signals.
-
-#### Digital Signal
-A digital signal represents information using separate values, commonly binary digits 0 and 1.Computers and digital devices use digital information for processing and communication.

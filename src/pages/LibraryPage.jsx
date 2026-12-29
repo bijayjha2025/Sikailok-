@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import NotesViewer from '../components/library/NotesViewer'
 import CampusPageHeader from '../components/CampusPageHeader.jsx'
+import { CampusEmblem } from '../components/CampusScenes.jsx'
 import FirstTaskCard from '../components/FirstTaskCard.jsx'
 import { extractMetaDescription, useDocumentMeta } from '../hooks/useDocumentMeta.js'
 
@@ -112,8 +113,12 @@ function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.22, ease: [0.2, 0.72, 0.2, 1] }}
             >
-              <div className="grid gap-3">
-                <h1 className="pixel-title m-0">Library</h1>
+              <div className="flex items-center gap-4">
+                <CampusEmblem variant="library" />
+                <div className="min-w-0">
+                  <p className="pixel-kicker">Study &amp; notes</p>
+                  <h1 className="pixel-title m-0">Library</h1>
+                </div>
               </div>
               <FirstTaskCard title="Choose a subject" instruction="Pick one to open its lessons.">
                <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a notes subject">
