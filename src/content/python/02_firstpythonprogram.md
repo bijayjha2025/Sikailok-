@@ -34,4 +34,4 @@ Output:
 Hello
 ```
 
->> Triple quotation marks create a string, not an actual comment. The string is not displayed unless we use print(). When used at the beginning of a function, class, or module, it can serve as documentation called a docstring.
+> Triple quotation marks create a string, not an actual comment. The string is not displayed unless we use print(). When used at the beginning of a function, class, or module, it can serve as documentation called a docstring.

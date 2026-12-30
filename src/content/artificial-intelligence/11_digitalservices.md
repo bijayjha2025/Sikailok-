@@ -19,11 +19,11 @@ E-Commerce can be divided into different types based on who is buying and sellin
 | Business to Consumer (B2C) | Business to Consumer refers to transactions in which a business sells products or services directly to individual customers. *Example: A customer purchasing a smartphone from Daraz.* |
 | Business to Business (B2B) | Business to Business refers to transactions in which one business sells products or services to another business. *Example: A wholesaler supplying electronic products to a retail shop.* |
 | Consumer to Consumer (C2C) | Consumer to Consumer refers to transactions in which individuals sell products or services directly to other individuals. *Example: A person selling a second-hand bicycle through Facebook marketplace.* |
-| Consumer to Business (C2B) | Consumer to Business refers to transactions in which individuals provide products or services to businesses.*Example: A freelance graphic designer creating a logo for a company and receiving payment.* |
+| Consumer to Business (C2B) | Consumer to Business refers to transactions in which individuals provide products or services to businesses. *Example: A freelance graphic designer creating a logo for a company and receiving payment.* |
 
 > Regarding online payment methods, e-commerce platforms provide different ways to make payments such as debit and credit cards, digital wallets, mobile banking, QR code payments and Cash on delivery.
 
->> *Examples in Nepal:* eSewa, Khalti, and Fonepay-supported payments.
+> *Examples in Nepal:* eSewa, Khalti, and Fonepay-supported payments.
 
 ### Advantages of E-Commerce
 1. Customers can shop from home as there is no need to visit physical stores.

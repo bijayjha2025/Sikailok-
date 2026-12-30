@@ -11,13 +11,13 @@ Therefore, telecommunication means communicating over a distance.
 To make this communication possible, different device are connected together. This connection is called a network. A network can use wires or work wirelessly. 
 
 ## Importance of Telecommunication
-#### 1. People can communicate within seconds.
-#### 2. People can communicate with others around the world.
-#### 3. Students can attend online classes and access educational resources.
-#### 4. Organizations can communicate with customers and employees.
-#### 5. Doctors can provide medical advice through telemedicine.
-#### 6. People can quickly contact emergency responders.
-#### 7. News and important information can reach large numbers of people.
+1. People can communicate within seconds.
+2. People can communicate with others around the world.
+3. Students can attend online classes and access educational resources.
+4. Organizations can communicate with customers and employees.
+5. Doctors can provide medical advice through telemedicine.
+6. People can quickly contact emergency responders.
+7. News and important information can reach large numbers of people.
 
 ## Some important terminologies: 
 ### a. Broadband:
@@ -47,7 +47,7 @@ They are third, fourth and fifth generations of mobile network technology which 
 ### e. Data Packets:
 When we send information over a computer network, it is broken into small parts called data packets. These packets travel across the network and are put back together at the destination. Each packet carries a part of the message, along with details like the sender’s and receiver’s addresses, so it reaches the correct place. It helps to send information faster, make data transfer more reliable and ensure efficient communication over long distances. As a result, large files can be transferred in smaller units as well as different packets can travel through available network paths. The lost packets can also sometimes be retransmitted.
 
->> Remember: A simplified data packet may contain source information, destination information, actual data being transmitted alongside  control information.
+> Remember: A simplified data packet may contain source information, destination information, actual data being transmitted alongside  control information.
 
 ### f. Frequency:
 In telecommunication, frequency shows how often data signals are sent over a communication channel in one second. It helps decide how fast and clearly signals can travel through the air or wires. *It can be defined as the number of complete cycles or oscillations made by a signal wave in one second. It is measured in Hz(Hertz).*
@@ -99,39 +99,39 @@ Communication technology has developed significantly over time. People have cont
 | vii. Internet-Based Communication | The Internet introduced many new communication methods, including e-mail, instant messaging, video conferencing, social networking and online collaboration. |
 
 ## Advantages of Telecommunication
-#### a. It makes communication faster.
-#### b. It connects people across long distances.
-#### c. It also supports online education.
-#### d. With the help of telecommunication, businesses operate efficiently.
-#### e. It provides quick access to information.
-#### f. It can be extremely beneficial in emergency communication.
+- It makes communication faster.
+- It connects people across long distances.
+- It also supports online education.
+- With the help of telecommunication, businesses operate efficiently.
+- It provides quick access to information.
+- It can be extremely beneficial in emergency communication.
 
 ## Limitations of Telecommunication
-#### a. It requires suitable devices and infrastructure which may not be possible everywhere.
-#### b. Some services require Internet connectivity which can be a problem.
-#### c. Network problems may interrupt communication.
-#### d. Personal information may be exposed if security is weak.
+- It requires suitable devices and infrastructure which may not be possible everywhere.
+- Some services require Internet connectivity which can be a problem.
+- Network problems may interrupt communication.
+- Personal information may be exposed if security is weak.
 
 ## Computer Network
 A computer network is a group of two or more computers or devices connected together to communicate and share information and resources. These devices may be connected using cables or wireless technologies. For example, computers in a school computer laboratory may be connected to share files and printers.
 
 Computer networks are needed for:
-#### 1. *Sharing Files:* In a network, users can exchange documents, photographs, videos and other files.
-#### 2. *Sharing Hardware:* Multiple computers can use shared devices such as printers and storage systems, helping in better utilization of resources.
-#### 3. *Communication:* Users can communicate through e-mail, messaging and other network services.
-#### 4. *Collaboration:* People can work together on shared documents and projects.
+1. *Sharing Files:* In a network, users can exchange documents, photographs, videos and other files.
+2. *Sharing Hardware:* Multiple computers can use shared devices such as printers and storage systems, helping in better utilization of resources.
+3. *Communication:* Users can communicate through e-mail, messaging and other network services.
+4. *Collaboration:* People can work together on shared documents and projects.
 
 ### Advantages of Computer Networks
-#### 1. Resource sharing: Multiple users can share printers, files and other resources.
-#### 2. Fast communication: Information can be exchanged quickly.
-#### 3. Data sharing: Users can access shared information.
-#### 4. Cost saving: Shared resources may reduce equipment costs.
-#### 5. Collaboration: People can work together from different locations.
-#### 6. Centralized management: Information and resources can be managed centrally in suitable network systems.
+1. Resource sharing: Multiple users can share printers, files and other resources.
+2. Fast communication: Information can be exchanged quickly.
+3. Data sharing: Users can access shared information.
+4. Cost saving: Shared resources may reduce equipment costs.
+5. Collaboration: People can work together from different locations.
+6. Centralized management: Information and resources can be managed centrally in suitable network systems.
 
 ### Disadvantages of Computer Networks
-#### 1. Security risks: Unauthorized users may try to access network resources.
-#### 2. Maintenance: Networks require regular maintenance.
-#### 3. Initial cost: Setting up a network may require equipment and installation costs.
-#### 4. Network failure: A network problem may interrupt communication.
-#### 5. Dependency: Users may be unable to access shared resources when the network is unavailable.
+1. Security risks: Unauthorized users may try to access network resources.
+2. Maintenance: Networks require regular maintenance.
+3. Initial cost: Setting up a network may require equipment and installation costs.
+4. Network failure: A network problem may interrupt communication.
+5. Dependency: Users may be unable to access shared resources when the network is unavailable.

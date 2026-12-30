@@ -93,7 +93,7 @@ Python provides four important blocks for exception handling:
 3. else
 4. finally
 
-# Blocks in exception handling
+## Blocks in exception handling
 - The `try` block contains the code that might generate an error during program execution.
 - The `except` block is used to handle errors generated inside the try block. If an error occurs, Python executes the matching except block instead of stopping the program abruptly.
 - The `else` block executes only when no error occurs inside the try block. In simple words, if the try block executes successfully, the else block runs.
@@ -207,7 +207,7 @@ try:
 except ValueError:
     print("Please enter a valid integer")
 ```
-# Here, the user enters `hello`, which cannot be converted into an integer. Therefore, Python raises a `ValueError`, and the `except` block handles it.
+Here, the user enters `hello`, which cannot be converted into an integer. Therefore, Python raises a `ValueError`, and the `except` block handles it.
 
 Example Output:
 ```text

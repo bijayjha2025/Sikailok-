@@ -9,7 +9,7 @@ Modern technology allows us to store information and use computing resources thr
 
 > Some examples of Cloud Computing: Google Drive for storing files online, Gmail for accessing email services, Google Photos for storing photographs, Microsoft OneDrive for storing and sharing files, and Google Docs for creating and editing documents online.
 
->> In simple words, Cloud Computing allows us to store information and use computer services through the internet instead of depending only on our own computers.
+> In simple words, Cloud Computing allows us to store information and use computer services through the internet instead of depending only on our own computers.
 
 ## Why Do We Need Cloud Computing?
 Some important reasons why we need cloud computing are:

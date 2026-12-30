@@ -75,7 +75,7 @@ Some important ways AI helps robots are:
 
 ## Applications of AI in Robotics
 ### Healthcare
-Robots help doctors perform certain medical tasks, assist patients, and transport medical supplies.*Example:* Surgical robots assist doctors during certain medical procedures.
+Robots help doctors perform certain medical tasks, assist patients, and transport medical supplies. *Example:* Surgical robots assist doctors during certain medical procedures.
 
 ### Agriculture
 Robots help farmers perform agricultural activities such as monitoring crops, identifying plant diseases, and harvesting. *Example:* Agricultural robots can use cameras and AI to identify fruits that are ready for harvesting.

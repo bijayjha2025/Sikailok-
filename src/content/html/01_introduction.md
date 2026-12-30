@@ -3,7 +3,7 @@
 HTML stands for HyperText Markup Language. It is used to create and structure web pages.
 HTML describes the structure of a webpage using different elements such as headings, paragraphs, images, links, tables, and lists.
 
-***Some uses of HTML:***
+**Some uses of HTML:**
 1. To create web pages.
 2. To add headings and paragraphs.
 3. To insert images and videos.
@@ -51,8 +51,11 @@ Every basic HTML document follows a particular structure.
 ```
 
 **Output:**
-# Hello, Everyone!
+```text
+Hello, Everyone!
+
 This is my first web page.
+```
 
 ### Important Parts of an HTML Document
 | Parts | Description |

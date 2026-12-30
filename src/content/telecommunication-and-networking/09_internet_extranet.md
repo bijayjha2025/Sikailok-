@@ -4,13 +4,13 @@
 The Internet is a worldwide public network that connects millions of computers and devices all around the world. Anyone with a device and a connection can access it. It is the largest WAN and allows to transform huge amount of information and services. No single person, company, or government owns the Internet. It is managed collectively by organizations, ISPs, and governments around the world. It is not fully secure and contains a lot of harmful information as well. 
 
 Some common services provided by the internet are:
-#### a. WWW (World Wide Web)
-#### b. Email (Electronic Mail) 
-#### c. VoIP (Voice over Internet Protocol) 
-#### d. FTP (File Transfer Protocol) 
-#### e. Cloud Services 
-#### f. E-commerce 
-#### g. Online banking 
+- WWW (World Wide Web)
+- Email (Electronic Mail) 
+- VoIP (Voice over Internet Protocol) 
+- FTP (File Transfer Protocol) 
+- Cloud Services 
+- E-commerce 
+- Online banking 
 
 ## b. Intranet
 An Intranet is a private network that belongs to a specific organization like a company, school, hospital or government department. It looks and works just like the Internet, but it is only accessible to people inside that organisation. It is not open to the public. Only authorised members of the organization usually can access such network through a username and password. They are very secure because it is private and access is controlled. Also, it is easy to share information within the organisation and this is fast because it operates within a local network. But they can be expensive to set up and requires trained staff to manage it. If the server goes down, the whole intranet becomes unavailable.

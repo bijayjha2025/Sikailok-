@@ -32,7 +32,7 @@ AI research tools help users find, understand, organize and summarize informatio
 
 > *Examples:* ChatGPT helps explain topics and organize information, Perplexity helps us search for information and provides source references.
 
->> AI-generated research should always be checked against reliable sources.
+> AI-generated research should always be checked against reliable sources.
 
 ## AI Tools for Programming and Coding
 AI coding tools help programmers write, understand, test and correct computer programs. They are useful for beginners as well as experienced developers.

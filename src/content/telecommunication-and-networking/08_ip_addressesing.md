@@ -35,8 +35,8 @@ Common private IP ranges in IPv4:
 It is a network device, usually a router, that connects a local network to other networks or the internet. It serves as an access point through which data is sent when a device on one network wants to communicate with a device on another network. In simple, it acts like a bridge between our local network and external network, ensuring that data reaches the correct destination outside the network. 
 
 Roles: 
-#### a. Connects local network to external network 
-#### b. Routes data packets 
-#### c. Manages network traffic 
-#### d. Provides network security 
-#### e. Translates IP address 
+- Connects local network to external network 
+- Routes data packets 
+- Manages network traffic 
+- Provides network security 
+- Translates IP address 

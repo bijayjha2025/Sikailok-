@@ -19,12 +19,12 @@ For example, in the Student table, the following is one row:
 | 1 | Aarav | 10 | 15 |
 
 This row contains the complete details of one student.
->>> A row is also called a **record**.
+> A row is also called a **record**.
 
 ## What is a Column?
 A column is a vertical arrangement of data in a table. It represents a particular type of information about all the records.
 For example, the `Name` column contains the names of all students.
->>> A column is also called a **field**.
+> A column is also called a **field**.
 
 ## Difference Between Rows and Columns
 | Row | Column |

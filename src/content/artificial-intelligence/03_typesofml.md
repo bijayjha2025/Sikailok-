@@ -157,7 +157,7 @@ An action is something the agent does to achieve its goal. *Example:* Moving a g
 A reward is positive feedback given to the agent when it performs a useful action. *Example:* Receiving points for completing a game level.
 
 #### E. Penalty
-A penalty is negative feedback given when the agent performs an unsuccessful or unwanted action.*Example:* Losing points for making a wrong move.
+A penalty is negative feedback given when the agent performs an unsuccessful or unwanted action. *Example:* Losing points for making a wrong move.
 
 ### Applications of Reinforcement Learning
 - *Game Playing:* Teaching computers to play games and improve their performance.

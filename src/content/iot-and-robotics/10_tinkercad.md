@@ -135,7 +135,7 @@ This makes the LED blink continuously.
 - Real-world problems such as loose connections, damaged components, and physical interference may not be fully represented.
 - Students still need practical experience with physical circuits and electronic components.
 
->> *Remember:* Tinkercad is a learning and simulation tool. Building real circuits is also important for developing practical electronics skills.
+> *Remember:* Tinkercad is a learning and simulation tool. Building real circuits is also important for developing practical electronics skills.
 
 ## Beginner Projects to Practise in Tinkercad
 *Project 1: Blinking LED*: Make an LED turn ON and OFF repeatedly using an Arduino.
