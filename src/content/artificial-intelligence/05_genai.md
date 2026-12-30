@@ -43,7 +43,7 @@ A prompt is an instruction or question given to an AI tool to tell it what we wa
 
 *Prompt Engineering* is the process of writing and improving prompts to get more useful and relevant results from AI tools.
 
->> Tips for Writing Better Prompts : Be Clear, Provide Context (Situation), Mention targeted audience, Set the Format (how do you want the content), and Mention Important Details
+> Tips for Writing Better Prompts : Be Clear, Provide Context (Situation), Mention targeted audience, Set the Format (how do you want the content), and Mention Important Details
 
 ## Applications of Generative AI
 | Field | Common Uses |

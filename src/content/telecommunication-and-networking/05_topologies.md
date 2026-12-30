@@ -15,14 +15,14 @@ Logical topology describes how information travels between devices within a netw
 Bus topology is a network arrangement in which all computers are connected to a single main cable called the backbone cable. Data travels along the main cable and is received by the intended device. Only one computer can send data at a time. If two computers try to send data at the same moment, collision occurs. When one computer sends data, it travels along the cable and every computer receives it. But only the computer having the matching address accepts the data and others ignore it. In this topology, both ends of the backbone cable are usually closed with terminators to stop the signal from bouncing back.
 
 Advantages
-##### a. Since it has very simple structure, it is easy to set up.
-##### b. It requires less cable than some other topologies.
-##### c. It is relatively inexpensive for small networks.
+- Since it has very simple structure, it is easy to set up.
+- It requires less cable than some other topologies.
+- It is relatively inexpensive for small networks.
 
 Disadvantages
-#### a. If the main backbone cable fails, the entire network may stop working.
-#### b. With the addition of computers, the network becomes slow 
-#### c. Troubleshooting can be difficult. It is difficult to find where the problem is.
+- If the main backbone cable fails, the entire network may stop working.
+- With the addition of computers, the network becomes slow 
+- Troubleshooting can be difficult. It is difficult to find where the problem is.
 
 ## B. Star Topology
 Star topology is a network arrangement in which all devices are connected to a central networking device, usually a switch or hub. In this, each computer has its own dedicated cable which is connected to the central device. All communication between connected devices passes through the central device. When one computer wants to send data to another, it first sends it to the central hub. The hub then sends it to the correct computer. If the central device is hub, it works in half duplex mode whereas if it is a switch, it works in full duplex. So, switch is preferred over hub.

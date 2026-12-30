@@ -1,6 +1,6 @@
 # The World of Technology
 
-> ## Let's start with a simple question. What comes to your mind when you hear the word *technology*?
+> Let's start with a simple question. What comes to your mind when you hear the word *technology*?
 >
 > Powerful machines? Big gadgets? Smart robots? Flying cars? Drones? Heavy machines?
 
@@ -10,18 +10,17 @@ Technology is anything that humans create or use to solve problems and make thei
 
 Technology is not limited to computers, smartphones, or the Internet. Even some of the simplest things we use every day are examples of technology.
 
-Let's look at some examples:
-
-- A bicycle helps us travel from one place to another with less effort.
-- A washing machine helps us wash clothes without doing everything by hand.
-- A calculator helps us solve mathematical problems quickly.
-- A mobile phone helps us talk to people who are far away.
-- A robot can help doctors perform difficult medical tasks.
-- A simple wheel helps us move heavy objects more easily.
+*Let's look at some examples:*
+- a. A bicycle helps us travel from one place to another with less effort.
+- b. A washing machine helps us wash clothes without doing everything by hand.
+- c. A calculator helps us solve mathematical problems quickly.
+- d. A mobile phone helps us talk to people who are far away.
+- e. A robot can help doctors perform difficult medical tasks.
+- f. A simple wheel helps us move heavy objects more easily.
 
 Technology has been changing over time. As humans discover new things and find better ways to solve problems, they create new and improved technologies.
 
-Think about how things have changed:
+*Think about how things have changed:*
 - Letters have been replaced by emails and instant messages.
 - Landline telephones have developed into smartphones.
 - Paper maps have been replaced by digital maps.
@@ -68,10 +67,10 @@ Have you ever wondered how a smartwatch tracks your steps or how a robot can mov
 
 Two important fields of technology help make these things possible:
 
-*1. Internet of Things (IoT)*
+### 1. Internet of Things (IoT)
 IoT is a technology that allows physical devices to connect to the Internet and share information with each other. For example, a smartwatch can collect information about your daily steps and send it to your smartphone.
 
-*2. Robotics*
+### 2. Robotics
 Robotics is a field of technology that deals with designing, building, and programming robots to perform different tasks. For example, robots can help doctors, explore places that are difficult for humans to reach, and work in factories.
 
 Both IoT and Robotics help us build useful technologies that can make our daily lives easier.

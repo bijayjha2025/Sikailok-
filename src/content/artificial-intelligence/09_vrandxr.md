@@ -32,7 +32,7 @@ In simple words, Virtual Reality allows people to experience and interact with a
 ## Extended Reality (XR)
 *Extended Reality (XR)* is a general term used to describe technologies that combine real and virtual environments.
 
->> It includes Virtual Reality (VR), Augmented Reality (AR) and Mixed Reality (MR).
+> It includes Virtual Reality (VR), Augmented Reality (AR) and Mixed Reality (MR).
 
 
 ### Comparison of VR, AR, MR, and XR

@@ -3,7 +3,7 @@ Have you ever wondered where robots are used outside science-fiction movies and 
 
 Today, robots are helping people in factories, hospitals, farms, homes, and even outer space! They are designed to perform different tasks depending on where they are used and what problems they need to solve.
 
-#### Let's explore some important applications of robotics in our daily lives and different industries.
+Let's explore some important applications of robotics in our daily lives and different industries.
 ## a. Industrial Robotics
 Have you ever wondered how thousands of cars and other products are manufactured in factories?
 
