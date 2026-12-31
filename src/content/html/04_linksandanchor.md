@@ -4,12 +4,7 @@ A hyperlink is a connection that allows users to move from one webpage or locati
 
 The anchor tag (`<a>`) is used to create hyperlinks in HTML.
 
-A hyperlink can take us to:
-- Another webpage.
-- Another section of the same webpage.
-- A file, image, or document.
-- An email address.
-- A telephone number.
+> A hyperlink can take us to another webpage or another section of the same webpage or a file, image, or document, or an email address, or a telephone number.
 
 ### Features of Hyperlinks
 By default, hyperlinks have the following features in most web browsers:
@@ -38,8 +33,6 @@ Here:
 <a href="https://www.google.com">Visit Google</a>
 ```
 
-Output:
-[Visit Google](https://www.google.com)
 When we click on "Visit Google", the browser opens the Google website.
 
 ## Target Attribute
@@ -60,6 +53,9 @@ The `target` attribute specifies where the linked webpage or document will open.
     Visit Google
 </a>
 ```
+
+**Output:**
+![google](/screenshots/html/google.png)
 
 Explanation:
 Here, `target="_blank"` means that the Google webpage will open in a new tab or window.
@@ -90,11 +86,8 @@ Example:
 </body>
 </html>
 ```
-
-Output:
-- Google
-- YouTube
-- Wikipedia
+**Output:**
+![external](/screenshots/html/external.png)
 
 Clicking any of these links opens the corresponding website.
 
@@ -166,6 +159,8 @@ Here:
 </body>
 </html>
 ```
+**Output:**
+![internal](/screenshots/html/internal.png)
 
 **Explanation:**
 - We created three sections with the IDs `section1`, `section2`, and `section3`.
@@ -258,3 +253,6 @@ When a user clicks on "Call Us", the browser or device may open a calling applic
 </body>
 </html>
 ```
+
+**Output:**
+![complete](/screenshots/html/complete.png)

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { practiceQuestions } from '../content/questionBank/index.js'
 import { findFixExercises, dryRunExercises } from '../content/computerLabExercises.js'
 import { projectExercises, dataLabExercises } from '../content/computerLabPracticalExercises.js'
+import { examExercises } from '../content/computerLabExamExercises.js'
 import { playgroundPacks } from '../content/playgroundQuestions.js'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Bug, CheckCircle2, Code2, CircleDollarSign, Coins, Compass, Cpu, Crown, Crosshair, Database, Flame, FlaskConical, Gamepad2, Gem, Gauge, Globe2, GraduationCap, Lightbulb, Medal, Microscope, Layers3, Network, Percent, Rocket, ShieldCheck, Target, TrendingUp, Star, Trophy, UserRound, Zap } from 'lucide-react'
@@ -108,6 +109,7 @@ function AchievementHall({ onBack, onNavigate, onOpenExams }) {
     ...dryRunExercises,
     ...projectExercises,
     ...dataLabExercises,
+    ...examExercises,
   ]
   const labIds = new Set(labExercises.map((exercise) => exercise.id))
   const practiceSolved = practice && typeof practice === 'object' && !Array.isArray(practice)

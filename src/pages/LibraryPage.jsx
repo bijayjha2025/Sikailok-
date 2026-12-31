@@ -12,9 +12,9 @@ const subjects = [
   { id: 'python', title: 'Python', description: 'Learn Python programming from variables and loops to functions, error handling, Pandas, and data visualization.' },
   { id: 'dbms', title: 'DBMS', description: 'Understand databases, tables, keys, data types, MySQL, DDL, and DML commands with practical SQL examples and notes.' },
   { id: 'iot-and-robotics', title: 'IOT & Robotics', description: 'Explore Internet of Things concepts, robotics components, programming, microcontrollers, applications, and Tinkercad simulations.' },
-  { id: 'telecommunication-and-networking', title: 'Telecommunication & Networking', description: 'Study telecommunication and computer networking fundamentals at Sikailok Academy. Notes and lessons coming soon.' },
-  { id: 'multimedia-components', title: 'Multimedia', description: 'Explore multimedia components and digital media concepts at Sikailok Academy. Notes and lessons coming soon.' },
-  { id: 'artificial-intelligence', title: 'AI & Contemporary Technologies', description: 'Discover artificial intelligence concepts, machine learning,the growing technology, and applications at Sikailok Academy. Notes and lessons coming soon.' },
+  { id: 'telecommunication-and-networking', title: 'Telecommunication & Networking', description: 'Study telecommunication and computer networking fundamentals including media, devices, topologies, IP addressing, and protocols.' },
+  { id: 'multimedia-components', title: 'Multimedia', description: 'Explore multimedia components including text, graphics, audio, video, animation, hardware, software, and responsible use.' },
+  { id: 'artificial-intelligence', title: 'AI & Contemporary Technologies', description: 'Discover artificial intelligence concepts, machine learning, robotics, generative AI, IoT, VR/XR, cloud computing, and digital services.' },
   { id: 'block-programming', title: 'Block Programming', description: 'Learn visual logic and block programming fundamentals at Sikailok Academy. Notes and lessons coming soon.' },
 ]
 
@@ -39,9 +39,7 @@ const fileNotes = Object.entries(markdownNotes).flatMap(([path, content]) => {
   const title = content.match(/^#\s*(.+)$/m)?.[1]?.trim()
     || fileName.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
   const filenameSlug = slugify(fileName)
-  const slug = subjectId === 'html' && filenameSlug === 'introduction'
-    ? 'introduction-to-html'
-    : filenameSlug
+  const slug = filenameSlug
   const chapterNumber = Number(chapterSlug.match(/\d+/)?.[0] || 0)
 
   return [{
@@ -61,14 +59,11 @@ const lessons = fileNotes
   .map((lesson) => ({
     ...lesson,
     route: lesson.chapterSlug
-      ? lesson.subjectId === 'html' && lesson.slug === 'introduction-to-html'
-        ? `/library/${lesson.subjectId}/${lesson.slug}`
-        : `/library/${lesson.subjectId}/${lesson.chapterSlug}/${lesson.slug}`
+      ? `/library/${lesson.subjectId}/${lesson.chapterSlug}/${lesson.slug}`
       : `/library/${lesson.subjectId}/${lesson.slug}`,
   }))
   .sort((a, b) => a.subjectId.localeCompare(b.subjectId)
     || a.chapterNumber - b.chapterNumber
-    || Number(b.fileName === 'introduction') - Number(a.fileName === 'introduction')
     || a.fileName.localeCompare(b.fileName))
 
 function LibraryPage({ onBack, onNavigate, subject, chapterSlug, lessonSlug }) {

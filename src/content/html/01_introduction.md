@@ -1,17 +1,10 @@
 # Introduction to HTML
 ### What is HTML?
-HTML stands for HyperText Markup Language. It is used to create and structure web pages.
-HTML describes the structure of a webpage using different elements such as headings, paragraphs, images, links, tables, and lists.
+HTML stands for HyperText Markup Language. It is used to create and structure web pages.HTML describes the structure of a webpage using  different elements such as headings, paragraphs, images, links, tables, and lists.
 
-**Some uses of HTML:**
-1. To create web pages.
-2. To add headings and paragraphs.
-3. To insert images and videos.
-4. To create links between web pages.
-5. To create tables and lists.
-6. To organize and structure webpage content.
+> HTML is used to create web pages, add headings and paragraphs, insert images, audios and videos, create links between web pages, add tables and lists as well as organize and structure webpage content.
 
-> Note: HTML is a markup language, not a programming language.
+>> *Note: HTML is a markup language, not a programming language.*
 
 ### Some important terms
 | Terminologies | Description |
@@ -35,12 +28,10 @@ HTML describes the structure of a webpage using different elements such as headi
 ### Basic Structure of an HTML Document
 Every basic HTML document follows a particular structure.
 
-**Example:**
+**Structure:**
 ```html
 <!DOCTYPE html>
-<html lang="en">
 <head>
-    <meta charset="UTF-8">
     <title>My First Page</title>
 </head>
 <body>
@@ -51,11 +42,7 @@ Every basic HTML document follows a particular structure.
 ```
 
 **Output:**
-```text
-Hello, Everyone!
-
-This is my first web page.
-```
+![first](/screenshots/html/first.png)
 
 ### Important Parts of an HTML Document
 | Parts | Description |
@@ -63,7 +50,6 @@ This is my first web page.
 |`<!DOCTYPE html>`|It tells the browser that the document uses HTML5 and is written at the beginning of the document.|
 |`<html>`|It is the root element of an HTML document which contains all other HTML elements.|
 |`<head>`|It contains information about the webpage, including page title, character encoding and others.|
-|`<meta charset="UTF-8">`|It specifies the character encoding of the webpage. UTF-8 supports many languages and special characters.|
 |`<title>`|It defines the title of the webpage, which is displayed on the browser tab.|
 |`<body>`|It contains all the visible content of a webpage. Headings, paragraphs, images, links, lists and other visible elements are written inside this tag.|
 
@@ -111,10 +97,8 @@ Examples:
 
 > **Note:** Empty tags' elements are also commonly called void elements.
 
----
-
 ## HTML Attributes
-In HTML, attributes are special words, which provides additional information about HTML elements. They are written inside the opening tag to control or modify the behavior of the tags.
+In HTML, attributes are special words which provides additional information about HTML elements. They are written inside the opening tag to control or modify the behavior of the tags.
 
 Syntax:
 ```html
@@ -153,7 +137,6 @@ Here, `href` is an attribute that specifies the destination of the link.
 
 > Note: Some attributes are used only with particular HTML elements.
 
----
 
 ## HTML Comments
 Comments are used to write notes or explanations inside HTML code. They are not displayed on the webpage.
@@ -181,6 +164,8 @@ Example
 </body>
 </html>
 ```
+**Output:**
+![comment](/screenshots/html/comment.png)
 
 ### HTML is Not Case-Sensitive
 HTML tag names are not case-sensitive. This means uppercase and lowercase tag names are treated the same way by browsers.
@@ -208,7 +193,6 @@ Examples:
 - `about.htm`
 
 > The `.html` extension is commonly used.
----
 
 ## How to Create and Run an HTML File
 We can create HTML documents using a simple text editor and view them in a web browser.

@@ -15,22 +15,31 @@ function loadUnlocks() {
 
 export function useAchievements(questions, entries) {
   const summary = useMemo(() => computeAchievements(questions, entries), [questions, entries])
-  const [unlockedAt, setUnlockedAt] = useState(loadUnlocks)
+  const [unlockedAt, setUnlockedAt] = useState(() => {
+    const known = loadUnlocks() ?? {}
+    const fresh = [...summary.badges, ...summary.trophies].filter((award) => award.earned && !known[award.id])
+    if (fresh.length === 0) return known
+    const stamp = new Date().toISOString()
+    return { ...known, ...Object.fromEntries(fresh.map((award) => [award.id, stamp])) }
+  })
   const [queue, setQueue] = useState([])
 
-  useEffect(() => {
-    const known = unlockedAt ?? {}
-    const fresh = [...summary.badges, ...summary.trophies].filter((award) => award.earned && !known[award.id])
-    if (unlockedAt !== null && fresh.length === 0) return
-
-    const stamp = new Date().toISOString()
-    setUnlockedAt({ ...known, ...Object.fromEntries(fresh.map((award) => [award.id, stamp])) })
-    
-    if (unlockedAt !== null) setQueue((current) => [...current, ...fresh])
-  }, [summary, unlockedAt])
+  const freshAwards = useMemo(
+    () => [...summary.badges, ...summary.trophies].filter((award) => award.earned && !unlockedAt[award.id]),
+    [summary, unlockedAt],
+  )
 
   useEffect(() => {
-    if (unlockedAt === null) return
+    if (freshAwards.length === 0) return undefined
+    const timer = window.setTimeout(() => {
+      const stamp = new Date().toISOString()
+      setUnlockedAt((known) => ({ ...known, ...Object.fromEntries(freshAwards.map((award) => [award.id, stamp])) }))
+      setQueue((current) => [...current, ...freshAwards])
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [freshAwards])
+
+  useEffect(() => {
     try {
       window.localStorage.setItem(UNLOCK_KEY, JSON.stringify(unlockedAt))
     } catch {
@@ -39,5 +48,5 @@ export function useAchievements(questions, entries) {
 
   const dismissToast = useCallback(() => setQueue((current) => current.slice(1)), [])
 
-  return { ...summary, unlockedAt: unlockedAt ?? {}, toast: queue[0] ?? null, dismissToast }
+  return { ...summary, unlockedAt, toast: queue[0] ?? null, dismissToast }
 }

@@ -23,7 +23,7 @@ An unordered list displays items using bullet points. It is used when the order 
 </ul>
 ```
 
-Example:
+**Example:**
 ```html
 <!DOCTYPE html>
 <html>
@@ -44,14 +44,8 @@ Example:
 </html>
 ```
 
-Output:
-Computer Devices
-- Radio
-- Television
-- Laptop
-- Mouse
-- Monitor
-- Speaker
+**Output:**
+![devices](/screenshots/html/devices.png)
 
 #### Changing the Bullet Style
 We can change the bullet style of an unordered list using the CSS `list-style-type` property.
@@ -90,7 +84,10 @@ Common bullet styles are:
 </html>
 ```
 
-Note: In modern HTML, use the CSS `list-style-type` property to change bullet styles.
+**Output:**
+![unorderedlist](/screenshots/html/unorderedlist.png)
+
+> Note: In modern HTML, use the CSS `list-style-type` property to change bullet styles.
 
 ### b. Ordered List `<ol>`
 An ordered list displays items in a particular sequence using numbers, letters, or Roman numerals.
@@ -98,7 +95,7 @@ An ordered list displays items in a particular sequence using numbers, letters, 
 - Each item is written using the `<li>` tag.
 - By default, it displays numbers (1, 2, 3, ...).
 
-Syntax:
+**Syntax:**
 ```html
 <ol>
     <li>Item 1</li>
@@ -107,7 +104,7 @@ Syntax:
 </ol>
 ```
 
-Example:
+**Example:**
 ```html
 <!DOCTYPE html>
 <html>
@@ -127,13 +124,8 @@ Example:
 </html>
 ```
 
-Output:
-Steps to Make Tea
-1. Boil water.
-2. Add tea leaves.
-3. Add sugar and milk.
-4. Boil for some time.
-5. Serve the tea.
+**Output:**
+![tea](/screenshots/html/tea.png)
 
 #### Changing the Numbering Style
 We can change the numbering style of an ordered list using the `type` attribute.
@@ -147,7 +139,7 @@ Common values are:
 | `I` | I, II, III, IV, ... |
 | `i` | i, ii, iii, iv, ... |
 
-Example:
+**Example:**
 ```html
 <!DOCTYPE html>
 <html>
@@ -174,21 +166,13 @@ Example:
 </html>
 ```
 
-Output:
-Uppercase Letters
-A. Radio  
-B. Television  
-C. Laptop
-
-Lowercase Roman Numerals
-i. Mouse  
-ii. Monitor  
-iii. Speaker
+**Output:**
+![orderedlist](/screenshots/html/orderedlist.png)
 
 #### Other Useful Attributes of Ordered Lists
 **1. Start Attribute**:
 The `start` attribute specifies the starting number of an ordered list.
-Example:
+**Example:**
 ```html
 <ol start="5">
     <li>Apple</li>
@@ -197,15 +181,13 @@ Example:
 </ol>
 ```
 
-Output:
-5. Apple  
-6. Banana  
-7. Orange
+**Output:**
+![start](/screenshots/html/start.png)
 
 **2. Reversed Attribute**:
 The `reversed` attribute displays the list in descending order.
 
-Example:
+**Example:**
 ```html
 <ol reversed>
     <li>Apple</li>
@@ -214,10 +196,8 @@ Example:
 </ol>
 ```
 
-Output:
-3. Apple  
-2. Banana  
-1. Orange
+**Output:**
+![reversed](/screenshots/html/reversed.png)
 
 ---
 
@@ -234,7 +214,7 @@ It uses three HTML tags:
 - `<dt>` specifies the term or name.
 - `<dd>` specifies the description of that term.
 
-Example:
+**Example:**
 ```html
 <!DOCTYPE html>
 <html>
@@ -263,10 +243,13 @@ Example:
 </html>
 ```
 
+**Output**
+![descriptionlist](/screenshots/html/descriptionlist.png)
+
 ### d. Nested List
 A nested list means a list inside another list. We can place an unordered list inside an ordered list or an ordered list inside an unordered list.
 
-Example:
+**Example:**
 ```html
 <!DOCTYPE html>
 <html>
@@ -300,34 +283,6 @@ Example:
 ```
 
 **Output:**
-Computer Devices
-I. Radio
-II. Television
-   - LCD
-   - LED
-   - CRT
-
-III. Laptop
-   - Brand
-   - Year
-   - Weight
-
-IV. Mouse
-
-V. Monitor
-
-VI. Speaker
+![nested](/screenshots/html/nestedlist.png)
 
 > **Note:** A nested list should always be placed inside the `<li>` element of its parent list.
-
----
-
-## Difference Between Ordered and Unordered Lists
-| Ordered List | Unordered List |
-|---|---|
-| Uses the `<ol>` tag. | Uses the `<ul>` tag. |
-| Displays items in a sequence. | Displays items using bullet points. |
-| The order of items matters. | The order of items generally does not matter. |
-| Uses numbers, letters or Roman numerals. | Uses different bullet styles. |
-| Example: Steps to make tea. | Example: List of fruits. |
----

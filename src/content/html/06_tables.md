@@ -69,11 +69,9 @@ Explanation
 </html>
 ```
 
-Output
-| Name | Class | Age |
-|---|---|---:|
-| Krish | 8 | 13 |
-| Thor | 9 | 14 |
+**Output**
+![studentinfo](/screenshots/html/studentinfo.png)
+
 
 Explanation:
 - The `<table>` tag creates the table.
@@ -118,11 +116,8 @@ The `<caption>` tag is used to give a title or heading to a table. It is placed 
 </table>
 ```
 
-Output:
-Student Information
-| Name | Age |
-|---|---:|
-| Krish | 13 |
+**Output**
+![caption](/screenshots/html/caption.png)
 
 The caption is displayed above the table by default. Use the CSS `caption-side` property to place it below the table:
 
@@ -198,6 +193,8 @@ Modern CSS uses `padding` for inner cell spacing and `border-spacing` for space 
 </body>
 </html>
 ```
+**Output**
+![padding](/screenshots/html/padding.png)
 
 **What to observe:**
 - `padding: 8px` adds breathing room inside each cell.
@@ -247,10 +244,7 @@ Example:
 </table>
 ```
 
-Output:
-| Name | Subject |
-|---|---|
-| | Science |
+
 
 The heading "Name" covers two rows.
 
@@ -310,12 +304,8 @@ The heading "Name" covers two rows.
 </html>
 ```
 
-Output:
-| Name | Marks | | |
-|---|---:|---:|---:|
-| | Science | Computer | Math |
-| Binod | 80 | 90 | 85 |
-| Biswash | 75 | 85 | 90 |
+**Output**
+![rowspan](/screenshots/html/rowspan.png)
 
 Explanation:
 - `rowspan="2"` makes the Name heading cover two rows.
@@ -376,3 +366,5 @@ Modern websites keep HTML for table structure and use CSS to style borders, spac
 </body>
 </html>
 ```
+**Output:**
+![completetable](/screenshots/html/completetable.png)

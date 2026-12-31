@@ -32,8 +32,8 @@ Example:
 <p>This is <b>bold text</b>.</p>
 ```
 
-Output:
-This is **bold text**.
+**Output:**
+![bold](/screenshots/html/bold.png)
 
 ### 2. Strong Text `<strong>`
 The `<strong>` tag is used to indicate that some text is important. Browsers usually display it in bold.
@@ -43,8 +43,9 @@ Example:
 <p><strong>Warning!</strong> Do not touch electrical wires.</p>
 ```
 
-Output:
-**Warning!** Do not touch electrical wires.
+**Output:**
+![strong](/screenshots/html/strong.png)
+
 
 ### 3. Italic Text `<i>`
 The `<i>` tag is used to display text in italic style.
@@ -53,8 +54,8 @@ Example:
 <p>This is <i>italic text</i>.</p>
 ```
 
-Output:
-This is *italic text*.
+**Output:**
+![italic](/screenshots/html/italic.png)
 
 ### 4. Emphasized Text `<em>`
 The `<em>` tag is used to emphasize a particular word or sentence. Browsers usually display it in italic.
@@ -64,8 +65,8 @@ Example:
 <p>You <em>must</em> complete your homework.</p>
 ```
 
-Output:
-You *must* complete your homework.
+**Output:**
+![em](/screenshots/html/em.png)
 
 ### 5. Underlined Text `<u>`
 The `<u>` tag is used to underline text.
@@ -75,6 +76,9 @@ Example:
 <p>This is <u>underlined text</u>.</p>
 ```
 
+**Output:**
+![underlined](/screenshots/html/underlined.png)
+
 ### 6. Highlighted Text `<mark>`
 The `<mark>` tag is used to highlight important or relevant text.
 
@@ -82,6 +86,9 @@ Example:
 ```html
 <p>HTML is a <mark>markup language</mark>.</p>
 ```
+
+**Output:**
+![high](/screenshots/html/high.png)
 
 ### 7. Small Text `<small>`
 The `<small>` tag is used to display text in a smaller font size than the surrounding text.
@@ -91,6 +98,8 @@ Example:
 <p>Welcome to HTML.</p>
 <p><small>This is a small text.</small></p>
 ```
+**Output:**
+![small](/screenshots/html/small.png)
 
 ### 8. Deleted Text `<del>`
 The `<del>` tag is used to display text that has been deleted. Browsers usually display a line through the text.
@@ -99,9 +108,8 @@ Example:
 ```html
 <p>Price: <del>Rs. 1000</del> Rs. 800</p>
 ```
-
 **Output:**
-Price: ~~Rs. 1000~~ Rs. 800
+![del](/screenshots/html/del.png)
 
 ### 9. Inserted Text `<ins>`
 The `<ins>` tag is used to display text that has been inserted into a document. Browsers usually display an underline below the text.
@@ -112,7 +120,7 @@ Example:
 ```
 
 **Output:**
-My favourite color is ~~Red~~ <u>Blue</u>.
+![ins](/screenshots/html/ins.png)
 
 ### 10. Subscript Text `<sub>`
 The `<sub>` tag is used to display text slightly below the normal text line. It is commonly used in chemical formulas.
@@ -123,9 +131,8 @@ Example:
 <p>Carbon Dioxide = CO<sub>2</sub></p>
 ```
 
-Output:
-Water = H₂O
-Carbon Dioxide = CO₂
+**Output:**
+![sub](/screenshots/html/sub.png)
 
 ### 11. Superscript Text `<sup>`
 The `<sup>` tag is used to display text slightly above the normal text line. It is commonly used in mathematical expressions and powers.
@@ -136,9 +143,8 @@ Example:
 <p>Cube of a = a<sup>3</sup></p>
 ```
 
-Output:
-Square of a = a²
-Cube of a = a³
+**Output:**
+![sup](/screenshots/html/sup.png)
 ---
 
 ## The `<br>` Element
@@ -161,10 +167,8 @@ Example:
 </html>
 ```
 
-Output:
-My name is Ram.  
-I study in Grade 8.  
-I live in Nepal.
+**Output:**
+![br](/screenshots/html/br.png)
 ---
 
 ## The `<hr>` Element
@@ -187,6 +191,9 @@ Example:
 </html>
 ```
 
+**Output:**
+![hr](/screenshots/html/hr.png)
+
 ### Changing the Appearance of the Horizontal Line
 We can use CSS to change the color, width and thickness of a horizontal line.
 
@@ -194,6 +201,10 @@ Example:
 ```html
 <hr style="background-color: grey; height: 4px; border: none; width: 100%;">
 ```
+
+**Output:**
+![hrcolor](/screenshots/html/hrcolor.png)
+
 Here:
 - `background-color` changes the color of the line.
 - `height` specifies the thickness of the line.
@@ -201,70 +212,6 @@ Here:
 - `border: none` removes the default border.
 
 > **Note:** Always use CSS to style `<hr>` elements for consistent appearance across modern browsers.
-
----
-
-## Scrolling Text with CSS Animations
-To create smooth scrolling text or banner effects on modern webpages, use CSS `@keyframes` animations together with `transform: translateX(...)`.
-
-Example:
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scrolling Text with CSS</title>
-    <style>
-        .banner {
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .banner p {
-            display: inline-block;
-            padding-left: 100%;
-            animation: scroll-left 10s linear infinite;
-        }
-
-        @keyframes scroll-left {
-            from {
-                transform: translateX(0);
-            }
-            to {
-                transform: translateX(-100%);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .banner p {
-                animation: none;
-                padding-left: 0;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="banner">
-        <p>Welcome to HTML!</p>
-    </div>
-</body>
-</html>
-```
-
-Output:
-The text "Welcome to HTML!" scrolls smoothly from right to left across the webpage.
-
-### Common Animation Properties
-| Property | Description |
-|---|---|
-| `@keyframes` | Defines the start, middle, and end positions of the animation. |
-| `animation-duration` | Controls how fast the text moves (for example, `10s`). |
-| `animation-timing-function` | Controls the speed curve (for example, `linear` for steady movement). |
-| `animation-iteration-count` | Controls how many times it repeats (`infinite` repeats continuously). |
-| `prefers-reduced-motion` | Respects users who prefer less motion on screen. |
-
-> **Note:** CSS animations are the practical standard today because they work smoothly across modern browsers, support responsive layouts, and respect accessibility preferences such as `prefers-reduced-motion`.
 ---
 
 ## Complete Example of HTML Text Formatting
@@ -312,3 +259,6 @@ Example:
 </body>
 </html>
 ```
+
+**Output:**
+![textformatting](/screenshots/html/textformatting.png)

@@ -38,7 +38,7 @@ export const BADGES = [
   { id: 'no-peeking', icon: EyeOff, title: 'No Peeking', description: 'Solve 10 questions without opening the example solution.', stat: 'cleanSolves', goal: 10 },
   { id: 'flawless', icon: Sparkles, title: 'Flawless', description: 'Solve 10 questions on your very first run.', stat: 'flawlessSolves', goal: 10 },
   { id: 'polyglot', icon: Globe2, title: 'Polyglot', description: 'Solve at least one question in every language.', stat: 'languagesStarted', goal: languages.length },
-  { id: 'on-a-roll', icon: Flame, title: 'On a Roll', description: 'Practise 3 days in a row.', stat: 'bestStreak', goal: 3 },
-  { id: 'unstoppable', icon: Mountain, title: 'Unstoppable', description: 'Practise 7 days in a row.', stat: 'bestStreak', goal: 7 },
+  { id: 'on-a-roll', icon: Flame, title: 'Three-Day Streak', description: 'Practice 3 days in a row.', stat: 'bestStreak', goal: 3 },
+  { id: 'unstoppable', icon: Mountain, title: 'Seven-Day Streak', description: 'Practice 7 days in a row.', stat: 'bestStreak', goal: 7 },
   { id: 'marathon', icon: Timer, title: 'Marathon', description: 'Spend 60 minutes solving questions.', stat: 'practiceMinutes', goal: 60 },
 ]

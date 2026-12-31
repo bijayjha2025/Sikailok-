@@ -1,21 +1,13 @@
 # Forms and Form Elements
-An HTML form is used to collect information or data from users. Forms are commonly found on websites and are used for different purposes, such as:
-- Login forms
-- Registration forms
-- Contact forms
-- Search forms
-- Feedback forms
-- Online application forms
-
-The `<form>` tag acts as a container for different input elements, such as text fields, password fields, radio buttons, checkboxes, and buttons.
+An HTML form is used to collect information or data from users. Forms are commonly found on websites and are used for different purposes, such as:login forms, registration forms, contact forms, search forms, feedback forms, online application forms.
 
 ## Form Tag (`<form>`)
-The `<form>` tag is used to create a form in HTML.
+The `<form>` tag is used to create a form in HTML. It acts as a container for different input elements, such as text fields, password fields, radio buttons, checkboxes, and buttons.
 
 ### Syntax
 ```html
 <form>
-    Form elements go here
+    Form elements
 </form>
 ```
 
@@ -48,6 +40,9 @@ The `<form>` tag is used to create a form in HTML.
 </html>
 ```
 
+### Output:
+![simpleform](/screenshots/html/simpleform.png)
+
 Explanation:
 - The `<form>` tag creates the form.
 - The `<label>` tag provides a description for each input field.
@@ -66,12 +61,7 @@ HTML provides different elements to collect different types of information from 
 8. Reset Button
 
 ## Text Field
-A text field allows users to enter text in a single-line input field. It is commonly used to collect information such as:
-- Name
-- Username
-- Address
-- City
-- Email address
+A text field allows users to enter text in a single-line input field. It is commonly used to collect information such as: name, username, address, city, email address
 
 ### Syntax
 ```html
@@ -125,20 +115,17 @@ It is commonly used in login and registration forms.
 </html>
 ```
 
-**Explanation:**
+![image](/screenshots/html/image.png)
 
+**Explanation:**
 - `type="text"` creates a text field.
 - `type="password"` creates a password field.
 - The `<label>` tag provides a description for each input field.
 - The `for` attribute of a label is connected to the `id` of its input field.
 
 ## Text Area
-A text area is used when users need to enter multiple lines of text. It is suitable for longer messages and descriptions, such as:
-- Feedback
-- Comments
-- Suggestions
-- Address details
-- Contact messages
+A text area is used when users need to enter multiple lines of text. It is suitable for longer messages and descriptions, such as:feedback, comments, suggestions, address details, contact messages
+
 Unlike a text field, a text area allows users to enter multiple lines of text.
 
 ### Syntax
