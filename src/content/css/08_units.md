@@ -42,6 +42,10 @@ Example:
 </body>
 </html>
 ```
+
+**Output:**
+![pixel](/screenshots/css/pixel.png)
+
 Output:
 - The heading will have a font size of 30 pixels.
 - The paragraph will have a font size of 18 pixels.
@@ -81,6 +85,9 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![percent](/screenshots/css/percent.png)
+
 EM (em)The em unit is a relative measurement unit. It is commonly used to set font sizes according to the font size of the parent element.
 
 For example, if the parent element has a font size of 20px, then 2em will be equal to 40px.

@@ -19,6 +19,8 @@ Inline CSS is a method of adding CSS directly inside an HTML element using the `
 </body>
 </html>
 ```
+**Output:**
+![inline css](/screenshots/css/inlinecss.png)
 
 Explanation:
 - The style attribute is written inside the HTML opening tag.
@@ -67,6 +69,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![internalcss](/screenshots/css/internalcss.png)
 
 Explanation:
 - CSS code is written inside the <style> tag.
@@ -123,6 +127,8 @@ p {
     font-size: 18px;
 }
 ```
+**Output:**
+![externalcss](/screenshots/css/externalcss.png)
 
 Explanation:
 - CSS code is written in a separate file named style.css.

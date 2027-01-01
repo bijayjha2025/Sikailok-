@@ -27,6 +27,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![text color](/screenshots/css/textcolor.png)
 
 ### CSS Text Alignment
 The text-align property is used to decide the position of text inside an element. Some commonly used values are:
@@ -62,6 +64,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![text alignment](/screenshots/css/textalignment.png)
 
 ### CSS Text Decoration
 The text-decoration property is used to add or remove decorative lines from text. Some commonly used values are:
@@ -101,6 +105,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![text decoration](/screenshots/css/textdecoration.png)
 
 ### CSS Font Size
 The font-size property is used to change the size of text. We can use different values such as pixels (px) to set the font size.
@@ -128,6 +134,9 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![font size](/screenshots/css/fontsize.png)
+
 ### CSS Font Family
 The font-family property is used to change the design or appearance of letters. Different fonts give text a different look.
 Some commonly used font families are:
@@ -162,6 +171,9 @@ Example:
 </html>
 ```
 
+**Output:**
+![font family](/screenshots/css/fontfamily.png)
+
 ### CSS Font Style
 The font-style property is used to change the style of text. Some commonly used values are:
 |Value|	Description|
@@ -194,6 +206,9 @@ Example:
 </body>
 </html>
 ```
+
+**Output:**
+![font style](/screenshots/css/fontstyle.png)
 
 ### CSS Font Weight
 The font-weight property is used to control how thick or bold the text appears. Some commonly used values are:
@@ -228,3 +243,6 @@ Example:
 </body>
 </html>
 ```
+
+**Output:**
+![font weight](/screenshots/css/fontweight.png)

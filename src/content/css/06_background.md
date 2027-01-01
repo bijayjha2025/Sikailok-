@@ -31,6 +31,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![background color](/screenshots/css/bgcolor.png)
 
 ### CSS Background Image
 The background-image property is used to set an image as the background of an HTML element. We use the url() function to provide the location of the image.

@@ -114,8 +114,8 @@ It is commonly used in login and registration forms.
 </body>
 </html>
 ```
-
-![image](/screenshots/html/image.png)
+**Output:**
+![image](/screenshots/html/login.png)
 
 **Explanation:**
 - `type="text"` creates a text field.
@@ -134,6 +134,8 @@ Unlike a text field, a text area allows users to enter multiple lines of text.
 Write your message here...
 </textarea>
 ```
+**Output:**
+![textarea](/screenshots/html/textarea.png)
 
 ### Important Attributes
 | Attribute | Use |
@@ -166,6 +168,8 @@ Write your message here...
 </body>
 </html>
 ```
+**Output:**
+![feedbackform](/screenshots/html/feedback.png)
 
 ## Radio Button
 A radio button allows users to select only one option from a group. It is useful when users must choose one answer from several available options.
@@ -210,6 +214,8 @@ For example:
 </body>
 </html>
 ```
+**Output:**
+![radiobutton](/screenshots/html/radiobutton.png)
 
 Explanation:
 - `type="radio"` creates a radio button.
@@ -268,6 +274,8 @@ It is commonly used for:
 </body>
 </html>
 ```
+**Output:**
+![checkbox](/screenshots/html/checkbox.png)
 
 Explanation:
 - `type="checkbox"` creates a checkbox.
@@ -321,6 +329,8 @@ The `<select>` tag creates the dropdown menu, while the `<option>` tag defines t
 </body>
 </html>
 ```
+**Output:**
+![selectbox](/screenshots/html/selectbox.png)
 
 Explanation:
 - `<select>` creates the dropdown menu.
@@ -381,6 +391,8 @@ A reset button is used to restore the form fields to their initial values. It ca
 </body>
 </html>
 ```
+**Output:**
+![buttons](/screenshots/html/buttons.png)
 
 Explanation:
 - The Submit button attempts to submit the entered information.
@@ -463,3 +475,5 @@ The following example combines different HTML form elements to create a simple s
 </body>
 </html>
 ```
+**Output:**
+![registrationform](/screenshots/html/studentregistration.png)

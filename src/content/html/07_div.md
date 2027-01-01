@@ -83,6 +83,8 @@ For example, we can add:
 </body>
 </html>
 ```
+**Output:**
+![styled_div](/screenshots/html/styledimage.png)
 
 ### Explanation
 - `background-color`: Sets the background colour of the container.
@@ -153,3 +155,6 @@ For example, a simple webpage may contain:
 </body>
 </html>
 ```
+
+**Output:**
+![diffrent_div](/screenshots/html/diffdiv.png)

@@ -31,6 +31,10 @@ For example, in the following code, the text inside the paragraph is its content
 </body>
 </html>
 ```
+
+**Output:**
+![box content](/screenshots/css/contentbox.png)
+
 Here:
 - width sets the width of the content area.
 - height sets the height of the content area.
@@ -59,6 +63,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![padding](/screenshots/css/padding.png)
 
 Border: A border is the line that surrounds the content and padding of an element. We can change its width, style and color using CSS border properties.
 
@@ -82,6 +88,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![border](/screenshots/css/border.png)
 
 Margin: Margin is the space outside the border of an element. It is used to create distance between one element and another. The margin property is used to add this space.
 
@@ -106,6 +114,10 @@ Example:
 </body>
 </html>
 ```
+
+**Output:**
+![margin](/screenshots/css/margin.png)
+
 Difference Between Padding and Margin
 |Padding|	Margin|
 |-------|---------|

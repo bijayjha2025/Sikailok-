@@ -25,6 +25,9 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![elementselector](/screenshots/css/elementselector.png)
+
 > Remember: An element selector applies the same style to all elements with that tag name.
 
 ### b. ID Selector
@@ -51,6 +54,10 @@ Example:
 </body>
 </html>
 ```
+
+**Output:**
+![idselector](/screenshots/css/idselector.png)
+
 > Remember: An ID should be unique. It should not be used for multiple elements on the same page.
 
 ### c. Class Selector
@@ -77,6 +84,9 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![classselector](/screenshots/css/classselector.png)
+
 > Remember: The same class can be used for many HTML elements.
 
 ### d. Universal Selector
@@ -103,6 +113,9 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![universal selector](/screenshots/css/uniselector.png)
+
 ### Difference Between ID and Class Selectors
 |ID Selector	|Class Selector|
 |-------|-------|
