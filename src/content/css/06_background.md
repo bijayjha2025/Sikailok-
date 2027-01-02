@@ -139,6 +139,8 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![border style](/screenshots/css/borderstyle.png)
 
 #### c. Border Color
 The border-color property is used to change the color of a border.
@@ -196,4 +198,7 @@ Example:
 </body>
 </html>
 ```
+**Output:**
+![border radius](/screenshots/css/borderradius.png)
+
 Remember: A larger border-radius value creates more rounded corners.

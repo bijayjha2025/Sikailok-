@@ -1,8 +1,8 @@
 # Libraries and Packages
 ## Introduction to libraries
-In Python, modules and libraries help us organize code, reuse existing files, and avoid writing everything from start.
+In Python, modules and libraries help us organize code, reuse existing files and avoid writing everything from start.
 
-A module is a Python file(.py) that contains Python code, such as variables, functions, and classes, which we can use in another file.
+A module is a Python file(.py) that contains Python code, such as variables, functions and classes, which we can use in another file.
 
 Meanwhile, a library is a collection of already written code that together provides a specific type of tasks and requirements. A library may contain modules, packages, classes, and functions.
 
@@ -26,11 +26,12 @@ Output:
 ```text
 5.0
 ```
+
 ## Package in Python
 A package is a way of organizing related modules in a folder. It is like a container that contains various functions to perform specific task. It helps in making large Python programs easier to structure, manage, and reuse. For example, `math` package includes `sqrt()` function to perform square root of a number. Another example is `email`, which is a standard Python package that contains different modules for working with email-related tasks.
 
 In simple words:
-- A module is a single Python file containing functions, variables, and other code.
+- A module is a single Python file containing functions, variables and other code.
 - A package is an organized form of related modules in a folder.
 - A library is a collection of ready-made code that we can use to perform different tasks.
 
@@ -276,6 +277,8 @@ t.right(90)
 
 turtle.done()
 ```
+**Output:**
+![square](/screenshots/python/square.png)
 
 **Explanation:**
 - `import turtle` imports the turtle module.
@@ -296,7 +299,8 @@ for i in range(3):
 
 turtle.done()
 ```
-This program draws an equilateral triangle.
+**Output:**
+![triangle](/screenshots/python/triangle.png)
 
 **Some Common Turtle Commands**
 | Command | Use |
@@ -378,13 +382,8 @@ df = pd.DataFrame(data)
 print(df)
 ```
 
-Output:
-```text
-   Name  Marks
-0   Ram     80
-1  Sita     90
-2  Hari     75
-```
+**Output:**
+![table](/screenshots/python/table.png)
 
 Here:
 - `import pandas as pd` imports the Pandas library and gives it the short name `pd`.
@@ -414,6 +413,9 @@ plt.ylabel("Temperature")
 plt.show()
 ```
 
+**Output:**
+![temperature](/screenshots/python/temperature.png)
+
 **Explanation:**
 - `import matplotlib.pyplot as plt` imports the plotting module of Matplotlib.
 - `days` stores the names of the days.
@@ -429,18 +431,8 @@ plt.show()
 ## Difference Between Standard and External Libraries
 | Standard Libraries | External Libraries |
 |---|---|
-| Come with the Python installation. | Usually need to be installed separately. |
-| No separate installation is required. | Installation may be required before use. |
+| They come with the Python installation. | They usually need to be installed separately. |
 | Examples: `math`, `random`, `turtle`. | Examples: `pandas`, `matplotlib`. |
-
-```bash
-python -m pip install matplotlib
-```
-
-Alternately,
-```bash
-pip install matplotlib
-```
 
 ## Installing External Libraries
 Some Python libraries do not come with the standard Python installation. We need to install them before using them.

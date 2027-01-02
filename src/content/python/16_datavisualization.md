@@ -36,6 +36,8 @@ plt.xlabel("Months")
 plt.ylabel("Sales")
 plt.show()
 ```
+**Output:**
+![sales](/screenshots/python/sales.png)
 
 Explanation:
 - plot() creates a line chart.
@@ -59,6 +61,9 @@ plt.title("Subject-wise Marks")
 plt.show()
 ```
 
+**Output:**
+![pie](/screenshots/python/pie.png)
+
 Explanation:
 - pie() creates a pie chart.
 - labels displays the names of the categories.
@@ -81,6 +86,9 @@ plt.ylabel("Marks")
 plt.show()
 ```
 
+**Output:**
+![bar](/screenshots/python/bar.png)
+
 Explanation:
 - bar() creates a bar graph.
 - The names of students are displayed on the X-axis.
@@ -101,6 +109,9 @@ plt.xlabel("Students")
 plt.ylabel("Marks")
 plt.show()
 ```
+
+**Output:**
+![scatter](/screenshots/python/plot.png)
 
 ### Important Functions of Matplotlib
 

@@ -1,15 +1,14 @@
 # Error Handling
-## Introduction to Errors in Python
 As a programmer, we know that errors are an inevitable part of the coding process. No matter how well we plan and code, things can go wrong. That’s where error handling comes into play. 
 
-### Errors
+## Errors
 An error is a mistake or problem in a program that may prevent it from executing correctly or producing the expected result. Errors are common while writing programs. Some common examples of errors are:
 - Writing a wrong statement.
 - Dividing a number by zero.
 - Using an undefined variable.
 - Writing an incorrect calculation.
 
-Errors can be broadly discussed in three categories:
+Errors can be broadly discussed in the following categories:
 ### Syntax Errors
 A syntax error occurs when we write code that does not follow the rules of Python or simply when the written code violates the Python rules.
 
@@ -21,6 +20,19 @@ Output:
 ```text
 SyntaxError: '(' was never closed
 Here, the closing parenthesis `)` is missing.
+```
+
+### Name Error
+A name error occurs when a variable or function name is not defined or is misspelled.
+
+Example:
+```python
+print(dontKnowVariable)
+```
+
+Output:
+```text
+NameError: name 'dontKnowVariable' is not defined
 ```
 
 ### Runtime Errors
@@ -43,7 +55,7 @@ Here, the program tries to divide 10 by 0, which is not allowed.
 ### Logical Errors
 A logical error occurs when a program runs without showing an error, but produces an incorrect result because of a mistake in the logic.
 
-**Example:**
+Example:
 
 ```python
 a = 10
@@ -58,10 +70,52 @@ Sum = -10
 ```
 Here, the program should calculate the sum, but we have used the subtraction operator `-` instead of the addition operator `+`.
 
-### Exceptions
+### Index Error
+An index error occurs when we try to access an index that is out of range for a list or string.
+
+Example:
+```python
+myList = [1, 2, 3]
+print(myList[5])  # Trying to access index 5 which does not exist
+```
+
+Output:
+```text
+IndexError: list index out of range
+```
+
+### Module Not Found Error
+This error occurs when trying to import a module that does not exist or is not installed.
+
+Example:
+```python
+import nonExistentModule  # Trying to import a module that does not exist
+```
+
+Output:
+```text
+ModuleNotFoundError: No module named 'nonExistentModule
+```
+
+### Import Error
+This kind of error occurs when there is an error in importing a module or package.
+
+Example:
+```python
+from math import power
+print(power(2, 3))
+```
+
+Output:
+```text
+ImportError: cannot import name 'power' from 'math'
+```
+
+
+## Exceptions
 An exception is an error or unexpected event that occurs during the execution of a program and interrupts its normal flow. Python provides a way to handle exceptions so that the program can continue running instead of stopping unexpectedly.
 
-**Examples of Common Exceptions:**
+*Examples of Common Exceptions:*
 | Exception | Meaning |
 |---|---|
 | `ZeroDivisionError` | Occurs when a number is divided by zero. |
@@ -81,11 +135,7 @@ Here, Python raises a `ZeroDivisionError` because division by zero is not allowe
 ## Exception Handling
 Exception handling is the process of handling errors that occur during the execution of a program so that the program does not stop unexpectedly.
 
-Exception handling helps us:
-- Prevent programs from stopping unexpectedly.
-- Display meaningful error messages.
-- Handle errors in a controlled way.
-- Make programs more reliable.
+Exception handling helps us prevent programs from stopping unexpectedly, display meaningful error messages, handle errors in a controlled way and make programs more reliable.
 
 Python provides four important blocks for exception handling:
 1. try
@@ -149,7 +199,8 @@ finally:
 - else and finally are optional.
 - Multiple except blocks can be used to handle different errors.
 
-### Example: A simple example to handle division by zero
+### Example:
+A simple example to handle division by zero
 ```python
 try:
     a = 10
@@ -254,6 +305,7 @@ Enter first number: 10
 Enter second number: 0
 Cannot divide by zero
 ```
+
 Example Output 2:
 ```text
 Enter first number: hello

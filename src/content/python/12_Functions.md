@@ -94,7 +94,7 @@ Student Name: Ram
 ```
 Here, `name` is a local variable because it is created inside the `student()` function. We cannot normally use it outside that function.
 
-Example to Demonstrate the Scope of a Variable:
+### Example to Demonstrate the Scope of a Variable:
 ```python
 def num():
     x = 10
@@ -189,6 +189,7 @@ add()
 
 Output:
 ```text
+                         #Nothing is printed, so it will be empty
 ```
 
 ### Examples of Returning Different Values
@@ -264,8 +265,8 @@ Output:
 ### Difference Between `print()` and `return`
 | `print()` | `return` |
 |---|---|
-| Displays a value on the screen. | Sends a value back from a function. |
-| It is used to show information to the user. | It is used when the result is needed for further use. |
+| It is a built-in function used to display a value on the screen. | It is a keyword used to send a value back from a function. |
+| It is used to show information to the user. | It returns the value when called and it is used when the result is needed for further use. |
 | It does not return the displayed value as the function's result. | The returned value can be stored in a variable or used in another calculation. |
 
 Example:
@@ -280,6 +281,7 @@ add_print(5, 3)
 
 answer = add_return(5, 3)
 print(answer * 2)
+
 # The first function only displays the sum.
 # The second function returns the sum, so we can use it in another calculation.
 ```
@@ -291,7 +293,6 @@ Output:
 ```
 
 ## Parameters and Arguments
-Parameters and arguments are used to send information to a function. Although they are related, they have different meanings.
 
 ### a. Parameters
 Parameters are placeholders (variables) written inside the parentheses while defining a function. They receive values passed to the function during a function call.
@@ -323,7 +324,7 @@ Sum = 30
 **Difference Between Parameters and Arguments**
 | Parameters | Arguments |
 |---|---|
-| They are the variable names written in the function definition. | They are the actual values given during the function call. |
+| Parameters are the variable names written in the function definition. | Arguments are the actual values that have been passed during the function call. |
 | They receive values from arguments. | They provide values to parameters. |
 | Example: `a, b` in `def add(a, b):` | Example: `10, 20` in `add(10, 20)` |
 
